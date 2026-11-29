@@ -31,7 +31,7 @@ thead th:last-child{border-right:none}
 tbody td{padding:10px 8px;border-bottom:1px solid #e2e8f0;color:#334155;text-align:center; vertical-align:middle;}
 tbody tr:nth-child(even){background:#f8fafc}
 .total-cell{font-weight:800;background:#f1f5f9}
-.status-done{color:#16a34a;font-weight:bold; font-style:italic;}
+.status-target{color:#dc2626;font-weight:bold; font-style:italic;}
 
 /* Style untuk Baris Total Bawah */
 .row-total { background: #f8fafc; font-weight: 800; border-top: 2px solid #cbd5e1;}
@@ -43,7 +43,7 @@ tbody tr:nth-child(even){background:#f8fafc}
 .canvas-container{position:relative;height:280px}
 
 /* STYLE HIGHLIGHT */
-.highlight-box{background:#f0fdf4;border-left:5px solid #16a34a;border-radius:8px;padding:20px;margin-top:20px;box-shadow:0 4px 10px rgba(0,0,0,.03)}
+.highlight-box{background:#fffbeb;border-left:5px solid #f59e0b;border-radius:8px;padding:20px;margin-top:20px;box-shadow:0 4px 10px rgba(0,0,0,.03)}
 .highlight-box h4{font-size:15px;font-weight:800;margin-bottom:15px;color:#1e293b}
 .highlight-content{font-size:13.5px;line-height:1.7;color:#1e293b}
 
@@ -64,7 +64,7 @@ tbody tr:nth-child(even){background:#f8fafc}
 <div class="dashboard">
     <div class="main-header">
         <h1>4. Kompensasi Akhir Masa Kontrak</h1>
-        <p>Update Data: <b>20 November 2026</b> | PT. Swadharma Sarana Informatika</p>
+        <p>Update Data: <b>27 November 2026</b> | PT. Swadharma Sarana Informatika</p>
     </div>
     <div class="data-section">
         <div id="dataContent"></div>
@@ -74,17 +74,17 @@ tbody tr:nth-child(even){background:#f8fafc}
 <script>
 function fNum(num) { return num.toLocaleString('id-ID'); }
 
-// Data Kompensasi November (Update Teks Keterangan)
+// Data Kompensasi November (Target Desember)
 var kompData = [
-    { no: 1, prog: 'Kompensasi', bln: 'November', unit: 'SSI', org: 1, rp: 4932640, ket: 'MK > 5 Thn (Sudah Realisasi)', tgl: '13/11/2026', status: 'Done' },
-    { no: 1, prog: 'Kompensasi', bln: 'November', unit: 'SSI', org: 41, rp: 326057511, ket: 'Pegawai yang habis kontrak di bulan Oktober (PKWT - 1 Thn)', tgl: '20/11/2026', status: 'Done' },
-    { no: 1, prog: 'Kompensasi', bln: 'November', unit: 'JST', org: 142, rp: 523555732, ket: 'MK > 5 Thn (Sudah Realisasi)', tgl: '13/11/2026', status: 'Done' },
-    { no: 1, prog: 'Kompensasi', bln: 'November', unit: 'JST', org: 9, rp: 46919885, ket: 'Pegawai yang habis kontrak di bulan Oktober (PKWT - 1 Thn)', tgl: '20/11/2026', status: 'Done' }
+    { no: 1, prog: 'Kompensasi', bln: 'Desember', unit: 'SSI', org: 5, rp: 10944979, ket: 'Kompensasi Akhir Masa Kontrak November (Jeda) - PB (1x Upah)', tgl: '11/12/2026', status: 'Target On-Progress' },
+    { no: 1, prog: 'Kompensasi', bln: 'Desember', unit: 'SSI', org: 49, rp: 406661719, ket: 'Kompensasi Akhir Masa Kontrak November-2026 (MK-1 Th)', tgl: '18/12/2026', status: 'Target On-Progress' },
+    { no: 1, prog: 'Kompensasi', bln: 'Desember', unit: 'JST', org: 56, rp: 114062714, ket: 'Kompensasi Akhir Masa Kontrak November (Jeda) - PB (1x Upah)', tgl: '11/12/2026', status: 'Target On-Progress' },
+    { no: 1, prog: 'Kompensasi', bln: 'Desember', unit: 'JST', org: 55, rp: 274826477, ket: 'Kompensasi Akhir Masa Kontrak November-2026 (MK-1 Th)', tgl: '18/12/2026', status: 'Target On-Progress' }
 ];
 
 // Kalkulasi Total
-var totOrg = 1 + 41 + 142 + 9;
-var totRp = 4932640 + 326057511 + 523555732 + 46919885;
+var totOrg = 5 + 49 + 56 + 55;
+var totRp = 10944979 + 406661719 + 114062714 + 274826477;
 
 var tblKomp = '';
 kompData.forEach(function(r, index) {
@@ -95,7 +95,7 @@ kompData.forEach(function(r, index) {
         tblKomp += `
             <td rowspan="${kompData.length}" style="font-weight:bold; font-size:14px;">${r.no}</td>
             <td rowspan="${kompData.length}" style="font-weight:bold;">${r.prog}</td>
-            <td rowspan="${kompData.length}" style="font-weight:bold; background:#fef3c7;">${r.bln}</td>
+            <td rowspan="${kompData.length}" style="font-weight:bold; background:#dcfce7;">${r.bln}</td>
         `;
     }
     
@@ -108,7 +108,7 @@ kompData.forEach(function(r, index) {
         <td class="total-cell">${fNum(r.rp)}</td>
         <td style="text-align:left; font-size:12px;">${r.ket}</td>
         <td>${r.tgl}</td>
-        <td class="status-done">${r.status}</td>
+        <td class="status-target">${r.status}</td>
     </tr>`;
 });
 
@@ -118,7 +118,7 @@ tblKomp += `
         <td colspan="4" style="text-align:right; padding-right:15px;">TOTAL KESELURUHAN</td>
         <td style="color:#dc2626;">${fNum(totOrg)}</td>
         <td style="color:#16a34a; text-align:center;">${fNum(totRp)}</td>
-        <td colspan="3" style="text-align:left; font-size:11px; color:#64748b; font-style:italic;">*Seluruh tagihan telah selesai dibayarkan</td>
+        <td colspan="3" style="text-align:left; font-size:11px; color:#64748b; font-style:italic;">*Target realisasi pada tanggal 11 & 18 Desember 2026</td>
     </tr>
 `;
 
@@ -159,16 +159,16 @@ var content = `
     </div>
     
     <div class="highlight-box">
-        <h4>✅ Highlight (Status: COMPLETED) :</h4>
+        <h4>📌 Highlight :</h4>
         <div class="highlight-content">
             <div class="desc-list">
-                <div class="num">4.1 Status Realisasi</div>
+                <div class="num">4.1 Target Pembayaran</div>
                 <div class="colon">:</div>
-                <div class="val"><b>Luar biasa!</b> Seluruh kewajiban kompensasi akhir masa kontrak untuk periode November 2026 telah <b>100% selesai (Done)</b> dibayarkan.</div>
+                <div class="val">Terdapat <b>4 batch pembayaran</b> kompensasi yang saat ini berstatus <b>Target On-Progress</b> dengan total nilai <b>Rp 806,5 Juta</b> untuk <b>165 pegawai</b> (54 SSI & 111 JST).</div>
                 
-                <div class="num">4.2 Rincian Pencapaian</div>
+                <div class="num">4.2 Timeline Realisasi</div>
                 <div class="colon">:</div>
-                <div class="val">Total realisasi mencapai <b>Rp 901,4 Juta</b> untuk <b>193 pegawai</b> (42 SSI & 151 JST). Pembayaran telah dituntaskan pada tanggal 13/11 dan 20/11/2026.</div>
+                <div class="val">Pembayaran Kompensasi Akhir Masa Kontrak (Jeda) ditargetkan selesai pada tanggal <b>11 Desember 2026</b>. Sedangkan untuk Kompensasi MK-1 Th ditargetkan selesai pada tanggal <b>18 Desember 2026</b>.</div>
             </div>
         </div>
     </div>
@@ -176,23 +176,25 @@ var content = `
 document.getElementById('dataContent').innerHTML = content;
 
 setTimeout(() => {
-    // Donat: 100% Done (Hijau)
+    // Donat: SSI vs JST
+    var totSsi = 10944979 + 406661719;
+    var totJst = 114062714 + 274826477;
     new Chart(document.getElementById('chartKompensasi'), { 
         type: 'doughnut', 
         data: { 
-            labels: ['Done (13/11 & 20/11)', 'On-Progress'], 
-            datasets: [{ data: [totRp, 0], backgroundColor: ['#16a34a', '#cbd5e1'], borderWidth: 4, borderColor: '#fff' }] 
+            labels: ['SSI', 'JST'], 
+            datasets: [{ data: [totSsi, totJst], backgroundColor: ['#dc2626', '#7c3aed'], borderWidth: 4, borderColor: '#fff' }] 
         }, 
         options: { responsive: true, maintainAspectRatio: false, cutout: '60%', plugins: { legend: { position: 'bottom' } } } 
     });
 
-    // Bar: Jumlah Orang per Unit (Semua Hijau)
+    // Bar: Jumlah Orang per Unit
     new Chart(document.getElementById('chartKompensasiBar'), { 
         type: 'bar', 
         data: { 
             labels: ['SSI', 'JST'], 
             datasets: [
-                { label: 'Done', data: [1+41, 142+9], backgroundColor: '#16a34a', borderRadius: 4 }
+                { label: 'Jumlah Orang', data: [54, 111], backgroundColor: ['#dc2626', '#7c3aed'], borderRadius: 4 }
             ] 
         }, 
         options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } } 

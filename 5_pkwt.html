@@ -2,16 +2,18 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<title>5. PKWT Pegawai</title>
+<title>5. PKWT Pegawai SSI dan Alih Daya</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Segoe UI',Arial,sans-serif;background:#eef2f7;padding:20px;color:#1e293b}
-.dashboard{max-width:1200px;margin:0 auto}
+.dashboard{max-width:1350px;margin:0 auto}
 .main-header{background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff;padding:25px 30px;border-radius:14px;margin-bottom:25px;box-shadow:0 10px 25px rgba(0,0,0,.15)}
 .main-header h1{font-size:22px;font-weight:700}
 .main-header p{font-size:14px;opacity:.8;margin-top:5px}
 .data-section{background:#fff;border-radius:14px;padding:25px;box-shadow:0 10px 30px rgba(0,0,0,.06)}
+
+/* STYLE TABEL UTAMA PKWT */
 .table-container{overflow-x:auto;margin-bottom:25px;border-radius:8px;border:1px solid #e2e8f0}
 table{width:100%;border-collapse:collapse;text-align:center;font-size:13px}
 thead th{padding:12px 8px;font-weight:700;font-size:11px;text-transform:uppercase;color:#fff;border-right:1px solid rgba(255,255,255,.15)}
@@ -22,25 +24,37 @@ tbody tr:nth-child(even){background:#f8fafc}
 tbody tr:last-child{font-weight:bold; background:#f1f5f9; border-top:2px solid #cbd5e1;}
 .status-done{color:#16a34a;font-weight:bold}
 .status-prog{color:#dc2626;font-weight:bold}
+
+/* STYLE TABEL PLAN ACTIVITY */
+.activity-title {font-size: 16px; font-weight: 700; margin: 30px 0 15px; color: #1e293b;}
+.tbl-activity { width: 100%; border-collapse: collapse; font-size: 13px; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,.03);}
+.tbl-activity th { background: #16a34a; color: #fff; padding: 12px 8px; border: 1px solid #15803d; font-weight: 700; text-align: center;}
+.tbl-activity td { padding: 12px 8px; border: 1px solid #cbd5e1; color: #334155; text-align: left; vertical-align: middle;}
+.tbl-activity td:nth-child(1), .tbl-activity td:nth-child(3), .tbl-activity td:nth-child(4) { text-align: center; }
+.tbl-activity tr:nth-child(even) td { background: #f8fafc; }
+.status-due { color: #dc2626; font-weight: bold; font-style: italic; }
+.status-done-act { color: #16a34a; font-weight: bold; font-style: italic; }
+
+/* CHARTS */
 .chart-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px}
 .chart-card{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:15px}
 .chart-card h3{font-size:13px;font-weight:700;margin-bottom:15px;color:#475569;text-align:center}
 .canvas-container{position:relative;height:280px}
 
 /* STYLE HIGHLIGHT KHUSUS NO. 5 */
-.highlight-box{background:#f0fdf4;border-left:5px solid #16a34a;border-radius:8px;padding:20px;margin-top:20px;box-shadow:0 4px 10px rgba(0,0,0,.03)}
+.highlight-box{background:#fffbeb;border-left:5px solid #f59e0b;border-radius:8px;padding:20px;margin-top:20px;box-shadow:0 4px 10px rgba(0,0,0,.03)}
 .highlight-box h4{font-size:15px;font-weight:800;margin-bottom:15px;color:#1e293b}
 .highlight-content{font-size:13.5px;line-height:1.7;color:#1e293b;}
 .highlight-content p { margin-bottom: 10px; }
 .highlight-content b { color: #0f172a; }
-.highlight-content .target-box { background: #ffffff; padding: 15px; border-radius: 8px; border: 1px dashed #86efac; margin-top: 15px;}
+.highlight-content .target-box { background: #fff; padding: 15px; border-radius: 8px; border: 1px dashed #fcd34d; margin-top: 15px;}
 </style>
 </head>
 <body>
 <div class="dashboard">
     <div class="main-header">
-        <h1>5. Progress Penyelesaian PKWT Karyawan SSI dan Alih Daya (JST)</h1>
-        <p>Update per <b>20 November 2026</b> | PT. Swadharma Sarana Informatika</p>
+        <h1>5. PKWT Pegawai SSI dan Alih Daya (JST)</h1>
+        <p>Update per <b>27 November 2026</b> | PT. Swadharma Sarana Informatika</p>
     </div>
     <div class="data-section">
         <div id="dataContent"></div>
@@ -48,19 +62,19 @@ tbody tr:last-child{font-weight:bold; background:#f1f5f9; border-top:2px solid #
 </div>
 
 <script>
-// Data Update 20 November 2026 (100% DONE)
+// Data Update 27 November 2026 (Progres Desember 0%)
 var pkwtData = [
-    { reg:'PUSAT', total:34, done:34, prog:0, pDone:'100,00%', pProg:'0,00%' },
-    { reg:'REG-1', total:125, done:125, prog:0, pDone:'100,00%', pProg:'0,00%' },
-    { reg:'REG-2', total:151, done:151, prog:0, pDone:'100,00%', pProg:'0,00%' },
-    { reg:'REG-3', total:352, done:352, prog:0, pDone:'100,00%', pProg:'0,00%' },
-    { reg:'REG-4', total:147, done:147, prog:0, pDone:'100,00%', pProg:'0,00%' },
-    { reg:'REG-5', total:111, done:111, prog:0, pDone:'100,00%', pProg:'0,00%' },
-    { reg:'REG-6', total:130, done:130, prog:0, pDone:'100,00%', pProg:'0,00%' },
-    { reg:'REG-7', total:188, done:188, prog:0, pDone:'100,00%', pProg:'0,00%' },
-    { reg:'REG-8', total:76, done:76, prog:0, pDone:'100,00%', pProg:'0,00%' },
-    { reg:'REG-9', total:84, done:84, prog:0, pDone:'100,00%', pProg:'0,00%' },
-    { reg:'REG-10', total:81, done:81, prog:0, pDone:'100,00%', pProg:'0,00%' }
+    { reg:'PUSAT', total:32, done:0, prog:32, pDone:'0,00%', pProg:'100,00%' },
+    { reg:'REG-1', total:134, done:0, prog:134, pDone:'0,00%', pProg:'100,00%' },
+    { reg:'REG-2', total:174, done:0, prog:174, pDone:'0,00%', pProg:'100,00%' },
+    { reg:'REG-3', total:336, done:0, prog:336, pDone:'0,00%', pProg:'100,00%' },
+    { reg:'REG-4', total:26, done:0, prog:26, pDone:'0,00%', pProg:'100,00%' },
+    { reg:'REG-5', total:79, done:0, prog:79, pDone:'0,00%', pProg:'100,00%' },
+    { reg:'REG-6', total:148, done:0, prog:148, pDone:'0,00%', pProg:'100,00%' },
+    { reg:'REG-7', total:129, done:0, prog:129, pDone:'0,00%', pProg:'100,00%' },
+    { reg:'REG-8', total:90, done:0, prog:90, pDone:'0,00%', pProg:'100,00%' },
+    { reg:'REG-9', total:57, done:0, prog:57, pDone:'0,00%', pProg:'100,00%' },
+    { reg:'REG-10', total:111, done:0, prog:111, pDone:'0,00%', pProg:'100,00%' }
 ];
 
 var tblPkwt = '';
@@ -68,10 +82,29 @@ pkwtData.forEach(function(r) {
     tblPkwt += `<tr>
         <td style="font-weight:bold;">${r.reg}</td>
         <td>${r.total}</td>
-        <td class="status-done">${r.done}</td>
-        <td class="status-done">${r.pDone}</td>
-        <td style="color:#94a3b8;">${r.prog}</td>
-        <td style="color:#94a3b8;">${r.pProg}</td>
+        <td style="color:#94a3b8;">${r.done === 0 ? '-' : r.done}</td>
+        <td style="color:#94a3b8;">${r.pDone}</td>
+        <td class="status-prog">${r.prog}</td>
+        <td class="status-prog">${r.pProg}</td>
+    </tr>`;
+});
+
+// Data Plan Activity
+var activityData = [
+    { no: 1, act: 'Follow up Penerbitan Surat PKWT pegawai (SSI/JST) bulan Desember-2026', tgl: '04/12/2026', status: 'Due Date', class: 'status-due' },
+    { no: 1, act: 'Follow up Penerbitan Surat Habis Kontrak pegawai (SSI/JST) bulan Desember-2026', tgl: '04/12/2026', status: 'Due Date', class: 'status-due' },
+    { no: 2, act: 'Follow up pembuatan Tanda Pengenal Pegawai (TPP) bulan November-2026', tgl: '27/11/2026', status: 'Done', class: 'status-done-act' },
+    { no: 3, act: 'Follow up Update Perpanjangan Kontrak pegawai (SSI/JST) bulan November-2026', tgl: '27/11/2026', status: 'Done', class: 'status-done-act' },
+    { no: 4, act: 'Follow up Update Pegawai (Perpanjang / tidak perpanjang dan Resign) via Nitro, Email dan Spreadsheet', tgl: '27/11/2026', status: 'Done', class: 'status-done-act' }
+];
+
+var tblAct = '';
+activityData.forEach(function(r) {
+    tblAct += `<tr>
+        <td>${r.no}</td>
+        <td>${r.act}</td>
+        <td>${r.tgl}</td>
+        <td class="${r.class}">${r.status}</td>
     </tr>`;
 });
 
@@ -81,7 +114,7 @@ var content = `
             <thead>
                 <tr>
                     <th class="h-q" rowspan="2">Region</th>
-                    <th class="h-tot" rowspan="2">Total November 2026</th>
+                    <th class="h-tot" rowspan="2">Total Desember 2026</th>
                     <th class="h-glo" colspan="2">DONE</th>
                     <th class="h-ssi" colspan="2">ON-PROGRESS</th>
                 </tr>
@@ -96,44 +129,56 @@ var content = `
                 ${tblPkwt}
                 <tr>
                     <td>TOTAL</td>
-                    <td>1.479</td>
-                    <td class="status-done">1.479</td>
-                    <td class="status-done">100,00%</td>
-                    <td style="color:#94a3b8;">0</td>
+                    <td>1.316</td>
+                    <td style="color:#94a3b8;">-</td>
                     <td style="color:#94a3b8;">0,00%</td>
+                    <td class="status-prog">1.316</td>
+                    <td class="status-prog">100,00%</td>
                 </tr>
             </tbody>
         </table>
     </div>
+
     <div class="chart-grid">
         <div class="chart-card"><h3>🍩 Rasio Penyelesaian PKWT</h3><div class="canvas-container"><canvas id="chartPkwt"></canvas></div></div>
         <div class="chart-card"><h3>📊 Status PKWT Per Region</h3><div class="canvas-container"><canvas id="chartPkwtBar"></canvas></div></div>
     </div>
     
+    <div class="activity-title">📋 Tambahan Data: Plan-Activity Personalia (Nov 2026)</div>
+    <table class="tbl-activity">
+        <thead>
+            <tr>
+                <th style="width: 5%;">No.</th>
+                <th style="width: 60%;">Plan- Activity</th>
+                <th style="width: 15%;">Tanggal Penyelesaian (Target)</th>
+                <th style="width: 20%;">Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            ${tblAct}
+        </tbody>
+    </table>
+
     <div class="highlight-box">
-        <h4>✅ Highlight (Status: COMPLETED) :</h4>
+        <h4>📌 Highlight :</h4>
         <div class="highlight-content">
-            <p><b>1. Capaian Keseluruhan:</b> <b>Luar biasa!</b> Seluruh proses PKWT untuk <b>1.479 karyawan</b> telah <b>100% selesai (DONE)</b> dan ditandatangani oleh masing-masing pegawai. Tidak ada lagi sisa pekerjaan yang berstatus <i>On-Progress</i>.</p>
-            <p><b>2. Pemerataan Region:</b> Seluruh 11 Region (PUSAT, REG-1 s.d REG-10) berhasil menuntaskan targetnya masing-masing dengan persentase <b>100% Done</b>. Target penyelesaian sebelum tanggal 20 November 2026 telah terpenuhi sepenuhnya.</p>
-            <p><b>3. Dampak Positif:</b> Penyelesaian ini menutup potensi temuan administrasi di akhir bulan dan memastikan seluruh hak serta kewajiban hukum terkait masa kerja telah terpenuhi dengan rapi.</p>
-            
-            <div class="target-box">
-                <b>To Do :</b> Tetap pertahankan ketertiban dokumentasi fisik/digital PKWT ini untuk keperluan audit di masa mendatang. Apresiasi setinggi-tingginya kepada seluruh tim Personalia dan Region atas kerja kerasnya!
-            </div>
+            <p><b>1. Status PKWT Desember:</b> Dari total <b>1.316 karyawan</b> yang akan masuk proses PKWT bulan Desember, saat ini <b>100% masih berstatus ON-PROGRESS (0% Done)</b>. Hal ini dikarenakan proses penerbitan PKWT baru akan dilaksanakan pada minggu pertama bulan Desember 2026.</p>
+            <p><b>2. Pencapaian Personalia (Nov):</b> Tim Personalia telah berhasil menuntaskan 3 aktivitas krusial pada tanggal 27 November 2026, meliputi: Pembuatan TPP, Update Perpanjangan Kontrak, dan Update Data Pegawai (Resign/Mangkir).</p>
+            <p><b>3. Tindak Lanjut:</b> Fokus utama tim saat ini adalah menyelesaikan <i>Due Date</i> pada tanggal <b>04 Desember 2026</b> untuk penerbitan Surat PKWT dan Surat Habis Kontrak.</p>
         </div>
     </div>
 `;
 document.getElementById('dataContent').innerHTML = content;
 
 setTimeout(() => {
-    // Donat: Sepenuhnya Hijau (100% Done)
+    // Donat: 0 Done, 1316 On-Progress
     new Chart(document.getElementById('chartPkwt'), { 
         type: 'doughnut', 
-        data: { labels: ['Done (1.479)', 'On-Progress (0)'], datasets: [{ data: [1479, 0], backgroundColor: ['#16a34a', '#dc2626'], borderWidth: 4, borderColor: '#fff' }] }, 
+        data: { labels: ['Done (0)', 'On-Progress (1.316)'], datasets: [{ data: [0, 1316], backgroundColor: ['#16a34a', '#dc2626'], borderWidth: 4, borderColor: '#fff' }] }, 
         options: { responsive: true, maintainAspectRatio: false, cutout: '60%', plugins: { legend: { position: 'bottom' } } } 
     });
 
-    // Grafik Batang: Hanya menampilkan batang Hijau
+    // Grafik Batang: Menampilkan batang Merah (On-Progress) penuh
     new Chart(document.getElementById('chartPkwtBar'), { 
         type: 'bar', 
         data: { 

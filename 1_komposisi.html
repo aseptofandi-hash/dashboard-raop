@@ -32,7 +32,7 @@ tbody td{padding:10px 8px;border-bottom:1px solid #e2e8f0;color:#334155;text-ali
 tbody tr:nth-child(even){background:#f8fafc}
 .total-cell{font-weight:800;background:#f1f5f9}
 
-/* Baris Total Jan-Nov */
+/* Baris Total Jan-Des */
 .row-total-akumulatif { background: #e2e8f0 !important; font-weight: 800; border-top: 2px solid #94a3b8; }
 .row-total-akumulatif td { color: #0f172a; padding: 12px 8px;}
 
@@ -65,7 +65,7 @@ tbody tr:nth-child(even){background:#f8fafc}
 <div class="dashboard">
     <div class="main-header">
         <h1>1. Komposisi Pegawai</h1>
-        <p>Update Data: <b>20 November 2026</b> | PT. Swadharma Sarana Informatika</p>
+        <p>Update Data: <b>27 November 2026</b> | PT. Swadharma Sarana Informatika</p>
     </div>
     <div class="data-section">
         <div id="dataContent"></div>
@@ -75,7 +75,7 @@ tbody tr:nth-child(even){background:#f8fafc}
 <script>
 function fNum(num) { return num.toLocaleString('id-ID'); }
 
-// Data Komposisi Lengkap
+// Data Komposisi Lengkap (Koreksi Desember: Pengganti & Project = 0)
 var komposisiData = [
 {q:'I', b:'Jan', ssi:454, jstLama:4261, jstPeng:75, jstProj:0, glo:333, dika:60, total:5183, diff:-62},
 {q:'I', b:'Feb', ssi:447, jstLama:4334, jstPeng:57, jstProj:192, glo:332, dika:51, total:5413, diff:230},
@@ -87,7 +87,8 @@ var komposisiData = [
 {q:'III', b:'Agustus', ssi:523, jstLama:4435, jstPeng:62, jstProj:12, glo:332, dika:41, total:5405, diff:51},
 {q:'III', b:'September', ssi:528, jstLama:4461, jstPeng:53, jstProj:60, glo:332, dika:41, total:5475, diff:70},
 {q:'IV', b:'Oktober', ssi:535, jstLama:4588, jstPeng:35, jstProj:28, glo:332, dika:41, total:5559, diff:84},
-{q:'IV', b:'November', ssi:535, jstLama:4595, jstPeng:31, jstProj:21, glo:332, dika:41, total:5555, diff:-4}
+{q:'IV', b:'November', ssi:535, jstLama:4595, jstPeng:31, jstProj:21, glo:332, dika:41, total:5555, diff:-4},
+{q:'IV', b:'Desember', ssi:530, jstLama:4578, jstPeng:0, jstProj:0, glo:332, dika:41, total:5481, diff:-74} // KOREKSI DI SINI
 ];
 
 // Detail Project per Bulan (Untuk Tooltip Interaktif)
@@ -102,10 +103,11 @@ var projectDetails = {
     'Agustus': 'Project Kolaborasi CR-FLM BSI, KDMP, Bank NTB.',
     'September': 'Project Kolaborasi CR-FLM BSI, CR FLM BSI, KDMP.',
     'Oktober': 'Project BSI, KDMP, Bank NTB.',
-    'November': 'Project Kolaborasi CR-FLM BSI, CR FLM Bank NTB Syariah, Project KDMP.'
+    'November': 'Project Kolaborasi CR-FLM BSI, CR FLM Bank NTB Syariah, Project KDMP.',
+    'Desember': '-'
 };
 
-// Hitung Total Akumulatif Jan-Nov
+// Hitung Total Akumulatif Jan-Des
 var totalPeng = 0, totalProj = 0;
 komposisiData.forEach(function(d) {
     totalPeng += d.jstPeng;
@@ -117,12 +119,18 @@ var tbl = '';
 komposisiData.forEach(function(r, i) {
     var isNewQ = (i === 0 || komposisiData[i-1].q !== r.q);
     var rowSpan = komposisiData.filter(d => d.q === r.q).length;
-    var hl = (r.b === 'November') ? 'style="background:#fffbeb;font-weight:bold;"' : '';
+    
+    // Highlight baris Desember
+    var hl = (r.b === 'Desember') ? 'style="background:#fffbeb;font-weight:bold;"' : '';
+
     tbl += '<tr ' + hl + '>';
     if(isNewQ) tbl += '<td rowspan="'+rowSpan+'" style="font-weight:bold;background:#f1f5f9;">'+r.q+'</td>';
     tbl += '<td>'+r.b+'</td>';
     tbl += '<td>'+fNum(r.ssi)+'</td>';
-    tbl += '<td>'+fNum(r.jstLama)+'</td><td>'+fNum(r.jstPeng)+'</td><td>'+fNum(r.jstProj)+'</td>';
+    tbl += '<td>'+fNum(r.jstLama)+'</td>';
+    // Tampilkan strip (-) jika 0
+    tbl += '<td>'+(r.jstPeng === 0 ? '-' : fNum(r.jstPeng))+'</td>';
+    tbl += '<td>'+(r.jstProj === 0 ? '-' : fNum(r.jstProj))+'</td>';
     tbl += '<td>'+fNum(r.glo)+'</td><td>'+fNum(r.dika)+'</td>';
     tbl += '<td class="total-cell">'+fNum(r.total)+'</td>';
     tbl += '<td style="color:'+(r.diff>=0?'#16a34a':'#dc2626')+'; font-weight:bold;">'+(r.diff>=0?'+':'')+fNum(r.diff)+'</td>';
@@ -132,7 +140,7 @@ komposisiData.forEach(function(r, i) {
 // Tambahkan Baris Total Akumulatif di Bawah Tabel
 tbl += `
     <tr class="row-total-akumulatif">
-        <td colspan="4">TOTAL AKUMULATIF (JAN - NOV)</td>
+        <td colspan="4">TOTAL AKUMULATIF (JAN - DES)</td>
         <td style="color:#b45309;">${fNum(totalPeng)}</td>
         <td style="color:#7c3aed;">${fNum(totalProj)}</td>
         <td colspan="4"></td>
@@ -179,40 +187,30 @@ var content = `
     </div>
     
     <div class="highlight-box">
-        <h4>📌 Highlight :</h4>
+        <h4>📌 Highlight (Cut-off 27 Nov 2026) :</h4>
         <div class="highlight-content">
             <table class="mini-table">
                 <tr><th>Indikator</th><th class="bg-red">SSI</th><th class="bg-blue">JST</th><th class="bg-green">Total</th></tr>
-                <tr><td>Pegawai masuk</td><td>5</td><td>193</td><td>198</td></tr>
-                <tr><td>Pegawai keluar</td><td>6</td><td>196</td><td>202</td></tr>
-                <tr class="row-red"><td>Selisih (-/+)</td><td>-1</td><td>-3</td><td>-4</td></tr>
+                <tr><td>Pegawai masuk</td><td>0</td><td>0</td><td>0</td></tr>
+                <tr><td>Pegawai keluar</td><td>5</td><td>69</td><td>74</td></tr>
+                <tr class="row-red"><td>Selisih (-/+)</td><td>-5</td><td>-69</td><td>-74</td></tr>
             </table>
             <div class="p-1">
-                Komposisi pegawai SSI dan Alih Daya Q-4 s.d <b>20 November 2026</b> mengalami penurunan sebanyak <b>-4 orang</b> menjadi <b>5.555 orang</b> dibandingkan bulan Oktober 2026 (turun sekitar 0,07%).
+                Komposisi sementara jumlah Pegawai SSI dan Pegawai Alih Daya (JST/GLO/DIKA) pada Q-4 s.d Tgl. <b>27 November 2026</b> mengalami Penurunan sebanyak <b>-74 Orang</b> dibandingkan dengan posisi bulan sebelumnya menjadi <b>5.481 Orang</b> atau turun sekitar <b>1,35%</b>. Dengan rincian sbb:
                 <div class="desc-list" style="margin-top:10px;">
                     <div style="margin-bottom: 8px;">
-                        <i>- Pegawai SSI (Out)</i> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: <b style="color:#dc2626;">- 6 Orang</b>, (2) Org Undur diri; (1) Orang Jeda; (1) Pensiun Dini; (2) Alihdaya.
+                        <i>- Pegawai SSI (Out)</i> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: <b style="color:#dc2626;">- 5 Orang</b>, terdiri dari: (5) Orang Jeda.
                     </div>
                     <div style="margin-bottom: 8px;">
-                        <i>- Pegawai JST (Out)</i> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: <b style="color:#dc2626;">- 196 Orang</b>, (142) Org Jeda; (35) Org Undur diri; (18) Org Tidak Diperpanjang; (1) Org MD.
-                    </div>
-                    <div style="margin-bottom: 8px;">
-                        <i>- Pegawai JST (IN)</i> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: <b style="color:#16a34a;">+ 193 Orang</b>, (141) Org New Jeda; (31) Org Pengganti; (21) Org New Project (Kolaborasi CR-FLM BSI, Bank NTB Syariah, KDMP).
-                    </div>
-                    <div>
-                        <i>- Pegawai SSI (IN)</i> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: <b style="color:#16a34a;">+ 5 Orang</b> New Jeda;
+                        <i>- Pegawai JST (Out)</i> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: <b style="color:#dc2626;">- 69 Orang</b>, terdiri dari: (56) Org Jeda; (11) Org Undur diri; (2) Org Tidak Diperpanjang.
                     </div>
                 </div>
             </div>
             <div class="clear"></div>
             
-            <!-- NARASI SUDAH DIKOREKSI (TANPA ISTILAH NON-PROJECT) -->
             <div class="p-2">
-                <b>Analisa Akumulatif Pegawai Baru (Jan - Nov 2026):</b><br>
-                Selama kurun waktu Januari s.d November 2026, total penambahan **Pegawai Pengganti** mencapai <b>${fNum(totalPeng)} orang</b>, dan penambahan **Pegawai Baru Project** mencapai <b>${fNum(totalProj)} orang</b>. Sehingga total keseluruhan penambahan pegawai baru selama kurang lebih 11 bulan ini adalah sebanyak <b>${fNum(totalPegawaiBaru)} Orang</b>.
-            </div>
-            <div class="p-3">
-                Berdasarkan data Komposisi Pegawai dari <b>Januari s.d November 2026</b>, terjadi penambahan total pegawai (keseluruhan) sebesar <b>+372 orang</b> atau tumbuh <b>+7,18%</b>.
+                <b>Analisa Akumulatif Pegawai Baru (Jan - Des 2026):</b><br>
+                Selama kurun waktu Januari s.d Desember 2026, total penambahan **Pegawai Pengganti** mencapai <b>${fNum(totalPeng)} orang</b>, dan penambahan **Pegawai Baru Project** mencapai <b>${fNum(totalProj)} orang</b>. Sehingga total keseluruhan penambahan pegawai baru selama 1 tahun ini adalah sebanyak <b>${fNum(totalPegawaiBaru)} Orang</b>.
             </div>
         </div>
     </div>
