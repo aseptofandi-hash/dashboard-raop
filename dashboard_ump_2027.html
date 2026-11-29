@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Dashboard UMP/UMK 2027 - 27 Nov 2026</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
+    body { background-color: #eef2f7; padding: 30px; color: #1e293b; }
+    .dashboard { max-width: 1300px; margin: 0 auto; }
+
+    /* HEADER */
+    .main-header { background: linear-gradient(135deg, #0f172a, #1e3a8a); color: #fff; padding: 25px 30px; border-radius: 14px; margin-bottom: 25px; box-shadow: 0 10px 25px rgba(0,0,0,.15); }
+    .main-header h1 { font-size: 24px; font-weight: 800; }
+    .main-header p { font-size: 14px; opacity: .8; margin-top: 5px; }
+
+    /* KPI CARDS */
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin-bottom: 25px; }
+    .kpi-card { background: #fff; border-radius: 10px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-left: 5px solid #3b82f6; }
+    .kpi-card.green { border-left-color: #16a34a; }
+    .kpi-card.red { border-left-color: #dc2626; }
+    .kpi-card.orange { border-left-color: #f59e0b; }
+    .kpi-card .label { font-size: 11px; text-transform: uppercase; font-weight: 700; color: #64748b; margin-bottom: 5px; }
+    .kpi-card .value { font-size: 24px; font-weight: 800; color: #0f172a; }
+    .kpi-card .desc { font-size: 12px; color: #64748b; margin-top: 5px; }
+
+    /* SECTION TITLE */
+    .section-title { font-size: 18px; font-weight: 700; margin: 30px 0 15px; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px; }
+
+    /* TABLE */
+    .table-container { background: #fff; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,.05); overflow-x: auto; margin-bottom: 25px; padding: 20px; }
+    table { width: 100%; border-collapse: collapse; text-align: center; font-size: 13px; }
+    th { background: #f8fafc; color: #475569; padding: 12px; border-bottom: 2px solid #e2e8f0; font-weight: 700; border: 1px solid #cbd5e1; }
+    td { padding: 10px; border-bottom: 1px solid #e2e8f0; color: #334155; border: 1px solid #cbd5e1; }
+    tr:nth-child(even) td { background: #f8fafc; }
+    .text-red { color: #dc2626; font-weight: bold; }
+    .text-green { color: #16a34a; font-weight: bold; }
+
+    /* CHART GRID */
+    .chart-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 25px; }
+    .chart-card { background: #fff; border-radius: 12px; padding: 20px; box-shadow: 0 5px 15px rgba(0,0,0,.05); }
+    .chart-card h3 { font-size: 14px; font-weight: 700; color: #475569; margin-bottom: 15px; text-align: center; }
+    .canvas-container { position: relative; height: 350px; width: 100%; }
+
+    /* HIGHLIGHT */
+    .highlight-box { background: #fffbeb; border-left: 5px solid #f59e0b; border-radius: 8px; padding: 20px; margin-top: 20px; box-shadow: 0 4px 10px rgba(0,0,0,.03); }
+    .highlight-box.danger { background: #fef2f2; border-left-color: #dc2626; }
+    .highlight-box.info { background: #eff6ff; border-left-color: #3b82f6; }
+    .highlight-box h4 { font-size: 15px; font-weight: 800; margin-bottom: 12px; }
+    .highlight-box ul { list-style: none; padding-left: 0; font-size: 13.5px; line-height: 1.8; }
+    .highlight-box li { padding-left: 20px; position: relative; margin-bottom: 8px; }
+    .highlight-box li::before { content: '▪'; position: absolute; left: 0; color: #f59e0b; font-weight: bold; }
+    .highlight-box.danger li::before { color: #dc2626; }
+    .highlight-box.info li::before { color: #3b82f6; }
+
+    @media (max-width: 1024px) {
+        .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+        .chart-grid { grid-template-columns: 1fr; }
+    }
+</style>
+</head>
+<body>
+<div class="dashboard">
+
+    <!-- HEADER -->
+    <div class="main-header">
+        <h1>📊 Perkembangan Penetapan UMP/UMK 2027</h1>
+        <p>Update per <b>27 November 2026</b> | Sumber: Kemnaker, Kemendagri, Katadata, Kompas</p>
+    </div>
+
+    <!-- KPI CARDS -->
+    <div class="kpi-grid">
+        <div class="kpi-card green">
+            <div class="label">Provinsi Sudah SK</div>
+            <div class="value">33 Provinsi</div>
+            <div class="desc">Dari total 38 provinsi (86,8%)</div>
+        </div>
+        <div class="kpi-card red">
+            <div class="label">Provinsi Belum SK</div>
+            <div class="value">5 Provinsi</div>
+            <div class="desc">Kalsel, Sulteng, Sultra, Papua Pegunungan, Papua Selatan</div>
+        </div>
+        <div class="kpi-card orange">
+            <div class="label">UMP Tertinggi</div>
+            <div class="value">DKI Jakarta</div>
+            <div class="desc">Rp 6.136.941</div>
+        </div>
+        <div class="kpi-card blue">
+            <div class="label">UMP Terendah</div>
+            <div class="value">NTT</div>
+            <div class="desc">Rp 2.602.441</div>
+        </div>
+    </div>
+
+    <!-- TABEL STATUS SK GUBERNUR -->
+    <div class="section-title">1. Status Penetapan SK Gubernur UMP 2027</div>
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Status</th>
+                    <th>Jumlah</th>
+                    <th>Persentase</th>
+                    <th>Keterangan</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="text-green">Sudah Menetapkan (SK)</td>
+                    <td>33</td>
+                    <td>86,8%</td>
+                    <td>Termasuk DKI Jakarta, Jawa Barat, Jawa Tengah, Jawa Timur, Bali, dll.</td>
+                </tr>
+                <tr>
+                    <td class="text-red">Belum Menetapkan</td>
+                    <td>5</td>
+                    <td>13,2%</td>
+                    <td>Kalimantan Selatan, Sulawesi Tengah, Sulawesi Tenggara, Papua Pegunungan, Papua Selatan[reference:0].</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- GRAFIK UMP & KENAIKAN -->
+    <div class="section-title">2. Perbandingan UMP 2027 & Persentase Kenaikan</div>
+    <div class="chart-grid">
+        <div class="chart-card">
+            <h3>📊 UMP 2027 per Provinsi (Top 10 Tertinggi)</h3>
+            <div class="canvas-container"><canvas id="chartUMP"></canvas></div>
+        </div>
+        <div class="chart-card">
+            <h3>📈 Persentase Kenaikan UMP 2027 (Top 10)</h3>
+            <div class="canvas-container"><canvas id="chartKenaikan"></canvas></div>
+        </div>
+    </div>
+
+    <!-- TABEL UMK TERTINGGI & TERENDAH (SAMPLE) -->
+    <div class="section-title">3. UMK Tertinggi & Terendah (Sample Provinsi)</div>
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Provinsi</th>
+                    <th>UMK Tertinggi</th>
+                    <th>Nilai (Rp)</th>
+                    <th>UMK Terendah</th>
+                    <th>Nilai (Rp)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Jawa Barat</td>
+                    <td>Kota Bekasi</td>
+                    <td>6.480.058</td>
+                    <td>Kab. Garut & Pangandaran</td>
+                    <td>3.096.369</td>
+                </tr>
+                <tr>
+                    <td>Jawa Tengah</td>
+                    <td>Kota Semarang</td>
+                    <td>4.011.616</td>
+                    <td>Kab. Purbalingga</td>
+                    <td>2.655.970</td>
+                </tr>
+            </tbody>
+        </table>
+        <p style="font-size: 12px; color: #64748b; margin-top: 10px; font-style: italic;">*Data UMK diambil dari penetapan Gubernur Jawa Barat dan Jawa Tengah per 24-25 November 2026[reference:1][reference:2].</p>
+    </div>
+
+    <!-- HIGHLIGHT ANALISA -->
+    <div class="highlight-box info">
+        <h4>💡 Highlight: Ketimpangan & Kenaikan Ekstrem</h4>
+        <ul>
+            <li><b>Disparitas UMP:</b> Selisih UMP tertinggi (DKI Jakarta Rp 6,13 Jt) dengan terendah (NTT Rp 2,60 Jt) mencapai <b>Rp 3,53 Juta</b> atau <b>2,3 kali lipat</b>.</li>
+            <li><b>Kenaikan Tertinggi:</b> <b>Bali (+42,15%)</b> dan <b>Jawa Barat (+29,44%)</b> mencatat kenaikan paling ekstrem. Hal ini akan sangat membebani operasional SSI di wilayah tersebut.</li>
+            <li><b>Kenaikan Terendah:</b> <b>Maluku Utara (+4%)</b> menjadi yang terendah, diikuti NTT (+5,97%).</li>
+            <li><b>Rata-rata Nasional:</b> Kenaikan UMP 2027 di 33 provinsi mencapai <b>9,52%</b>[reference:3].</li>
+        </ul>
+    </div>
+
+    <div class="highlight-box danger">
+        <h4>⚠️ Implikasi terhadap 124 Lokasi SSI</h4>
+        <ul>
+            <li><b>Mapping Lokasi:</b> SSI perlu memetakan 124 lokasi cabang/remote ke provinsi/kabupaten masing-masing untuk mengetahui dampak UMP/UMK spesifik.</li>
+            <li><b>Lokasi di Jawa Barat (misal Bekasi):</b> UMK Kota Bekasi (Rp 6,48 Jt) jauh di atas UMP Jabar (Rp 3 Jt). Jika ada cabang di Bekasi, biaya tenaga kerja akan melonjak signifikan.</li>
+            <li><b>Lokasi di Bali:</b> Kenaikan 42,15% akan sangat menekan margin operasional di cabang-cabang Bali.</li>
+            <li><b>Rekomendasi:</b> Segera lakukan simulasi ulang anggaran gaji 2027 berdasarkan UMP/UMK masing-masing lokasi, dan identifikasi lokasi yang perlu efisiensi SDM atau penyesuaian SLA.</li>
+        </ul>
+    </div>
+
+</div>
+
+<script>
+    // ---------------------------------------------------------
+    // GRAFIK 1: UMP 2027 Top 10 Tertinggi
+    // ---------------------------------------------------------
+    const labelsUMP = [
+        'DKI Jakarta', 'Papua', 'Bali', 'Sulawesi Utara', 'Bangka Belitung',
+        'Sulawesi Selatan', 'Kepulauan Riau', 'Sumatera Selatan', 'Aceh', 'Papua Barat'
+    ];
+    const dataUMP = [
+        6136941, 4661424, 4559287, 4323465, 4299000,
+        4233913, 4229356, 4210059, 4197000, 4118000
+    ];
+
+    new Chart(document.getElementById('chartUMP').getContext('2d'), {
+        type: 'bar',
+        data: {
+            labels: labelsUMP,
+            datasets: [{
+                label: 'UMP 2027 (Rp)',
+                data: dataUMP,
+                backgroundColor: [
+                    '#dc2626', '#ea580c', '#f59e0b', '#3b82f6', '#2563eb',
+                    '#7c3aed', '#16a34a', '#059669', '#14b8a6', '#0f766e'
+                ],
+                borderRadius: 6,
+                barThickness: 30
+            }]
+        },
+        options: {
+            indexAxis: 'y',
+            responsive: true, maintainAspectRatio: false,
+            plugins: {
+                legend: { display: false },
+                tooltip: {
+                    backgroundColor: '#1e293b', padding: 12, cornerRadius: 6,
+                    callbacks: { label: function(c) { return ' Rp ' + c.parsed.x.toLocaleString('id-ID'); } }
+                }
+            },
+            scales: {
+                x: { grid: { color: '#f1f5f9' }, ticks: { callback: function(v) { return 'Rp ' + (v/1000000).toFixed(1) + ' Jt'; } } },
+                y: { grid: { display: false } }
+            }
+        }
+    });
+
+    // ---------------------------------------------------------
+    // GRAFIK 2: Persentase Kenaikan UMP Top 10
+    // ---------------------------------------------------------
+    const labelsKenaikan = ['Bali', 'Jawa Barat', 'Jawa Tengah', 'DI Yogyakarta', 'Jawa Timur', 'Gorontalo', 'Kep. Riau', 'NTB', 'Sulawesi Tengah', 'Sulawesi Utara'];
+    const dataKenaikan = [42.15, 29.44, 14.10, 12.72, 11.57, 10.07, 9.02, 9.24, 8.58, 8.02];
+
+    new Chart(document.getElementById('chartKenaikan').getContext('2d'), {
+        type: 'bar',
+        data: {
+            labels: labelsKenaikan,
+            datasets: [{
+                label: 'Kenaikan (%)',
+                data: dataKenaikan,
+                backgroundColor: '#16a34a',
+                borderRadius: 6,
+                barThickness: 30
+            }]
+        },
+        options: {
+            indexAxis: 'y',
+            responsive: true, maintainAspectRatio: false,
+            plugins: {
+                legend: { display: false },
+                tooltip: {
+                    backgroundColor: '#1e293b', padding: 12, cornerRadius: 6,
+                    callbacks: { label: function(c) { return ' ' + c.parsed.x + '%'; } }
+                }
+            },
+            scales: {
+                x: { grid: { color: '#f1f5f9' }, ticks: { callback: function(v) { return v + '%'; } } },
+                y: { grid: { display: false } }
+            }
+        }
+    });
+</script>
+</body>
+</html>
