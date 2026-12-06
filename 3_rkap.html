@@ -7,7 +7,7 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Segoe UI',Arial,sans-serif;background:#eef2f7;padding:20px;color:#1e293b}
-.dashboard{max-width:1200px;margin:0 auto}
+.dashboard{max-width:1350px;margin:0 auto}
 .main-header{background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff;padding:25px 30px;border-radius:14px;margin-bottom:25px;box-shadow:0 10px 25px rgba(0,0,0,.15)}
 .main-header h1{font-size:22px;font-weight:700}
 .main-header p{font-size:14px;opacity:.8;margin-top:5px}
@@ -23,16 +23,23 @@ body{font-family:'Segoe UI',Arial,sans-serif;background:#eef2f7;padding:20px;col
 
 /* TABEL UTAMA */
 .table-container{overflow-x:auto;margin-bottom:25px;border-radius:8px;border:1px solid #e2e8f0; box-shadow: 0 4px 10px rgba(0,0,0,.02);}
-table{width:100%;border-collapse:collapse;text-align:center;font-size:13px}
-thead th{padding:14px 8px;font-weight:700;font-size:12px;text-transform:uppercase;color:#fff;border-right:1px solid rgba(255,255,255,.15)}
+table{width:100%;border-collapse:collapse;text-align:center;font-size:12px}
+thead th{padding:12px 8px;font-weight:700;font-size:11px;text-transform:uppercase;color:#fff;border-right:1px solid rgba(255,255,255,.15)}
 thead th:last-child{border-right:none}
 
-/* Warna Header Tabel Sesuai Gambar */
-.h-b,.h-tot{background:#dc2626}
+/* Warna Header Tabel */
+.h-q,.h-b{background:#dc2626}
+.h-ssi{background:#2563eb}
+.h-jst{background:#7c3aed}
+.h-glo{background:#16a34a}
+.h-bca{background:#0000ff}
+.h-dika{background:#dc2626}
+.h-tkn{background:#b45309}
+.h-real{background:#dc2626}
 .h-ang{background:#64748b}
 .h-diff{background:#facc15;color:#1e293b}
 
-tbody td{padding:12px 8px;border-bottom:1px solid #e2e8f0;color:#334155;text-align:center}
+tbody td{padding:10px 8px;border-bottom:1px solid #e2e8f0;color:#334155;text-align:center; white-space: nowrap;}
 tbody tr:nth-child(even){background:#f8fafc}
 
 /* Style Angka +/- */
@@ -60,56 +67,87 @@ tr.highlight-row td { font-weight: bold; }
 </head>
 <body>
 <div class="dashboard">
-    <!-- HEADER DIKOREKSI -->
     <div class="main-header">
         <h1>3. Komparasi Gaji Terhadap RKAP</h1>
-        <p>Update Data: <b>27 November 2026</b> | PT. Swadharma Sarana Informatika</p>
+        <p>Update Data: <b>04 Desember 2026</b> | PT. Swadharma Sarana Informatika</p>
     </div>
     <div class="data-section">
         <div id="dataContent"></div>
     </div>
 </div>
 
-<script src="data.js"></script>
 <script>
 function fNum(num) { return num.toLocaleString('id-ID'); }
 
-// Data RKAP Historis
-var histGaji = [28618, 30028, 31252, 30036, 29928, 29878, 29980, 30363, 30681, 31322, 31103, 30741];
-var histAnggaran = [30422, 30422, 30422, 30422, 30422, 30422, 30422, 30422, 30422, 30422, 30422, 30422];
-var histDiff = [1804, 394, -829, 386, 495, 545, 443, 59, -258, -899, -681, -319];
-var labelsBulan = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sept', 'Okt', 'Nov', 'Des'];
+// Data Historis Lengkap RKAP & Gaji
+var rkapData = [
+    {q:'I', b:'JAN', ssi:4486, jst:21906, glo:1886, bca:176, dika:158, tkn:6, real:28618, ang:30422, diff:1804},
+    {q:'I', b:'FEB', ssi:4365, jst:23487, glo:1879, bca:163, dika:127, tkn:6, real:30028, ang:30422, diff:394},
+    {q:'I', b:'MAR', ssi:5041, jst:23926, glo:1970, bca:167, dika:140, tkn:6, real:31252, ang:30422, diff:-829},
+    {q:'II', b:'APR', ssi:5078, jst:22661, glo:1970, bca:175, dika:146, tkn:6, real:30036, ang:30422, diff:386},
+    {q:'II', b:'MEI', ssi:4996, jst:22649, glo:1970, bca:172, dika:134, tkn:6, real:29928, ang:30422, diff:495},
+    {q:'II', b:'JUN', ssi:5007, jst:22610, glo:1973, bca:158, dika:124, tkn:6, real:29878, ang:30422, diff:545},
+    {q:'III', b:'JUL', ssi:5045, jst:22674, glo:1973, bca:171, dika:111, tkn:6, real:29980, ang:30422, diff:443},
+    {q:'III', b:'AUG', ssi:5067, jst:23031, glo:1973, bca:172, dika:114, tkn:6, real:30363, ang:30422, diff:59},
+    {q:'III', b:'SEPT', ssi:5111, jst:23305, glo:1973, bca:171, dika:114, tkn:6, real:30681, ang:30422, diff:-258},
+    {q:'IV', b:'OKT', ssi:5196, jst:23861, glo:1973, bca:171, dika:114, tkn:6, real:31322, ang:30422, diff:-899},
+    {q:'IV', b:'NOP', ssi:5217, jst:23622, glo:1973, bca:171, dika:114, tkn:6, real:31103, ang:30422, diff:-681},
+    {q:'IV', b:'DES', ssi:5185, jst:23923, glo:1973, bca:171, dika:114, tkn:6, real:31372, ang:30422, diff:-950}
+];
+
+// Ekstrak data untuk Chart
+var labelsBulan = rkapData.map(d => d.b);
+var histGaji = rkapData.map(d => d.real);
+var histAnggaran = rkapData.map(d => d.ang);
+var histDiff = rkapData.map(d => d.diff);
 
 var tblRkap = '';
-for(var i=0; i<labelsBulan.length; i++) {
-    // Highlight Desember
-    var hl = (labelsBulan[i] === 'Des') ? 'highlight-row' : '';
-    var diffClass = histDiff[i] >= 0 ? 'diff-plus' : 'diff-minus';
-    var diffSign = histDiff[i] >= 0 ? '+' : '';
+rkapData.forEach(function(r, i) {
+    var isNewQ = (i === 0 || rkapData[i-1].q !== r.q);
+    var rowSpan = rkapData.filter(d => d.q === r.q).length;
     
-    tblRkap += `<tr class="${hl}">
-        <td>${labelsBulan[i]}</td>
-        <td>${fNum(histGaji[i])}</td>
-        <td>${fNum(histAnggaran[i])}</td>
-        <td class="${diffClass}">${diffSign}${fNum(histDiff[i])}</td>
+    var hl = (r.b === 'DES') ? 'highlight-row' : '';
+    var diffClass = r.diff >= 0 ? 'diff-plus' : 'diff-minus';
+    var diffSign = r.diff >= 0 ? '+' : '';
+    
+    tblRkap += `<tr class="${hl}">`;
+    if(isNewQ) tblRkap += `<td rowspan="${rowSpan}" style="font-weight:bold;background:#f1f5f9;">${r.q}</td>`;
+    tblRkap += `
+        <td style="font-weight:bold;">${r.b}</td>
+        <td>${fNum(r.ssi)}</td>
+        <td>${fNum(r.jst)}</td>
+        <td>${fNum(r.glo)}</td>
+        <td>${fNum(r.bca)}</td>
+        <td>${fNum(r.dika)}</td>
+        <td>${fNum(r.tkn)}</td>
+        <td style="font-weight:bold;">${fNum(r.real)}</td>
+        <td>${fNum(r.ang)}</td>
+        <td class="${diffClass}">${diffSign}${fNum(r.diff)}</td>
     </tr>`;
-}
+});
 
 var content = `
     <div class="kpi-grid">
-        <div class="kpi-card red"><div class="label">Realisasi Des</div><div class="value">Rp 30.741 Jt</div></div>
+        <div class="kpi-card red"><div class="label">Realisasi Des</div><div class="value">Rp 31.372 Jt</div></div>
         <div class="kpi-card blue"><div class="label">Anggaran (RKAP)</div><div class="value">Rp 30.422 Jt</div></div>
-        <div class="kpi-card red"><div class="label">Status Des</div><div class="value">Defisit -Rp 319 Jt</div><div class="desc">Anggaran tertekan</div></div>
-        <div class="kpi-card red"><div class="label">Defisit Terdalam</div><div class="value">Oktober</div><div class="desc">-Rp 899 Jt</div></div>
+        <div class="kpi-card red"><div class="label">Status Des</div><div class="value">Defisit -Rp 950 Jt</div><div class="desc">Anggaran tertekan</div></div>
+        <div class="kpi-card red"><div class="label">Defisit Terdalam</div><div class="value">Desember</div><div class="desc">-Rp 950 Jt</div></div>
     </div>
     
     <div class="table-container">
         <table>
             <thead>
                 <tr>
+                    <th class="h-q">Quartal</th>
                     <th class="h-b">Bulan</th>
-                    <th class="h-tot">Realisasi Gaji</th>
-                    <th class="h-ang">Anggaran RKAP</th>
+                    <th class="h-ssi">SSI</th>
+                    <th class="h-jst">JST</th>
+                    <th class="h-glo">GLO</th>
+                    <th class="h-bca">MAG-BCA</th>
+                    <th class="h-dika">DIKA</th>
+                    <th class="h-tkn">T. KBN</th>
+                    <th class="h-real">Realisasi Gaji</th>
+                    <th class="h-ang">Anggaran Gaji</th>
                     <th class="h-diff">+/-</th>
                 </tr>
             </thead>
@@ -126,13 +164,13 @@ var content = `
         <h4>⚠️ Highlight :</h4>
         <div class="highlight-content">
             <div class="p-1">
-                <b>3.</b> Anggaran RKAP Tahun 2026 sebesar <b>Rp 30,422 Miliar</b>. Secara keseluruhan, beban gaji pegawai SSI/JST/DIKA/GLO/BCA pada posisi Desember 2026 mengalami <b>Defisit Anggaran sebesar -/+ Rp. 319 Juta</b> dibandingkan posisi November 2026.
+                <b>3.</b> Anggaran RKAP Tahun 2026 sebesar <b>Rp 30,422 Miliar</b>. Secara keseluruhan, beban gaji pegawai SSI/JST/DIKA/GLO/BCA pada posisi Desember 2026 mengalami <b>Defisit Anggaran sebesar -Rp. 950 Juta</b> dibandingkan dengan pagu anggaran bulanan.
             </div>
             
             <div class="p-2">
-                Berdasarkan data Komparasi Gaji dari <b>Januari s.d Desember 2026</b>, terjadi kenaikan total gaji sebesar <b>+Rp 2.123 Juta</b>. Jika dipersentasekan, pertumbuhan total gaji dari awal tahun hingga Desember adalah sebesar <b>+7,42%</b>.
+                Berdasarkan data Komparasi Gaji dari <b>Januari s.d Desember 2026</b>, terjadi kenaikan total gaji sebesar <b>+Rp 2.754 Juta</b>. Jika dipersentasekan, pertumbuhan total gaji dari awal tahun hingga Desember adalah sebesar <b>+9,62%</b>.
                 <br><br>
-                <b>Catatan Tambahan :</b> - Terjadi penurunan pada unit SSI sebesar <b>Rp 39 Juta</b> dan penurunan pada JST sebesar <b>Rp 323 Juta</b>, sehingga secara total bulanan terjadi pengurangan beban gaji sebesar <b>-Rp 362 Juta</b> dibandingkan posisi akhir bulan lalu. Meskipun masih berstatus defisit, penurunan biaya ini berhasil menekan angka defisit agar tidak semakin melebar (dari -Rp 681 Juta di bulan November menjadi <b>-Rp 319 Juta</b> di bulan Desember 2026).
+                <b>Catatan Tambahan :</b> - Terjadi penurunan pada unit SSI sebesar <b>Rp 32 Juta</b> dan kenaikan pada JST sebesar <b>Rp 301 Juta</b>, sehingga secara total bulanan terjadi kenaikan beban gaji sebesar <b>+Rp 269 Juta</b> dibandingkan posisi akhir bulan lalu. Kenaikan beban gaji ini membuat status defisit anggaran melebar dari -Rp 681 Juta di bulan November menjadi <b>-Rp 950 Juta</b> di bulan Desember 2026.
             </div>
         </div>
     </div>

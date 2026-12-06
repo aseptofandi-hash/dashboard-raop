@@ -75,23 +75,21 @@ tbody tr.highlight-row{background:#fffbeb;font-weight:bold;}
 </head>
 <body>
 <div class="dashboard">
-    <!-- HEADER DIKOREKSI -->
     <div class="main-header">
         <h1>2. Komparasi Gaji</h1>
-        <p>Update Data: <b>27 November 2026</b> | PT. Swadharma Sarana Informatika</p>
+        <p>Update Data: <b>04 Desember 2026</b> | PT. Swadharma Sarana Informatika</p>
     </div>
     <div class="data-section">
         <div id="dataContent"></div>
     </div>
 </div>
 
-<script src="data.js"></script>
 <script>
 function fNum(num) { return num.toLocaleString('id-ID'); }
 
-// Data Gaji Historis
+// Data Gaji Historis (Update Des 2026)
 var details = [
-    {m:'Jan', s:4486, j:21906, g:1886, b:176, d:158, t:6, tot:28618, diff:1040},
+    {m:'Jan', s:4486, j:21906, g:1886, b:178, d:158, t:6, tot:28618, diff:1040},
     {m:'Feb', s:4365, j:23487, g:1879, b:163, d:127, t:6, tot:30028, diff:1410},
     {m:'Mar', s:5041, j:23926, g:1970, b:167, d:140, t:6, tot:31252, diff:1224},
     {m:'Apr', s:5078, j:22661, g:1970, b:175, d:146, t:6, tot:30036, diff:-1216},
@@ -102,7 +100,7 @@ var details = [
     {m:'Sept', s:5111, j:23305, g:1973, b:171, d:114, t:6, tot:30681, diff:317},
     {m:'Okt', s:5196, j:23861, g:1973, b:171, d:114, t:6, tot:31322, diff:641},
     {m:'Nov', s:5217, j:23622, g:1973, b:171, d:114, t:6, tot:31103, diff:-219},
-    {m:'Des', s:5178, j:23299, g:1973, b:171, d:114, t:6, tot:30741, diff:-362}
+    {m:'Des', s:5185, j:23923, g:1973, b:171, d:114, t:6, tot:31372, diff:269} // Update cut-off 04 Des 2026
 ];
 
 var tblMain = '';
@@ -126,13 +124,13 @@ details.forEach(function(r) {
 
 var content = `
     <div class="kpi-grid">
-        <div class="kpi-card red"><div class="label">Total Gaji Des</div><div class="value">Rp 30.741 Jt</div><div class="desc">-Rp 362 Jt (-1,16%)</div></div>
-        <div class="kpi-card purple"><div class="label">Gaji JST (Dominan)</div><div class="value">Rp 23.299 Jt</div><div class="desc">75,8% dari Total</div></div>
-        <div class="kpi-card orange"><div class="label">Gaji SSI</div><div class="value">Rp 5.178 Jt</div><div class="desc">16,8% dari Total</div></div>
-        <div class="kpi-card green"><div class="label">Gaji Tertinggi</div><div class="value">Oktober</div><div class="desc">Rp 31.322 Jt</div></div>
+        <div class="kpi-card green"><div class="label">Total Gaji Des</div><div class="value">Rp 31.372 Jt</div><div class="desc" style="color:#16a34a; font-weight:bold;">+Rp 269 Jt (+0,87%)</div></div>
+        <div class="kpi-card purple"><div class="label">Gaji JST (Dominan)</div><div class="value">Rp 23.923 Jt</div><div class="desc">76,3% dari Total</div></div>
+        <div class="kpi-card orange"><div class="label">Gaji SSI</div><div class="value">Rp 5.185 Jt</div><div class="desc">16,5% dari Total</div></div>
+        <div class="kpi-card red"><div class="label">Gaji Tertinggi</div><div class="value">Desember</div><div class="desc">Rp 31.372 Jt</div></div>
     </div>
     
-    <!-- TABEL UTAMA DENGAN KOLOM BARU -->
+    <!-- TABEL UTAMA -->
     <div class="table-container">
         <table>
             <thead>
@@ -163,20 +161,21 @@ var content = `
         <h4>💡 Highlight :</h4>
         <div class="highlight-content">
             <div class="p-1">
-                <b>2.</b> Komparasi Gaji sementara pada Q-4 <b><i>Desember 2026</i></b> mengalami Penurunan sebesar <b>-/+ Rp. 362 Juta</b> atau menjadi <b>Rp. 30.741 Juta</b>, Turun <b>1,16 %</b> dibandingkan dengan posisi bulan November 2026.
+                <b>2.</b> Komparasi Gaji sementara pada Q-4 <b><i>Desember 2026</i></b> mengalami kenaikan sebesar <b>+Rp. 269 Juta</b> atau menjadi <b>Rp. 31.372 Juta</b>, Naik <b>0,87 %</b> dibandingkan dengan posisi bulan November 2026.
             </div>
             <div class="p-2">
-                Faktor yang mempengaruhi penurunan gaji diantaranya :
+                Faktor yang mempengaruhi kenaikan gaji diantaranya :
             </div>
             <div class="desc-list">
                 <div><span class="num">2.1 Pegawai Out (Jeda)</span> <span class="val">: 5/56 Orang (SSI/JST)</span></div>
                 <div><span class="num">2.2 Pegawai Out (Resign/TP)</span> <span class="val">: -/13 Orang (SSI/JST)</span></div>
+                <div><span class="num">2.3 Pegawai In (New)</span> <span class="val">: 1/141 Orang (SSI/JST)</span></div>
             </div>
             
             <div class="p-3">
-                Berdasarkan data Komparasi gaji dari <b>Januari s.d Desember 2026</b>, terjadi kenaikan total gaji sebesar <b>+Rp 2.123 Juta</b>. Jika dipersentasekan, pertumbuhan total gaji dari awal tahun hingga Desember adalah sebesar <b>+7,42%</b>.
+                Berdasarkan data Komparasi gaji dari <b>Januari s.d Desember 2026</b>, terjadi kenaikan total gaji sebesar <b>+Rp 2.754 Juta</b>. Jika dipersentasekan, pertumbuhan total gaji dari awal tahun hingga Desember adalah sebesar <b>+9,62%</b>.
                 <br><br>
-                <b>Catatan Tambahan :</b> - Terjadi penurunan pada unit SSI sebesar <b>Rp 39 Juta</b> dan penurunan pada JST sebesar <b>Rp 323 Juta</b>, sehingga secara total bulanan terjadi pengurangan sebesar <b>-Rp 362 Juta</b> dibandingkan posisi akhir bulan lalu.
+                <b>Catatan Tambahan :</b> - Terjadi penurunan pada unit SSI sebesar <b>Rp 32 Juta</b> dan kenaikan pada JST sebesar <b>Rp 301 Juta</b>, sehingga secara total bulanan terjadi kenaikan sebesar <b>+Rp 269 Juta</b> dibandingkan posisi akhir bulan lalu.
             </div>
         </div>
     </div>
@@ -196,7 +195,7 @@ setTimeout(() => {
     // 2. Doughnut Chart
     new Chart(document.getElementById('chartDonatGaji'), { 
         type: 'doughnut', 
-        data: { labels: ['SSI', 'JST', 'GLO', 'BCA', 'DIKA', 'TKN'], datasets: [{ data: [5178, 23299, 1973, 171, 114, 6], backgroundColor: ['#2563eb', '#7c3aed', '#16a34a', '#0000ff', '#dc2626', '#b45309'], borderWidth: 4, borderColor: '#fff' }] }, 
+        data: { labels: ['SSI', 'JST', 'GLO', 'BCA', 'DIKA', 'TKN'], datasets: [{ data: [5185, 23923, 1973, 171, 114, 6], backgroundColor: ['#2563eb', '#7c3aed', '#16a34a', '#0000ff', '#dc2626', '#b45309'], borderWidth: 4, borderColor: '#fff' }] }, 
         options: { responsive: true, maintainAspectRatio: false, cutout: '60%', plugins: { legend: { position: 'bottom' } } } 
     });
 }, 100);
