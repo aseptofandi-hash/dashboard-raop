@@ -69,7 +69,7 @@ tr.highlight-row td { font-weight: bold; }
 <div class="dashboard">
     <div class="main-header">
         <h1>3. Komparasi Gaji Terhadap RKAP</h1>
-        <p>Update Data: <b>04 Desember 2026</b> | PT. Swadharma Sarana Informatika</p>
+        <p>Update Data: <b>11 Desember 2026</b> | PT. Swadharma Sarana Informatika</p>
     </div>
     <div class="data-section">
         <div id="dataContent"></div>
@@ -79,7 +79,7 @@ tr.highlight-row td { font-weight: bold; }
 <script>
 function fNum(num) { return num.toLocaleString('id-ID'); }
 
-// Data Historis Lengkap RKAP & Gaji
+// Data Historis Lengkap RKAP & Gaji (Update Des 11)
 var rkapData = [
     {q:'I', b:'JAN', ssi:4486, jst:21906, glo:1886, bca:176, dika:158, tkn:6, real:28618, ang:30422, diff:1804},
     {q:'I', b:'FEB', ssi:4365, jst:23487, glo:1879, bca:163, dika:127, tkn:6, real:30028, ang:30422, diff:394},
@@ -92,7 +92,7 @@ var rkapData = [
     {q:'III', b:'SEPT', ssi:5111, jst:23305, glo:1973, bca:171, dika:114, tkn:6, real:30681, ang:30422, diff:-258},
     {q:'IV', b:'OKT', ssi:5196, jst:23861, glo:1973, bca:171, dika:114, tkn:6, real:31322, ang:30422, diff:-899},
     {q:'IV', b:'NOP', ssi:5217, jst:23622, glo:1973, bca:171, dika:114, tkn:6, real:31103, ang:30422, diff:-681},
-    {q:'IV', b:'DES', ssi:5185, jst:23923, glo:1973, bca:171, dika:114, tkn:6, real:31372, ang:30422, diff:-950}
+    {q:'IV', b:'DES', ssi:5166, jst:23669, glo:1973, bca:171, dika:114, tkn:6, real:31099, ang:30422, diff:-677}
 ];
 
 // Ekstrak data untuk Chart
@@ -128,10 +128,10 @@ rkapData.forEach(function(r, i) {
 
 var content = `
     <div class="kpi-grid">
-        <div class="kpi-card red"><div class="label">Realisasi Des</div><div class="value">Rp 31.372 Jt</div></div>
+        <div class="kpi-card red"><div class="label">Realisasi Des</div><div class="value">Rp 31.099 Jt</div></div>
         <div class="kpi-card blue"><div class="label">Anggaran (RKAP)</div><div class="value">Rp 30.422 Jt</div></div>
-        <div class="kpi-card red"><div class="label">Status Des</div><div class="value">Defisit -Rp 950 Jt</div><div class="desc">Anggaran tertekan</div></div>
-        <div class="kpi-card red"><div class="label">Defisit Terdalam</div><div class="value">Desember</div><div class="desc">-Rp 950 Jt</div></div>
+        <div class="kpi-card red"><div class="label">Status Des</div><div class="value">Defisit -Rp 677 Jt</div><div class="desc">Anggaran tertekan</div></div>
+        <div class="kpi-card red"><div class="label">Defisit Terdalam</div><div class="value">Oktober</div><div class="desc">-Rp 899 Jt</div></div>
     </div>
     
     <div class="table-container">
@@ -164,13 +164,13 @@ var content = `
         <h4>⚠️ Highlight :</h4>
         <div class="highlight-content">
             <div class="p-1">
-                <b>3.</b> Anggaran RKAP Tahun 2026 sebesar <b>Rp 30,422 Miliar</b>. Secara keseluruhan, beban gaji pegawai SSI/JST/DIKA/GLO/BCA pada posisi Desember 2026 mengalami <b>Defisit Anggaran sebesar -Rp. 950 Juta</b> dibandingkan dengan pagu anggaran bulanan.
+                <b>3.</b> Anggaran RKAP Tahun 2026 sebesar <b>Rp 30,422 Miliar</b>. Secara keseluruhan, beban gaji pegawai SSI/JST/DIKA/GLO/BCA pada posisi Desember 2026 mengalami <b>Defisit Anggaran sebesar -Rp. 677 Juta</b> dibandingkan dengan pagu anggaran bulanan.
             </div>
             
             <div class="p-2">
-                Berdasarkan data Komparasi Gaji dari <b>Januari s.d Desember 2026</b>, terjadi kenaikan total gaji sebesar <b>+Rp 2.754 Juta</b>. Jika dipersentasekan, pertumbuhan total gaji dari awal tahun hingga Desember adalah sebesar <b>+9,62%</b>.
+                Berdasarkan data Komparasi Gaji dari <b>Januari s.d Desember 2026</b>, terjadi kenaikan total gaji sebesar <b>+Rp 2.481 Juta</b>. Jika dipersentasekan, pertumbuhan total gaji dari awal tahun hingga Desember adalah sebesar <b>+8,67%</b>.
                 <br><br>
-                <b>Catatan Tambahan :</b> - Terjadi penurunan pada unit SSI sebesar <b>Rp 32 Juta</b> dan kenaikan pada JST sebesar <b>Rp 301 Juta</b>, sehingga secara total bulanan terjadi kenaikan beban gaji sebesar <b>+Rp 269 Juta</b> dibandingkan posisi akhir bulan lalu. Kenaikan beban gaji ini membuat status defisit anggaran melebar dari -Rp 681 Juta di bulan November menjadi <b>-Rp 950 Juta</b> di bulan Desember 2026.
+                <b>Catatan Tambahan :</b> - Terjadi penurunan pada unit SSI sebesar <b>Rp 51 Juta</b> dan kenaikan pada JST sebesar <b>Rp 47 Juta</b>, sehingga secara total bulanan terjadi penurunan beban gaji sebesar <b>-Rp 4 Juta</b> dibandingkan posisi akhir bulan lalu. Meskipun masih berstatus defisit, penurunan biaya ini berhasil menekan angka defisit agar tidak semakin melebar (dari -Rp 681 Juta di bulan November menjadi <b>-Rp 677 Juta</b> di bulan Desember 2026).
             </div>
         </div>
     </div>

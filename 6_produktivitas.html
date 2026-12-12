@@ -2,258 +2,338 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<title>6. Produktivitas Pegawai SSI</title>
+<title>6. Produktivitas & Kinerja Finansial Pegawai SSI</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
     body { background-color: #eef2f7; padding: 20px; color: #1e293b; }
-    .dashboard { max-width: 1300px; margin: 0 auto; }
-    
+    .dashboard { max-width: 1350px; margin: 0 auto; }
+
     /* HEADER */
     .main-header { background: linear-gradient(135deg, #0f172a, #1e3a8a); color: #fff; padding: 25px 30px; border-radius: 14px; margin-bottom: 25px; box-shadow: 0 10px 25px rgba(0,0,0,.15); }
-    .main-header h1 { font-size: 22px; font-weight: 700; }
+    .main-header h1 { font-size: 22px; font-weight: 800; }
     .main-header p { font-size: 14px; opacity: .8; margin-top: 5px; }
+    .data-section { background: #fff; border-radius: 14px; padding: 25px; box-shadow: 0 10px 30px rgba(0,0,0,.06); }
 
     /* KPI CARDS */
     .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin-bottom: 25px; }
-    .kpi-card { border-radius: 8px; padding: 15px 20px; color: #fff; display: flex; flex-direction: column; justify-content: center; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
-    .kpi-card .label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; opacity: 0.9; margin-bottom: 5px; }
+    .kpi-card { border-radius: 8px; padding: 15px 20px; color: #fff; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+    .kpi-card.orange { background: linear-gradient(135deg, #ea580c, #f97316); }
+    .kpi-card.red { background: linear-gradient(135deg, #dc2626, #ef4444); }
+    .kpi-card.blue { background: linear-gradient(135deg, #2563eb, #3b82f6); }
+    .kpi-card.green { background: linear-gradient(135deg, #16a34a, #22c55e); }
+    .kpi-card .label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; opacity: 0.9; margin-bottom: 5px; }
     .kpi-card .value { font-size: 26px; font-weight: 800; margin-bottom: 5px; }
-    .kpi-card .desc { font-size: 11px; font-weight: 600; opacity: 0.8; }
-    .bg-orange { background: linear-gradient(135deg, #f97316, #ea580c); }
-    .bg-red { background: linear-gradient(135deg, #ef4444, #dc2626); }
-    .bg-blue { background: linear-gradient(135deg, #3b82f6, #2563eb); }
-    .bg-green { background: linear-gradient(135deg, #22c55e, #16a34a); }
+    .kpi-card .desc { font-size: 11px; opacity: 0.9; }
 
-    /* CARD & SECTION */
-    .section-title { font-size: 18px; font-weight: 700; margin: 25px 0 15px; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px; color: #1e293b;}
-    .chart-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 20px; margin-bottom: 25px; box-shadow: 0 5px 15px rgba(0,0,0,.05);}
-    .chart-card h3 { font-size: 14px; font-weight: 700; color: #475569; margin-bottom: 15px; }
-    .canvas-container { position: relative; height: 400px; width: 100%; }
-    
-    /* TABEL INDIKATOR */
-    .table-container { background: #fff; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,.05); overflow-x: auto; margin-bottom: 25px;}
+    /* TABEL */
+    .table-container { overflow-x: auto; margin-bottom: 25px; border-radius: 8px; border: 1px solid #e2e8f0; }
     table { width: 100%; border-collapse: collapse; text-align: center; font-size: 13px; }
-    th { background: #f8fafc; color: #475569; padding: 12px 8px; border: 1px solid #cbd5e1; font-weight: 700; }
-    td { padding: 10px 8px; border: 1px solid #cbd5e1; color: #334155;}
-    tr:nth-child(even) td { background: #f8fafc; }
-    
-    .h-indikator { background: #fcd34d; color: #1e293b;}
-    .h-jan { background: #93c5fd; color: #1e293b;}
-    .h-okt { background: #fdba74; color: #1e293b;}
-    .h-diff { background: #fef08a; color: #1e293b;}
-    .h-growth { background: #fbbf24; color: #1e293b;}
-    .h-prod { background: #f59e0b; color: #1e293b;}
-    
-    .row-karyawan td { font-weight: 800; font-size: 14px; }
-    .row-karyawan .h-karyawan-label { background: #dc2626; color: white; }
-    .row-growth-highlight { background: #dc2626 !important; color: white !important; font-weight: 800;}
+    thead th { padding: 12px 8px; font-weight: 700; color: #fff; border-right: 1px solid rgba(255,255,255,0.2); }
+    thead th:last-child { border-right: none; }
+    .h-blue { background: #2563eb; }
+    .h-orange { background: #f59e0b; }
+    .h-green { background: #10b981; }
+    tbody td { padding: 12px 8px; border-bottom: 1px solid #e2e8f0; color: #334155; }
+    tbody tr:nth-child(even) { background: #f8fafc; }
+    tbody td:first-child { font-weight: bold; text-align: left; padding-left: 15px; }
+    .val-plus { color: #16a34a; font-weight: bold; }
+    .val-red { color: #dc2626; font-weight: bold; }
 
-    /* HIGHLIGHT BOX */
-    .highlight-box{background:#f8fafc;border-left:5px solid #3b82f6;border-radius:8px;padding:20px;margin-top:20px;box-shadow:0 4px 10px rgba(0,0,0,.03)}
-    .highlight-box h4{font-size:15px;font-weight:800;margin-bottom:12px;color:#1e293b}
-    .highlight-box ul{list-style:none;padding-left:0;font-size:13.5px;line-height:1.7}
-    .highlight-box li{padding-left:20px;position:relative;margin-bottom:8px}
-    .highlight-box li::before{content:'▪';position:absolute;left:0;color:#3b82f6;font-weight:bold}
-    .highlight-box.success{border-left-color:#16a34a;background:#f0fdf4}
-    .highlight-box.success li::before{color:#16a34a}
+    /* HIGHLIGHT */
+    .highlight-box { background: #f0fdf4; border-left: 5px solid #16a34a; border-radius: 8px; padding: 20px; margin-bottom: 25px; box-shadow: 0 4px 10px rgba(0,0,0,.03); }
+    .highlight-box h4 { font-size: 15px; font-weight: 800; color: #166534; margin-bottom: 10px; }
+    .highlight-box ul { list-style: none; padding-left: 0; font-size: 13.5px; line-height: 1.8; color: #1e293b; }
+    .highlight-box li { position: relative; padding-left: 15px; margin-bottom: 8px; text-align: justify; }
+    .highlight-box li::before { content: '▪'; position: absolute; left: 0; color: #16a34a; font-weight: bold; }
+    .highlight-box b { color: #065f46; }
 
-    @media (max-width: 1024px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    /* CHART CARD */
+    .chart-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 25px; box-shadow: 0 4px 15px rgba(0,0,0,.03); margin-bottom: 20px;}
+    .chart-title { font-size: 16px; font-weight: 800; color: #1e293b; margin-bottom: 25px; border-left: 4px solid #dc2626; padding-left: 10px; }
+    .canvas-container { position: relative; height: 450px; width: 100%; }
+    
+    .chart-sub { font-size: 13px; font-weight: 600; color: #475569; margin-bottom: 15px; }
 </style>
 </head>
 <body>
 <div class="dashboard">
-
     <div class="main-header">
         <h1>6. Produktivitas & Kinerja Finansial Pegawai SSI</h1>
-        <p>Periode Januari s.d Oktober 2026</p>
+        <p>Periode laporan s.d November 2026 | PT. Swadharma Sarana Informatika</p>
     </div>
 
-    <!-- KPI CARDS -->
-    <div class="kpi-grid">
-        <div class="kpi-card bg-orange">
-            <div class="label">Karyawan (Okt 2026)</div>
-            <div class="value">5.559</div>
-            <div class="desc">Naik dari 5.475 (Sept)</div>
+    <div class="data-section">
+        <!-- KPI CARDS -->
+        <div class="kpi-grid">
+            <div class="kpi-card orange">
+                <div class="label">Karyawan (Nov 2026)</div>
+                <div class="value">5.555</div>
+                <div class="desc">+372 vs Awal Tahun (7,18%)</div>
+            </div>
+            <div class="kpi-card red">
+                <div class="label">Revenue (Nov 2026)</div>
+                <div class="value">Rp 74,21 M</div>
+                <div class="desc">Tertinggi di tahun 2026</div>
+            </div>
+            <div class="kpi-card blue">
+                <div class="label">EBIT (Nov 2026)</div>
+                <div class="value">Rp 9,75 M</div>
+                <div class="desc">Tumbuh +228% dari Januari</div>
+            </div>
+            <div class="kpi-card green">
+                <div class="label">EBITDA (Nov 2026)</div>
+                <div class="value">Rp 14,19 M</div>
+                <div class="desc">Tumbuh +100% dari Januari</div>
+            </div>
         </div>
-        <div class="kpi-card bg-red">
-            <div class="label">EBITDA (Okt 2026)</div>
-            <div class="value">11,67 M</div>
-            <div class="desc">Naik dari 8,90 M (Sept)</div>
+
+        <!-- TABEL -->
+        <h3 style="font-size: 16px; font-weight: 800; margin-bottom: 15px; color: #1e293b;">Analisis Perbandingan Kinerja (Jan vs Okt vs Nov 2026)</h3>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th class="h-blue">Indikator</th>
+                        <th class="h-orange">Januari</th>
+                        <th class="h-orange">Oktober</th>
+                        <th class="h-green">November</th>
+                        <th class="h-blue">Pertumbuhan<br>(Jan - Nov)</th>
+                        <th class="h-green">Nilai Produktivitas<br>(per Orang)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Karyawan (SSI)</td>
+                        <td>5.183</td>
+                        <td>5.559</td>
+                        <td class="val-plus">5.555</td>
+                        <td class="val-plus">+372 (7,18%)</td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td>Revenue</td>
+                        <td>67.495.545.550</td>
+                        <td>68.855.180.327</td>
+                        <td class="val-plus">74.218.900.883</td>
+                        <td class="val-plus">+9,96%</td>
+                        <td style="font-weight:bold; color:#f59e0b;">Rp 13.360.828</td>
+                    </tr>
+                    <tr>
+                        <td>EBIT</td>
+                        <td>2.970.975.451</td>
+                        <td>7.008.422.405</td>
+                        <td class="val-plus">9.755.349.416</td>
+                        <td class="val-plus">+228,35%</td>
+                        <td style="font-weight:bold; color:#f59e0b;">Rp 1.756.138</td>
+                    </tr>
+                    <tr>
+                        <td>EBITDA</td>
+                        <td>7.082.088.556</td>
+                        <td>11.665.146.507</td>
+                        <td class="val-plus">14.190.549.958</td>
+                        <td class="val-plus">+100,37%</td>
+                        <td style="font-weight:bold; color:#f59e0b;">Rp 2.554.554</td>
+                    </tr>
+                    <tr>
+                        <td>Net Income (EAT)</td>
+                        <td>1.710.942.046</td>
+                        <td>5.133.251.232</td>
+                        <td class="val-plus">5.967.199.596</td>
+                        <td class="val-plus">+248,77%</td>
+                        <td style="font-weight:bold; color:#f59e0b;">Rp 1.074.202</td>
+                    </tr>
+                </tbody>
+            </table>
         </div>
-        <div class="kpi-card bg-blue">
-            <div class="label">EAT/NI (Okt 2026)</div>
-            <div class="value">5,13 M</div>
-            <div class="desc">Naik dari 4,26 M (Sept)</div>
+
+        <!-- HIGHLIGHT -->
+        <div class="highlight-box">
+            <h4>🌟 Highlight & Analisa Finansial (s.d November 2026)</h4>
+            <ul>
+                <li><b>Lonjakan Profitabilitas Luar Biasa:</b> Meskipun jumlah karyawan relatif stabil (naik 7,18% dari 5.183 menjadi 5.555), persentase kenaikan EBIT melesat sebesar <b>+228,35%</b>, EBITDA <b>+100,37%</b>, dan Net Income (EAT) <b>+248,77%</b> dibandingkan Januari 2026.</li>
+                <li><b>Efisiensi Biaya (Cost Leadership):</b> Pertumbuhan laba yang sangat jauh melampaui pertumbuhan revenue (+9,96%) menunjukkan keberhasilan perusahaan dalam menekan biaya operasional secara masif di sepanjang tahun 2026.</li>
+                <li><b>Produktivitas Sinyal:</b> Peningkatan signifikan ini menandakan bahwa beban kerja berhasil dikonversi menjadi kenaikan margin yang luar biasa. Tercatat pada November 2026, setiap karyawan mampu menghasilkan EBIT sebesar <b>Rp 1,75 Juta</b> dan Net Income sebesar <b>Rp 1,07 Juta</b> per orangnya.</li>
+            </ul>
         </div>
-        <div class="kpi-card bg-green">
-            <div class="label">Revenue (Okt 2026)</div>
-            <div class="value">68,85 M</div>
-            <div class="desc">Produktivitas Rp 12,38 Jt/pegawai</div>
+
+        <!-- CHART UTAMA (PERSIS SEPERTI GAMBAR) -->
+        <div class="chart-card">
+            <div class="chart-title">Tren Kinerja Keuangan & Operasional (Jan - Nov 2026)</div>
+            <div class="chart-sub">Tren Keuangan (EBIT, EBITDA, EAT) vs Pertumbuhan SDM - Jan s.d Nov 2026</div>
+            <div class="canvas-container">
+                <canvas id="chartProduktivitas"></canvas>
+            </div>
         </div>
     </div>
-
-    <!-- TABEL INDIKATOR -->
-    <div class="section-title">Analisis Perbandingan Kinerja (Januari vs Oktober 2026)</div>
-    <div class="table-container">
-        <table>
-            <thead>
-                <tr>
-                    <th class="h-indikator">Indikator</th>
-                    <th class="h-jan">Januari</th>
-                    <th class="h-okt">Oktober</th>
-                    <th class="h-diff">+/-</th>
-                    <th class="h-growth">Pertumbuhan</th>
-                    <th class="h-prod">Nilai Produktivitas</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr class="row-karyawan">
-                    <td class="h-karyawan-label" style="text-align:left;">Karyawan Aktif</td>
-                    <td>5.183</td>
-                    <td>5.559</td>
-                    <td>376</td>
-                    <td class="row-growth-highlight">7,25%</td>
-                    <td></td>
-                </tr>
-                <tr>
-                    <td style="text-align:left;">Revenue</td>
-                    <td>67.490.545.550</td>
-                    <td>68.855.180.327</td>
-                    <td>1.364.634.777</td>
-                    <td>2,02%</td>
-                    <td style="font-weight:bold;">12.386.253</td>
-                </tr>
-                <tr>
-                    <td style="text-align:left;">EBIT</td>
-                    <td>2.970.975.161</td>
-                    <td>7.008.422.405</td>
-                    <td>4.037.447.244</td>
-                    <td>135,90%</td>
-                    <td style="font-weight:bold; color:#16a34a;">1.260.734</td>
-                </tr>
-                <tr>
-                    <td style="text-align:left;">EBITDA</td>
-                    <td>7.082.086.550</td>
-                    <td>11.668.146.507</td>
-                    <td>4.586.059.957</td>
-                    <td>64,76%</td>
-                    <td style="font-weight:bold; color:#16a34a;">2.098.965</td>
-                </tr>
-                <tr>
-                    <td style="text-align:left;">EAT/NI</td>
-                    <td>1.757.044.946</td>
-                    <td>5.133.253.232</td>
-                    <td>3.376.208.286</td>
-                    <td>192,15%</td>
-                    <td style="font-weight:bold; color:#16a34a;">923.413</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-
-    <!-- HIGHLIGHT FINANSIAL & PRODUKTIVITAS -->
-    <div class="highlight-box success">
-        <h4>💡 Highlight & Analisa Finansial & Produktivitas (Jan vs Okt 2026)</h4>
-        <ul>
-            <li><b>Lonjakan Profitabilitas Luar Biasa:</b> Meskipun jumlah karyawan hanya naik <b>7,25%</b> dan Revenue naik tipis <b>2,02%</b>, perusahaan berhasil mencatatkan lonjakan EBIT sebesar <b>+135,90%</b>, EBITDA <b>+64,76%</b>, dan EAT/NI sebesar <b>+192,15%</b> dibandingkan Januari 2026.</li>
-            <li><b>Efisiensi Biaya:</b> Pertumbuhan laba yang jauh melampaui pertumbuhan revenue ini mengindikasikan keberhasilan perusahaan dalam menekan biaya operasional secara masif (cost leadership) di sepanjang tahun 2026.</li>
-            <li><b>Produktivitas Finansial:</b> Setiap pegawai kini mampu menghasilkan kontribusi EBIT sebesar <b>Rp 1,26 Juta</b> dan EAT sebesar <b>Rp 923 Ribu</b> pada bulan Oktober 2026.</li>
-        </ul>
-    </div>
-
-    <!-- GRAFIK TREN KEUANGAN & SDM -->
-    <div class="section-title">Tren Kinerja Keuangan & Operasional (Jan - Okt 2026)</div>
-    <div class="chart-card">
-        <h3>Tren Keuangan (EBIT, EBITDA, EAT) vs Pertumbuhan SDM - Jan s.d Okt 2026</h3>
-        <div class="canvas-container">
-            <canvas id="chartGabungan"></canvas>
-        </div>
-    </div>
-
 </div>
 
 <script>
-    // ---------------------------------------------------------
-    // GRAFIK GABUNGAN (HARDCODED - TIDAK BUTUH data.js)
-    // ---------------------------------------------------------
-    const labels2026 = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sept', 'Okt'];
+    const ctx = document.getElementById('chartProduktivitas').getContext('2d');
+
+    const labelsBulan = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sept', 'Okt', 'Nov'];
     
-    const ctx = document.getElementById('chartGabungan').getContext('2d');
-    
+    // Data
+    const dataKaryawan = [5183, 5413, 5591, 5384, 5371, 5359, 5354, 5405, 5475, 5559, 5555];
+    const dataEBIT   = [2970, 3100, 3200, 3300, 3400, 3600, 11500, 3800, 4300, 7008, 9755]; 
+    const dataEBITDA = [7082, 7800, 7900, 7900, 7900, 8200, 16500, 8300, 9100, 11665, 14190];
+    const dataEAT    = [1710, 2200, 2400, 2500, 2500, 2600, 8000, 2500, 3500, 5133, 5967];
+
     new Chart(ctx, {
-        type: 'bar',
+        type: 'bar', 
         data: {
-            labels: labels2026,
+            labels: labelsBulan,
             datasets: [
                 {
-                    type: 'line',
-                    label: 'EBIT (Miliar Rp)',
-                    data: [2971, 3101, 3203, 3287, 3311, 3573, 11486, 3803, 4104, 7008],
-                    borderColor: '#16a34a',
-                    backgroundColor: '#16a34a',
-                    borderWidth: 4,
-                    tension: 0.3,
-                    pointRadius: 4,
-                    pointBackgroundColor: '#fff',
-                    yAxisID: 'y' 
+                    type: 'bar',
+                    label: 'Jumlah Pegawai (SDM)',
+                    data: dataKaryawan,
+                    backgroundColor: 'rgba(226, 232, 240, 0.4)', // Lebih transparan agar soft
+                    borderColor: '#94a3b8', 
+                    borderWidth: 1.5,
+                    borderRadius: 6, // Sudut batang membulat (tidak kaku)
+                    borderSkipped: false,
+                    yAxisID: 'y1',
+                    barPercentage: 0.6, // Batang sedikit lebih ramping
+                    categoryPercentage: 0.8,
+                    order: 2 // Digambar di belakang (lapisan bawah)
                 },
                 {
                     type: 'line',
                     label: 'EBITDA (Miliar Rp)',
-                    data: [7082, 7745, 7898, 7927, 8025, 8265, 16443, 8345, 8901, 11668],
+                    data: dataEBITDA,
                     borderColor: '#f97316', 
                     backgroundColor: '#f97316',
-                    borderWidth: 3,
-                    tension: 0.3,
-                    pointRadius: 4,
-                    pointBackgroundColor: '#fff',
-                    yAxisID: 'y'
+                    borderWidth: 3.5,
+                    tension: 0.4,
+                    pointRadius: 6,             // Bulatan lebih besar
+                    pointHoverRadius: 8,
+                    pointBackgroundColor: '#ffffff', 
+                    pointBorderWidth: 3.5,      // Cincin lebih tebal dan jelas
+                    pointBorderColor: '#f97316',
+                    yAxisID: 'y',
+                    order: 1 // Digambar paling depan
+                },
+                {
+                    type: 'line',
+                    label: 'EBIT (Miliar Rp)',
+                    data: dataEBIT,
+                    borderColor: '#16a34a', 
+                    backgroundColor: '#16a34a',
+                    borderWidth: 3.5,
+                    tension: 0.4,
+                    pointRadius: 6,
+                    pointHoverRadius: 8,
+                    pointBackgroundColor: '#ffffff',
+                    pointBorderWidth: 3.5,
+                    pointBorderColor: '#16a34a',
+                    yAxisID: 'y',
+                    order: 1
                 },
                 {
                     type: 'line',
                     label: 'EAT/NI (Miliar Rp)',
-                    data: [1757, 2382, 2455, 2478, 2497, 2627, 7961, 2693, 4266, 5133],
-                    borderColor: '#2563eb', 
-                    backgroundColor: '#2563eb',
-                    borderWidth: 3,
-                    tension: 0.3,
-                    pointRadius: 4,
-                    pointBackgroundColor: '#fff',
-                    yAxisID: 'y'
-                },
-                {
-                    type: 'bar',
-                    label: 'Jumlah Pegawai (SDM)',
-                    data: [5183, 5413, 5591, 5384, 5371, 5359, 5354, 5405, 5475, 5559],
-                    backgroundColor: 'rgba(148, 163, 184, 0.2)', 
-                    borderColor: '#64748b',
-                    borderWidth: 1,
-                    borderRadius: 4,
-                    yAxisID: 'y1' 
+                    data: dataEAT,
+                    borderColor: '#3b82f6', 
+                    backgroundColor: '#3b82f6',
+                    borderWidth: 3.5,
+                    tension: 0.4,
+                    pointRadius: 6,
+                    pointHoverRadius: 8,
+                    pointBackgroundColor: '#ffffff',
+                    pointBorderWidth: 3.5,
+                    pointBorderColor: '#3b82f6',
+                    yAxisID: 'y',
+                    order: 1
                 }
             ]
         },
         options: {
-            responsive: true, maintainAspectRatio: false,
-            interaction: { mode: 'index', intersect: false },
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: {
+                mode: 'index',
+                intersect: false,
+            },
             plugins: {
-                legend: { position: 'top', labels: { usePointStyle: true, boxWidth: 10, font: { size: 11, weight: '600' } } },
-                tooltip: { backgroundColor: '#1e293b', padding: 12, cornerRadius: 6 }
+                legend: {
+                    position: 'top',
+                    align: 'center',
+                    labels: {
+                        usePointStyle: true,
+                        pointStyle: 'circle', 
+                        boxWidth: 10,
+                        boxHeight: 10,
+                        padding: 20,
+                        font: { size: 12, weight: '600' }
+                    }
+                },
+                tooltip: {
+                    backgroundColor: 'rgba(15, 23, 42, 0.95)',
+                    titleFont: { size: 14 },
+                    bodyFont: { size: 13 },
+                    padding: 12,
+                    cornerRadius: 6,
+                    callbacks: {
+                        label: function(context) {
+                            let label = context.dataset.label || '';
+                            if (label) { label += ': '; }
+                            
+                            if (context.dataset.type === 'line') {
+                                label += 'Rp ' + context.parsed.y.toLocaleString('id-ID') + ' Juta';
+                            } else {
+                                label += context.parsed.y.toLocaleString('id-ID') + ' Orang';
+                            }
+                            return label;
+                        }
+                    }
+                }
             },
             scales: {
-                x: { grid: { display: false } },
-                y: { 
-                    type: 'linear', display: true, position: 'left',
-                    title: { display: true, text: 'Finansial (Miliar Rp)', font: {size: 11, weight: 'bold'} },
-                    grid: { color: '#f1f5f9' },
-                    min: 0, max: 20000 
+                x: {
+                    grid: { display: false }, 
+                    ticks: { font: { size: 12, weight: '500' }, color: '#64748b' }
+                },
+                y: {
+                    type: 'linear',
+                    display: true,
+                    position: 'left',
+                    title: { 
+                        display: true, 
+                        text: 'Finansial (Miliar Rp)', 
+                        font: { size: 12, weight: 'bold' },
+                        color: '#64748b'
+                    },
+                    min: 0,
+                    max: 20000, 
+                    ticks: {
+                        stepSize: 2000,
+                        font: { size: 11, weight: '500' },
+                        color: '#64748b'
+                    },
+                    grid: {
+                        color: '#f1f5f9', 
+                        drawBorder: false,
+                    }
                 },
                 y1: {
-                    type: 'linear', display: true, position: 'right',
-                    title: { display: true, text: 'Jumlah Pegawai', font: {size: 11, weight: 'bold'} },
-                    grid: { drawOnChartArea: false }, 
-                    min: 4500, max: 6000 
+                    type: 'linear',
+                    display: true,
+                    position: 'right',
+                    title: { 
+                        display: true, 
+                        text: 'Jumlah Pegawai', 
+                        font: { size: 12, weight: 'bold' },
+                        color: '#64748b'
+                    },
+                    min: 4500,
+                    max: 6000, 
+                    ticks: {
+                        stepSize: 200,
+                        font: { size: 11, weight: '500' },
+                        color: '#64748b'
+                    },
+                    grid: { drawOnChartArea: false } 
                 }
             }
         }

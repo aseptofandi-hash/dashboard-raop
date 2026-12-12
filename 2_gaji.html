@@ -62,7 +62,7 @@ tbody tr.highlight-row{background:#fffbeb;font-weight:bold;}
 .highlight-content .p-2{margin-bottom:10px; margin-top:5px; font-weight:600;}
 .highlight-content .desc-list{margin-top:5px; font-size:12.5px; line-height:1.6; margin-bottom: 15px;}
 .highlight-content .desc-list div{margin-bottom:3px; display:flex;}
-.highlight-content .desc-list .num{width:180px; display:inline-block; font-weight:600;}
+.highlight-content .desc-list .num{width:190px; display:inline-block; font-weight:600;}
 .highlight-content .desc-list .val{flex:1;}
 .highlight-content b { color: #0f172a; }
 .highlight-content .p-3{margin-top:15px; padding-top:10px; border-top:1px dashed #cbd5e1;}
@@ -77,7 +77,7 @@ tbody tr.highlight-row{background:#fffbeb;font-weight:bold;}
 <div class="dashboard">
     <div class="main-header">
         <h1>2. Komparasi Gaji</h1>
-        <p>Update Data: <b>04 Desember 2026</b> | PT. Swadharma Sarana Informatika</p>
+        <p>Update Data: <b>11 Desember 2026</b> | PT. Swadharma Sarana Informatika</p>
     </div>
     <div class="data-section">
         <div id="dataContent"></div>
@@ -87,9 +87,9 @@ tbody tr.highlight-row{background:#fffbeb;font-weight:bold;}
 <script>
 function fNum(num) { return num.toLocaleString('id-ID'); }
 
-// Data Gaji Historis (Update Des 2026)
+// Data Gaji Historis (Update Des 2026 - Cut-off 11 Des)
 var details = [
-    {m:'Jan', s:4486, j:21906, g:1886, b:178, d:158, t:6, tot:28618, diff:1040},
+    {m:'Jan', s:4486, j:21906, g:1886, b:176, d:158, t:6, tot:28618, diff:1040},
     {m:'Feb', s:4365, j:23487, g:1879, b:163, d:127, t:6, tot:30028, diff:1410},
     {m:'Mar', s:5041, j:23926, g:1970, b:167, d:140, t:6, tot:31252, diff:1224},
     {m:'Apr', s:5078, j:22661, g:1970, b:175, d:146, t:6, tot:30036, diff:-1216},
@@ -100,7 +100,7 @@ var details = [
     {m:'Sept', s:5111, j:23305, g:1973, b:171, d:114, t:6, tot:30681, diff:317},
     {m:'Okt', s:5196, j:23861, g:1973, b:171, d:114, t:6, tot:31322, diff:641},
     {m:'Nov', s:5217, j:23622, g:1973, b:171, d:114, t:6, tot:31103, diff:-219},
-    {m:'Des', s:5185, j:23923, g:1973, b:171, d:114, t:6, tot:31372, diff:269} // Update cut-off 04 Des 2026
+    {m:'Des', s:5166, j:23669, g:1973, b:171, d:114, t:6, tot:31099, diff:-4} // Data Baru 11 Des
 ];
 
 var tblMain = '';
@@ -124,10 +124,10 @@ details.forEach(function(r) {
 
 var content = `
     <div class="kpi-grid">
-        <div class="kpi-card green"><div class="label">Total Gaji Des</div><div class="value">Rp 31.372 Jt</div><div class="desc" style="color:#16a34a; font-weight:bold;">+Rp 269 Jt (+0,87%)</div></div>
-        <div class="kpi-card purple"><div class="label">Gaji JST (Dominan)</div><div class="value">Rp 23.923 Jt</div><div class="desc">76,3% dari Total</div></div>
-        <div class="kpi-card orange"><div class="label">Gaji SSI</div><div class="value">Rp 5.185 Jt</div><div class="desc">16,5% dari Total</div></div>
-        <div class="kpi-card red"><div class="label">Gaji Tertinggi</div><div class="value">Desember</div><div class="desc">Rp 31.372 Jt</div></div>
+        <div class="kpi-card red"><div class="label">Total Gaji Des</div><div class="value">Rp 31.099 Jt</div><div class="desc" style="color:#dc2626; font-weight:bold;">-Rp 4 Jt (-0,01%)</div></div>
+        <div class="kpi-card purple"><div class="label">Gaji JST (Dominan)</div><div class="value">Rp 23.669 Jt</div><div class="desc">76,1% dari Total</div></div>
+        <div class="kpi-card orange"><div class="label">Gaji SSI</div><div class="value">Rp 5.166 Jt</div><div class="desc">16,6% dari Total</div></div>
+        <div class="kpi-card green"><div class="label">Gaji Tertinggi</div><div class="value">Oktober</div><div class="desc">Rp 31.322 Jt</div></div>
     </div>
     
     <!-- TABEL UTAMA -->
@@ -161,21 +161,22 @@ var content = `
         <h4>💡 Highlight :</h4>
         <div class="highlight-content">
             <div class="p-1">
-                <b>2.</b> Komparasi Gaji sementara pada Q-4 <b><i>Desember 2026</i></b> mengalami kenaikan sebesar <b>+Rp. 269 Juta</b> atau menjadi <b>Rp. 31.372 Juta</b>, Naik <b>0,87 %</b> dibandingkan dengan posisi bulan November 2026.
+                <b>2.</b> Komparasi Gaji sementara pada Q-4 <b><i>Desember 2026</i></b> mengalami penurunan sebesar <b>-Rp. 4 Juta</b> atau menjadi <b>Rp. 31.099 Juta</b>, turun <b>0,01%</b> dibandingkan dengan posisi bulan November 2026.
             </div>
             <div class="p-2">
-                Faktor yang mempengaruhi kenaikan gaji diantaranya :
+                Faktor yang mempengaruhi penurunan gaji diantaranya :
             </div>
             <div class="desc-list">
-                <div><span class="num">2.1 Pegawai Out (Jeda)</span> <span class="val">: 5/56 Orang (SSI/JST)</span></div>
-                <div><span class="num">2.2 Pegawai Out (Resign/TP)</span> <span class="val">: -/13 Orang (SSI/JST)</span></div>
-                <div><span class="num">2.3 Pegawai In (New)</span> <span class="val">: 1/141 Orang (SSI/JST)</span></div>
+                <div><span class="num">2.1 Pegawai Out (Jeda)</span> <span class="val">: 5/55 Orang (SSI/JST)</span></div>
+                <div><span class="num">2.2 Pegawai Out (Resign/TP)</span> <span class="val">: -/94 Orang (SSI/JST)</span></div>
+                <div><span class="num">2.3 Pegawai In (New Jeda)</span> <span class="val">: -/1 Orang (SSI)</span></div>
+                <div><span class="num">2.4 Pegawai In (New)</span> <span class="val">: -/18 Orang (JST)</span></div>
             </div>
             
             <div class="p-3">
-                Berdasarkan data Komparasi gaji dari <b>Januari s.d Desember 2026</b>, terjadi kenaikan total gaji sebesar <b>+Rp 2.754 Juta</b>. Jika dipersentasekan, pertumbuhan total gaji dari awal tahun hingga Desember adalah sebesar <b>+9,62%</b>.
+                Berdasarkan data Komparasi gaji dari <b>Januari s.d Desember 2026</b>, terjadi kenaikan total gaji sebesar <b>+Rp 2.481 Juta</b>. Jika dipersentasekan, pertumbuhan total gaji dari awal tahun hingga Desember adalah sebesar <b>+8,67%</b>.
                 <br><br>
-                <b>Catatan Tambahan :</b> - Terjadi penurunan pada unit SSI sebesar <b>Rp 32 Juta</b> dan kenaikan pada JST sebesar <b>Rp 301 Juta</b>, sehingga secara total bulanan terjadi kenaikan sebesar <b>+Rp 269 Juta</b> dibandingkan posisi akhir bulan lalu.
+                <b>Catatan Tambahan :</b> - Terjadi penurunan pada unit SSI sebesar <b>Rp 51 Juta</b> dan kenaikan pada JST sebesar <b>Rp 47 Juta</b>, sehingga secara total bulanan terjadi penurunan sebesar <b>-Rp 4 Juta</b> dibandingkan posisi akhir bulan lalu.
             </div>
         </div>
     </div>
@@ -195,7 +196,7 @@ setTimeout(() => {
     // 2. Doughnut Chart
     new Chart(document.getElementById('chartDonatGaji'), { 
         type: 'doughnut', 
-        data: { labels: ['SSI', 'JST', 'GLO', 'BCA', 'DIKA', 'TKN'], datasets: [{ data: [5185, 23923, 1973, 171, 114, 6], backgroundColor: ['#2563eb', '#7c3aed', '#16a34a', '#0000ff', '#dc2626', '#b45309'], borderWidth: 4, borderColor: '#fff' }] }, 
+        data: { labels: ['SSI', 'JST', 'GLO', 'BCA', 'DIKA', 'TKN'], datasets: [{ data: [5166, 23669, 1973, 171, 114, 6], backgroundColor: ['#2563eb', '#7c3aed', '#16a34a', '#0000ff', '#dc2626', '#b45309'], borderWidth: 4, borderColor: '#fff' }] }, 
         options: { responsive: true, maintainAspectRatio: false, cutout: '60%', plugins: { legend: { position: 'bottom' } } } 
     });
 }, 100);

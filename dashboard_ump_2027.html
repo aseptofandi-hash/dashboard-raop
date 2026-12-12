@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<title>Update UMP & UMK 2027 - 04 Desember 2026</title>
+<title>Update UMP & UMK 2027 - 11 Desember 2026</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
@@ -31,13 +31,22 @@
     .chart-card h3 { font-size: 14px; font-weight: 700; color: #475569; margin-bottom: 15px; text-align: center; }
     .canvas-container { position: relative; height: 380px; width: 100%; }
 
-    .highlight-box { background: #eff6ff; border-left: 5px solid #3b82f6; border-radius: 8px; padding: 20px; margin-top: 20px; box-shadow: 0 4px 10px rgba(0,0,0,.03); }
+    /* HIGHLIGHT & FORMATTING RAPI */
+    .highlight-box { background: #eff6ff; border-left: 5px solid #3b82f6; border-radius: 8px; padding: 25px; margin-top: 20px; box-shadow: 0 4px 10px rgba(0,0,0,.03); }
     .highlight-box.danger { background: #fef2f2; border-left-color: #dc2626; }
-    .highlight-box h4 { font-size: 16px; font-weight: 800; margin-bottom: 15px; }
+    .highlight-box h4 { font-size: 16px; font-weight: 800; margin-bottom: 20px; color: #1e293b; }
     .highlight-box ul { list-style: none; padding-left: 0; font-size: 14px; line-height: 1.8; }
-    .highlight-box li { padding-left: 20px; position: relative; margin-bottom: 10px; text-align: justify;}
+    .highlight-box li { position: relative; padding-left: 20px; margin-bottom: 15px; text-align: justify; }
     .highlight-box li::before { content: '▪'; position: absolute; left: 0; color: #3b82f6; font-weight: bold; }
     .highlight-box.danger li::before { color: #dc2626; }
+    .highlight-box b { color: #0f172a; }
+
+    /* CSS Khusus untuk Perataan Teks Titik Dua */
+    .align-list { margin-top: 8px; margin-bottom: 5px; margin-left: 15px; font-size: 13.5px; }
+    .align-list div { display: flex; margin-bottom: 6px; }
+    .align-list .label { width: 140px; text-align: left; }
+    .align-list .sep { width: 20px; text-align: center; }
+    .align-list .val { flex: 1; text-align: left; }
 
     @media (max-width: 1024px) {
         .kpi-grid { grid-template-columns: repeat(2, 1fr); }
@@ -50,7 +59,7 @@
 
     <div class="main-header">
         <h1>📊 Analisa UMP & UMK 2027 - Wilayah Operasional SSI</h1>
-        <p>Update per <b>04 Desember 2026</b> | Data terverifikasi berdasarkan SK Gubernur/Walikota/Bupati</p>
+        <p>Update per <b>11 Desember 2026</b> | Data terverifikasi berdasarkan SK Gubernur/Walikota/Bupati</p>
     </div>
 
     <!-- ========================================== -->
@@ -110,12 +119,12 @@
         </div>
         <div class="kpi-card orange">
             <div class="label">Rata-rata Kenaikan (Rp)</div>
-            <div class="value">+ Rp 308.400</div>
+            <div class="value">+ Rp 292.547</div>
             <div class="desc">Estimasi selisih 2026 vs 2027</div>
         </div>
         <div class="kpi-card blue">
             <div class="label">Rata-rata Kenaikan (%)</div>
-            <div class="value">7.83%</div>
+            <div class="value">7.38%</div>
             <div class="desc">Kenaikan persentase rata-rata</div>
         </div>
     </div>
@@ -137,11 +146,17 @@
     <div class="highlight-box danger">
         <h4>🚨 Analisa Highlight & Implikasi terhadap Operasional SSI</h4>
         <ul>
-            <li><b>Koreksi Total Wilayah & Status SK:</b> Dari 142 Lokasi Operasional SSI, masih terdapat <b>4 lokasi yg blm ada penetapan SK.</b> Gubernur/Walikota/Bupati setempat masih berstatus usulan.</li>
-            <li><b>Anomali Kenaikan Ekstrem:</b> Kenaikan tertinggi didominasi oleh <b>Denpasar (36,78%)</b> dan <b>Kab. Garut (25,25%)</b>. Lonjakan ini sangat tajam dan berada jauh di atas rata-rata kenaikan area SSI (7,83%). Jika SSI memiliki cabang di wilayah ini, margin keuntungan berpotensi tergerus drastis dan memerlukan efisiensi SDM.</li>
-            <li><b>Rata-rata UMP/K Gabungan:</b> Rata-rata upah di 142 lokasi operasional SSI diproyeksikan berada di kisaran <b>Rp 4,24 Juta</b> dengan rata-rata kenaikan sebesar <b>7,83%</b>. Angka ini menjadi dasar krusial dalam penyusunan <i>budgeting</i> SDM tahun 2027.</li>
-            <li><b>Proyeksi Beban Riil Gaji 2027:</b> Proyeksi beban riil Gaji di 2027 dengan menggunakan data Gaji Nov 2026 baru akan kami hitung setelah update UMK/P Th.2027 sdh lengkap dan keluar SK. Gubernur/Walikota/Bupati setempat.</li>
-            <li><b>Proyeksi Penyesuaian Gaji 2027:</b> Proyeksi penyesuaian Gaji 2027 terhadap ketersediaan Anggaran RKAP di th.2027.</li>
+            <li>
+                <b>Total Wilayah & Status SK :</b> 
+                <div class="align-list">
+                    <div><span class="label">- Total Wilayah</span><span class="sep">:</span><span class="val"><b>142 Lokasi Operasional SSI</b></span></div>
+                    <div><span class="label">- Lokasi Belum SK</span><span class="sep">:</span><span class="val"><b>4 lokasi</b> yg blm ada penetapan SK. Gubernur/Walikota/Bupati setempat masih berstatus usulan.</span></div>
+                </div>
+            </li>
+            <li><b>Kenaikan Tertinggi :</b> Kenaikan tertinggi didominasi oleh <b>Denpasar (36,78%)</b> dan <b>Kab. Garut (25,25%)</b>. Lonjakan ini sangat tajam dan berada jauh di atas rata-rata kenaikan area SSI (7,38%). Jika SSI memiliki cabang di wilayah ini, margin keuntungan berpotensi tergerus drastis dan memerlukan efisiensi SDM.</li>
+            <li><b>Rata-rata UMP/K Gabungan :</b> Rata-rata upah di 142 lokasi operasional SSI diproyeksikan berada di kisaran <b>Rp 4,24 Juta</b> dengan rata-rata kenaikan sebesar <b>7,38%</b> (atau + Rp 292.547). Angka ini menjadi dasar krusial dalam penyusunan <i>budgeting</i> SDM tahun 2027.</li>
+            <li><b>Proyeksi Beban Riil Gaji 2027 :</b> Proyeksi beban riil Gaji di 2027 dengan menggunakan data Gaji Nov 2026 saat ini <b>masih dalam on-progress Tim</b>.</li>
+            <li><b>Proyeksi Penyesuaian Gaji 2027 :</b> Proyeksi penyesuaian Gaji 2027 terhadap ketersediaan Anggaran RKAP di th.2027 saat ini <b>masih dalam on-progress Tim</b>.</li>
         </ul>
     </div>
 
@@ -184,8 +199,8 @@
     // ---------------------------------------------------------
     // 3. GRAFIK UMP/K GABUNGAN SSI TERTINGGI
     // ---------------------------------------------------------
-    const labelsUMPK = ['Kota Bekasi', 'Cikarang', 'Karawang', 'DKI Jakarta', 'Depok', 'Bogor', 'Tangerang', 'Surabaya', 'Bumi Serpong Damai', 'Sidoarjo'];
-    const dataUMPK = [6480058, 6427656, 6296284, 6136941, 5924988, 5822374, 5750389, 5659011, 5556970, 5554948];
+    const labelsUMPK = ['Kota Bekasi', 'Jatiwarna', 'Cikarang', 'Karawang', 'DKI Jakarta', 'Depok', 'Bogor', 'Batam', 'Tangerang', 'Surabaya'];
+    const dataUMPK = [6480058, 6480058, 6427656, 6296284, 6136941, 5924988, 5822374, 5816625, 5750389, 5659011];
     
     new Chart(document.getElementById('chartUMPK').getContext('2d'), {
         type: 'bar',
@@ -199,8 +214,8 @@
     // ---------------------------------------------------------
     // 4. GRAFIK KENAIKAN UMP/K GABUNGAN SSI TERTINGGI
     // ---------------------------------------------------------
-    const labelsKenaikanUMPK = ['Denpasar', 'Kab. Garut', 'Balikpapan', 'Gorontalo', 'Singkawang', 'Samarinda', 'Tanjung Tabalong', 'Banjarmasin', 'Banjarbaru', 'Surakarta'];
-    const dataKenaikanUMPK = [36.78, 25.25, 11.92, 10.06, 9.74, 9.26, 9.14, 9.10, 8.86, 8.81];
+    const labelsKenaikanUMPK = ['Denpasar', 'Kab. Garut', 'Balikpapan', 'Banjarbaru', 'Gorontalo', 'Singkawang', 'Samarinda', 'Tj. Tabalong', 'Banjarmasin', 'Surakarta'];
+    const dataKenaikanUMPK = [36.78, 25.25, 11.92, 11.53, 10.06, 9.74, 9.26, 9.14, 9.10, 8.81];
     
     new Chart(document.getElementById('chartKenaikanUMPK').getContext('2d'), {
         type: 'bar',
