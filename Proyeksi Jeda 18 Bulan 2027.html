@@ -172,19 +172,19 @@
 </div>
 
 <script>
-    // Data Proyeksi
+    // Data Proyeksi (100% Transkrip presisi dari file Excel)
     const dataProyeksi = [
-        { area: 'Pusat', ssi: [2, 2, 7, 10, 13, 6, 7, 16, 5, 1, 0, 0], jst: [64, 12, 6, 8, 6, 4, 8, 13, 13, 8, 11, 13] },
-        { area: 'Region I', ssi: [1, 2, 4, 3, 4, 5, 7, 5, 0, 0, 0, 0], jst: [32, 56, 56, 59, 0, 9, 17, 15, 11, 7, 37, 24] },
-        { area: 'Region II', ssi: [1, 3, 7, 8, 7, 6, 4, 12, 0, 0, 0, 0], jst: [49, 77, 49, 89, 9, 3, 8, 21, 27, 14, 5, 39] },
-        { area: 'Region III', ssi: [6, 6, 6, 7, 10, 7, 6, 3, 1, 0, 0, 0], jst: [52, 73, 65, 53, 3, 5, 56, 144, 117, 59, 51, 77] },
-        { area: 'Region IV', ssi: [5, 3, 1, 2, 3, 4, 2, 0, 0, 0, 0, 0], jst: [20, 8, 62, 19, 18, 6, 12, 18, 17, 13, 7, 21] },
-        { area: 'Region V', ssi: [1, 2, 3, 4, 5, 5, 4, 0, 0, 0, 0, 0], jst: [24, 42, 28, 22, 13, 12, 20, 20, 30, 17, 6, 22] },
-        { area: 'Region VI', ssi: [2, 5, 7, 6, 6, 12, 3, 0, 0, 0, 0, 0], jst: [41, 30, 19, 48, 3, 9, 28, 3, 28, 28, 4, 29] },
-        { area: 'Region VII', ssi: [2, 3, 4, 7, 8, 7, 6, 7, 1, 0, 0, 0], jst: [45, 62, 70, 47, 13, 9, 9, 11, 24, 10, 14, 28] },
-        { area: 'Region VIII', ssi: [2, 2, 3, 3, 4, 2, 0, 0, 0, 0, 0, 0], jst: [16, 24, 33, 44, 0, 5, 3, 8, 7, 5, 10, 12] },
-        { area: 'Region IX', ssi: [1, 2, 2, 1, 4, 2, 4, 0, 0, 0, 0, 0], jst: [21, 27, 38, 30, 0, 1, 7, 5, 12, 7, 12, 19] },
-        { area: 'Region X', ssi: [2, 1, 2, 3, 6, 7, 6, 0, 0, 0, 0, 0], jst: [27, 38, 61, 16, 7, 6, 54, 8, 13, 20, 20, 20] }
+        { area: 'Pusat', ssi: [2, 0, 7, 2, 10, 13, 6, 7, 16, 0, 1, 0], jst: [12, 6, 8, 6, 4, 8, 13, 13, 8, 11, 13, 9] },
+        { area: 'Region I', ssi: [0, 1, 2, 4, 3, 4, 5, 7, 5, 0, 0, 1], jst: [56, 56, 59, 1, 0, 9, 17, 15, 11, 7, 37, 24] },
+        { area: 'Region II', ssi: [1, 0, 3, 7, 8, 7, 6, 4, 12, 0, 0, 1], jst: [77, 49, 89, 9, 3, 8, 21, 27, 14, 5, 31, 39] },
+        { area: 'Region III', ssi: [0, 0, 6, 6, 6, 7, 10, 7, 6, 0, 3, 1], jst: [73, 65, 53, 3, 5, 56, 144, 117, 59, 51, 77, 96] },
+        { area: 'Region IV', ssi: [0, 0, 5, 3, 1, 2, 3, 4, 2, 0, 0, 0], jst: [8, 62, 19, 18, 6, 12, 18, 17, 13, 7, 21, 43] },
+        { area: 'Region V', ssi: [0, 0, 1, 2, 3, 4, 5, 5, 4, 0, 0, 0], jst: [42, 28, 22, 13, 12, 20, 20, 30, 17, 6, 22, 40] },
+        { area: 'Region VI', ssi: [0, 0, 2, 5, 7, 6, 6, 12, 3, 0, 0, 0], jst: [30, 19, 48, 3, 9, 28, 3, 28, 28, 4, 42, 29] },
+        { area: 'Region VII', ssi: [2, 0, 3, 4, 7, 8, 7, 6, 7, 1, 0, 0], jst: [62, 70, 47, 13, 9, 9, 11, 24, 10, 14, 28, 38] },
+        { area: 'Region VIII', ssi: [0, 0, 2, 2, 3, 3, 0, 4, 2, 0, 0, 0], jst: [24, 33, 44, 0, 0, 5, 3, 8, 7, 5, 10, 12] },
+        { area: 'Region IX', ssi: [1, 0, 2, 2, 1, 4, 2, 4, 4, 0, 0, 1], jst: [27, 38, 30, 0, 1, 7, 5, 12, 7, 12, 19, 16] },
+        { area: 'Region X', ssi: [0, 0, 2, 1, 2, 3, 6, 7, 6, 0, 0, 0], jst: [38, 61, 16, 7, 6, 54, 8, 13, 20, 20, 20, 36] }
     ];
 
     let totalBulanSsi = new Array(12).fill(0);
@@ -200,27 +200,35 @@
         html += `<tr>
             <td style="font-weight:bold; background:#f1f5f9;">${row.area}</td>`;
         
+        // SSI Bulanan
         row.ssi.forEach((val, idx) => {
             totalBulanSsi[idx] += val;
             html += `<td class="${val === 0 ? 'cell-zero' : ''}">${val === 0 ? '-' : val}</td>`;
         });
         
+        // Total SSI Baris
         html += `<td class="col-total">${totSsi}</td>`;
         
+        // JST Bulanan
         row.jst.forEach((val, idx) => {
             totalBulanJst[idx] += val;
             html += `<td class="${val === 0 ? 'cell-zero' : ''}">${val === 0 ? '-' : val}</td>`;
         });
         
+        // Total JST Baris
         html += `<td class="col-total">${totJst}</td>`;
+        
+        // Total SDM Baris
         html += `<td class="col-total" style="background:#fef08a;">${totSdm}</td>`;
         html += `</tr>`;
     });
 
+    // Kalkulasi Total Keseluruhan Vertikal
     let grandSsi = totalBulanSsi.reduce((a,b) => a+b, 0);
     let grandJst = totalBulanJst.reduce((a,b) => a+b, 0);
     let grandTot = grandSsi + grandJst;
 
+    // Render Baris Total Bawah (Otomatis dari penjumlahan)
     html += `<tr class="row-total">
         <td style="background:#cbd5e1;">TOTAL</td>`;
     
@@ -234,6 +242,9 @@
 
     document.getElementById('tblProyeksi').innerHTML = html;
 
+    // ---------------------------------------------------------
+    // CHART JS: TREN BULANAN
+    // ---------------------------------------------------------
     const labelsBulan = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Ags', 'Sep', 'Okt', 'Nov', 'Des'];
     
     new Chart(document.getElementById('chartProyeksi').getContext('2d'), {
