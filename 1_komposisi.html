@@ -213,7 +213,8 @@ var content = `
 document.getElementById('dataContent').innerHTML = content;
 
 setTimeout(() => {
-    var labelsBulan = komposisiData.map(d=>d.b);
+    // Memperpendek label bulan untuk Grafik
+    var labelsBulan = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sept', 'Okt', 'Nov', 'Des'];
     
     // 1. Chart Total Pegawai
     new Chart(document.getElementById('chartTrendPeg'), { 
@@ -226,7 +227,7 @@ setTimeout(() => {
     new Chart(document.getElementById('chartNewEmp'), {
         type: 'line',
         data: {
-            labels: labelsBulan,
+            labels: labelsBulan, // Menggunakan label yang sudah disingkat
             datasets: [
                 {
                     label: 'Pengganti',
@@ -263,7 +264,8 @@ setTimeout(() => {
                         },
                         afterLabel: function(context) {
                             if (context.dataset.label === 'Project') {
-                                let month = context.label;
+                                // Ambil nama bulan dari array komposisiData, bukan label yang disingkat
+                                let month = komposisiData[context.dataIndex].b; 
                                 let details = projectDetails[month];
                                 if (details && details !== '-') {
                                     return 'Detail: ' + details;
