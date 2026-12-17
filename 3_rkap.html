@@ -2,67 +2,87 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<title>3. Komparasi Gaji Terhadap RKAP</title>
+<title>3. Komparasi Gaji Terhadap RKAP — 2026</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Segoe UI',Arial,sans-serif;background:#eef2f7;padding:20px;color:#1e293b}
-.dashboard{max-width:1350px;margin:0 auto}
-.main-header{background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff;padding:25px 30px;border-radius:14px;margin-bottom:25px;box-shadow:0 10px 25px rgba(0,0,0,.15)}
-.main-header h1{font-size:22px;font-weight:700}
-.main-header p{font-size:14px;opacity:.8;margin-top:5px}
-.data-section{background:#fff;border-radius:14px;padding:25px;box-shadow:0 10px 30px rgba(0,0,0,.06)}
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
+    body { background-color: #eef2f7; padding: 20px; color: #1e293b; }
+    .dashboard { max-width: 1400px; margin: 0 auto; }
 
-/* KPI CARDS */
-.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px;margin-bottom:25px}
-.kpi-card{background:#f8fafc;border-radius:10px;padding:15px;border-left:5px solid #3b82f6;box-shadow:0 2px 5px rgba(0,0,0,0.05)}
-.kpi-card.green{border-left-color:#16a34a}.kpi-card.red{border-left-color:#dc2626}.kpi-card.orange{border-left-color:#f59e0b}
-.kpi-card .label{font-size:11px;text-transform:uppercase;letter-spacing:0.5px;color:#64748b;font-weight:700;margin-bottom:5px}
-.kpi-card .value{font-size:20px;font-weight:800;color:#1e293b}
-.kpi-card .desc{font-size:12px;color:#64748b;margin-top:5px}
+    /* HEADER */
+    .main-header { background: linear-gradient(135deg, #0f172a, #1e3a8a); color: #fff; padding: 25px 30px; border-radius: 14px; margin-bottom: 25px; box-shadow: 0 10px 25px rgba(0,0,0,.15); }
+    .main-header h1 { font-size: 22px; font-weight: 700; }
+    .main-header p { font-size: 14px; opacity: .8; margin-top: 5px; }
+    .data-section { background: #fff; border-radius: 14px; padding: 25px; box-shadow: 0 10px 30px rgba(0,0,0,.06); }
 
-/* TABEL UTAMA */
-.table-container{overflow-x:auto;margin-bottom:25px;border-radius:8px;border:1px solid #e2e8f0; box-shadow: 0 4px 10px rgba(0,0,0,.02);}
-table{width:100%;border-collapse:collapse;text-align:center;font-size:12px}
-thead th{padding:12px 8px;font-weight:700;font-size:11px;text-transform:uppercase;color:#fff;border-right:1px solid rgba(255,255,255,.15)}
-thead th:last-child{border-right:none}
+    /* KPI CARDS (Gaya Minimalis Modern sesuai Screenshot) */
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin-bottom: 25px; }
+    .kpi-card { background: #f8fafc; border-radius: 10px; padding: 18px 20px; border-left: 5px solid #3b82f6; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
+    .kpi-card.red { border-left-color: #dc2626; }
+    .kpi-card.blue { border-left-color: #2563eb; }
+    .kpi-card.orange { border-left-color: #f59e0b; }
+    .kpi-card .label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; color: #64748b; font-weight: 700; margin-bottom: 6px; }
+    .kpi-card .value { font-size: 22px; font-weight: 800; color: #0f172a; }
+    .kpi-card .desc { font-size: 12px; color: #64748b; margin-top: 5px; }
 
-/* Warna Header Tabel */
-.h-q,.h-b{background:#dc2626}
-.h-ssi{background:#2563eb}
-.h-jst{background:#7c3aed}
-.h-glo{background:#16a34a}
-.h-bca{background:#0000ff}
-.h-dika{background:#dc2626}
-.h-tkn{background:#b45309}
-.h-real{background:#dc2626}
-.h-ang{background:#64748b}
-.h-diff{background:#facc15;color:#1e293b}
+    /* TABEL UTAMA */
+    .table-container { overflow-x: auto; margin-bottom: 25px; border-radius: 8px; border: 1px solid #e2e8f0; box-shadow: 0 4px 10px rgba(0,0,0,.02); }
+    table { width: 100%; border-collapse: collapse; text-align: center; font-size: 12px; }
+    thead th { padding: 12px 8px; font-weight: 700; font-size: 11px; text-transform: uppercase; color: #fff; border-right: 1px solid rgba(255,255,255,.15); white-space: nowrap; }
+    thead th:last-child { border-right: none; }
 
-tbody td{padding:10px 8px;border-bottom:1px solid #e2e8f0;color:#334155;text-align:center; white-space: nowrap;}
-tbody tr:nth-child(even){background:#f8fafc}
+    /* Warna Header Tabel */
+    .h-q,.h-b { background: #dc2626; }
+    .h-ssi { background: #2563eb; }
+    .h-jst { background: #7c3aed; }
+    .h-glo { background: #16a34a; }
+    .h-bca { background: #0000ff; }
+    .h-dika { background: #dc2626; }
+    .h-tkn { background: #b45309; }
+    .h-real { background: #dc2626; }
+    .h-ang { background: #64748b; }
+    .h-diff { background: #facc15; color: #1e293b; }
+    .h-pct { background: #0ea5e9; }
+    .h-ket { background: #475569; }
 
-/* Style Angka +/- */
-.diff-plus{color:#16a34a;font-weight:bold;background:#f0fdf4}
-.diff-minus{color:#dc2626;font-weight:bold;background:#fef2f2}
+    tbody td { padding: 10px 8px; border-bottom: 1px solid #e2e8f0; color: #334155; text-align: center; white-space: nowrap; }
+    tbody tr:nth-child(even) { background: #f8fafc; }
 
-/* Highlight Baris Terakhir (Desember) */
-tr.highlight-row { background-color: #fffbeb !important; }
-tr.highlight-row td { font-weight: bold; }
+    /* Style Angka +/- */
+    .diff-plus { color: #16a34a; font-weight: bold; background: #f0fdf4; }
+    .diff-minus { color: #dc2626; font-weight: bold; background: #fef2f2; }
 
-/* CHARTS */
-.chart-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px}
-.chart-card{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:15px}
-.chart-card h3{font-size:13px;font-weight:700;margin-bottom:15px;color:#475569;text-align:center}
-.canvas-container{position:relative;height:280px}
+    /* Style Persentase */
+    .pct-ok { color: #16a34a; font-weight: 700; }
+    .pct-over { color: #dc2626; font-weight: 700; }
 
-/* HIGHLIGHT */
-.highlight-box{background:#fef2f2;border-left:5px solid #dc2626;border-radius:8px;padding:20px;margin-top:20px;box-shadow:0 4px 10px rgba(0,0,0,.03)}
-.highlight-box h4{font-size:15px;font-weight:800;margin-bottom:12px;color:#1e293b}
-.highlight-content{font-size:13.5px;line-height:1.8;color:#1e293b; text-align:justify;}
-.highlight-content b { color: #0f172a; }
-.highlight-content .p-1{margin-bottom:15px;}
-.highlight-content .p-2{margin-top:15px; padding-top:10px; border-top:1px dashed #cbd5e1;}
+    /* Badge Keterangan */
+    .badge { padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; display: inline-block; }
+    .badge-ontrack { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .badge-over { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+
+    /* Highlight Baris Terakhir (Desember) */
+    tr.highlight-row { background-color: #fffbeb !important; }
+    tr.highlight-row td { font-weight: bold; }
+
+    /* CHARTS */
+    .chart-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+    .chart-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 15px; }
+    .chart-card h3 { font-size: 13px; font-weight: 700; margin-bottom: 15px; color: #475569; text-align: center; }
+    .canvas-container { position: relative; height: 280px; }
+
+    /* HIGHLIGHT BOX */
+    .highlight-box { background: #fef2f2; border-left: 5px solid #dc2626; border-radius: 8px; padding: 20px; margin-top: 20px; box-shadow: 0 4px 10px rgba(0,0,0,.03); }
+    .highlight-box h4 { font-size: 15px; font-weight: 800; margin-bottom: 12px; color: #1e293b; }
+    .highlight-content { font-size: 13.5px; line-height: 1.8; color: #1e293b; text-align: justify; }
+    .highlight-content b { color: #0f172a; }
+    .highlight-content .p-1 { margin-bottom: 15px; }
+    .highlight-content .p-2 { margin-top: 15px; padding-top: 10px; border-top: 1px dashed #cbd5e1; }
+
+    @media (max-width: 1024px) {
+        .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+        .chart-grid { grid-template-columns: 1fr; }
+    }
 </style>
 </head>
 <body>
@@ -79,20 +99,20 @@ tr.highlight-row td { font-weight: bold; }
 <script>
 function fNum(num) { return num.toLocaleString('id-ID'); }
 
-// Data Historis Lengkap RKAP & Gaji (Update Des 11)
+// Data Historis Lengkap RKAP & Gaji (Presisi dari Excel 12. REALISASI VS RKAP 2026)
 var rkapData = [
-    {q:'I', b:'JAN', ssi:4486, jst:21906, glo:1886, bca:176, dika:158, tkn:6, real:28618, ang:30422, diff:1804},
-    {q:'I', b:'FEB', ssi:4365, jst:23487, glo:1879, bca:163, dika:127, tkn:6, real:30028, ang:30422, diff:394},
-    {q:'I', b:'MAR', ssi:5041, jst:23926, glo:1970, bca:167, dika:140, tkn:6, real:31252, ang:30422, diff:-829},
-    {q:'II', b:'APR', ssi:5078, jst:22661, glo:1970, bca:175, dika:146, tkn:6, real:30036, ang:30422, diff:386},
-    {q:'II', b:'MEI', ssi:4996, jst:22649, glo:1970, bca:172, dika:134, tkn:6, real:29928, ang:30422, diff:495},
-    {q:'II', b:'JUN', ssi:5007, jst:22610, glo:1973, bca:158, dika:124, tkn:6, real:29878, ang:30422, diff:545},
-    {q:'III', b:'JUL', ssi:5045, jst:22674, glo:1973, bca:171, dika:111, tkn:6, real:29980, ang:30422, diff:443},
-    {q:'III', b:'AUG', ssi:5067, jst:23031, glo:1973, bca:172, dika:114, tkn:6, real:30363, ang:30422, diff:59},
-    {q:'III', b:'SEPT', ssi:5111, jst:23305, glo:1973, bca:171, dika:114, tkn:6, real:30681, ang:30422, diff:-258},
-    {q:'IV', b:'OKT', ssi:5196, jst:23861, glo:1973, bca:171, dika:114, tkn:6, real:31322, ang:30422, diff:-899},
-    {q:'IV', b:'NOP', ssi:5217, jst:23622, glo:1973, bca:171, dika:114, tkn:6, real:31103, ang:30422, diff:-681},
-    {q:'IV', b:'DES', ssi:5166, jst:23669, glo:1973, bca:171, dika:114, tkn:6, real:31099, ang:30422, diff:-677}
+    {q:'I',   b:'JAN',  ssi:4486, jst:21906, glo:1886, bca:176, dika:158, tkn:6, real:28618, ang:30422, diff:1804,  pct:94.07,  ket:'On Track'},
+    {q:'I',   b:'FEB',  ssi:4365, jst:23487, glo:1879, bca:163, dika:127, tkn:6, real:30028, ang:30422, diff:394,   pct:98.70,  ket:'On Track'},
+    {q:'I',   b:'MAR',  ssi:5041, jst:23926, glo:1970, bca:167, dika:140, tkn:6, real:31252, ang:30422, diff:-829,  pct:102.73, ket:'Over Budget'},
+    {q:'II',  b:'APR',  ssi:5078, jst:22661, glo:1970, bca:175, dika:146, tkn:6, real:30036, ang:30422, diff:386,   pct:98.73,  ket:'On Track'},
+    {q:'II',  b:'MEI',  ssi:4996, jst:22649, glo:1970, bca:172, dika:134, tkn:6, real:29928, ang:30422, diff:495,   pct:98.37,  ket:'On Track'},
+    {q:'II',  b:'JUN',  ssi:5007, jst:22610, glo:1973, bca:158, dika:124, tkn:6, real:29878, ang:30422, diff:545,   pct:98.21,  ket:'On Track'},
+    {q:'III', b:'JUL',  ssi:5045, jst:22674, glo:1973, bca:171, dika:111, tkn:6, real:29980, ang:30422, diff:443,   pct:98.54,  ket:'On Track'},
+    {q:'III', b:'AUG',  ssi:5067, jst:23031, glo:1973, bca:172, dika:114, tkn:6, real:30363, ang:30422, diff:59,    pct:99.80,  ket:'On Track'},
+    {q:'III', b:'SEPT', ssi:5111, jst:23305, glo:1973, bca:171, dika:114, tkn:6, real:30681, ang:30422, diff:-258,  pct:100.85, ket:'Over Budget'},
+    {q:'IV',  b:'OKT',  ssi:5196, jst:23861, glo:1973, bca:171, dika:114, tkn:6, real:31322, ang:30422, diff:-899,  pct:102.96, ket:'Over Budget'},
+    {q:'IV',  b:'NOP',  ssi:5217, jst:23622, glo:1973, bca:171, dika:114, tkn:6, real:31103, ang:30422, diff:-681,  pct:102.24, ket:'Over Budget'},
+    {q:'IV',  b:'DES',  ssi:5166, jst:23669, glo:1973, bca:171, dika:114, tkn:6, real:31099, ang:30422, diff:-677,  pct:102.22, ket:'Over Budget'}
 ];
 
 // Ekstrak data untuk Chart
@@ -109,6 +129,8 @@ rkapData.forEach(function(r, i) {
     var hl = (r.b === 'DES') ? 'highlight-row' : '';
     var diffClass = r.diff >= 0 ? 'diff-plus' : 'diff-minus';
     var diffSign = r.diff >= 0 ? '+' : '';
+    var pctClass = r.pct <= 100 ? 'pct-ok' : 'pct-over';
+    var badgeClass = r.ket === 'On Track' ? 'badge-ontrack' : 'badge-over';
     
     tblRkap += `<tr class="${hl}">`;
     if(isNewQ) tblRkap += `<td rowspan="${rowSpan}" style="font-weight:bold;background:#f1f5f9;">${r.q}</td>`;
@@ -123,17 +145,35 @@ rkapData.forEach(function(r, i) {
         <td style="font-weight:bold;">${fNum(r.real)}</td>
         <td>${fNum(r.ang)}</td>
         <td class="${diffClass}">${diffSign}${fNum(r.diff)}</td>
+        <td class="${pctClass}">${r.pct.toFixed(2)}%</td>
+        <td><span class="badge ${badgeClass}">${r.ket}</span></td>
     </tr>`;
 });
 
 var content = `
+    <!-- KPI CARDS -->
     <div class="kpi-grid">
-        <div class="kpi-card red"><div class="label">Realisasi Des</div><div class="value">Rp 31.099 Jt</div></div>
-        <div class="kpi-card blue"><div class="label">Anggaran (RKAP)</div><div class="value">Rp 30.422 Jt</div></div>
-        <div class="kpi-card red"><div class="label">Status Des</div><div class="value">Defisit -Rp 677 Jt</div><div class="desc">Anggaran tertekan</div></div>
-        <div class="kpi-card red"><div class="label">Defisit Terdalam</div><div class="value">Oktober</div><div class="desc">-Rp 899 Jt</div></div>
+        <div class="kpi-card red">
+            <div class="label">Realisasi Des</div>
+            <div class="value">Rp 31.099 Jt</div>
+        </div>
+        <div class="kpi-card blue">
+            <div class="label">Anggaran (RKAP)</div>
+            <div class="value">Rp 30.422 Jt</div>
+        </div>
+        <div class="kpi-card red">
+            <div class="label">Status Des</div>
+            <div class="value">Defisit -Rp 677 Jt</div>
+            <div class="desc">Anggaran tertekan (102,22%)</div>
+        </div>
+        <div class="kpi-card orange">
+            <div class="label">Defisit Terdalam</div>
+            <div class="value">Oktober</div>
+            <div class="desc">-Rp 899 Jt (102,96%)</div>
+        </div>
     </div>
     
+    <!-- TABEL UTAMA DENGAN KOLOM % DAN KETERANGAN -->
     <div class="table-container">
         <table>
             <thead>
@@ -149,28 +189,32 @@ var content = `
                     <th class="h-real">Realisasi Gaji</th>
                     <th class="h-ang">Anggaran Gaji</th>
                     <th class="h-diff">+/-</th>
+                    <th class="h-pct">% thd RKAP</th>
+                    <th class="h-ket">Keterangan</th>
                 </tr>
             </thead>
             <tbody>${tblRkap}</tbody>
         </table>
     </div>
     
+    <!-- CHARTS -->
     <div class="chart-grid">
         <div class="chart-card"><h3>📈 Kurva Realisasi vs Anggaran</h3><div class="canvas-container"><canvas id="chartRkapLine"></canvas></div></div>
         <div class="chart-card"><h3>📊 Defisit/Surplus Per Bulan</h3><div class="canvas-container"><canvas id="chartRkapBar"></canvas></div></div>
     </div>
     
+    <!-- HIGHLIGHT -->
     <div class="highlight-box">
         <h4>⚠️ Highlight :</h4>
         <div class="highlight-content">
             <div class="p-1">
-                <b>3.</b> Anggaran RKAP Tahun 2026 sebesar <b>Rp 30,422 Miliar</b>. Secara keseluruhan, beban gaji pegawai SSI/JST/DIKA/GLO/BCA pada posisi Desember 2026 mengalami <b>Defisit Anggaran sebesar -Rp. 677 Juta</b> dibandingkan dengan pagu anggaran bulanan.
+                <b>3.</b> Anggaran RKAP Tahun 2026 sebesar <b>Rp 30,422 Miliar</b> (Rp 30.422 Juta). Secara keseluruhan, beban gaji pegawai SSI/JST/DIKA/GLO/BCA pada posisi Desember 2026 mengalami <b>Defisit Anggaran sebesar -Rp. 677 Juta</b> atau mencapai <b>102,22%</b> dari pagu anggaran bulanan (Keterangan: <b>Over Budget</b>).
             </div>
             
             <div class="p-2">
                 Berdasarkan data Komparasi Gaji dari <b>Januari s.d Desember 2026</b>, terjadi kenaikan total gaji sebesar <b>+Rp 2.481 Juta</b>. Jika dipersentasekan, pertumbuhan total gaji dari awal tahun hingga Desember adalah sebesar <b>+8,67%</b>.
                 <br><br>
-                <b>Catatan Tambahan :</b> - Terjadi penurunan pada unit SSI sebesar <b>Rp 51 Juta</b> dan kenaikan pada JST sebesar <b>Rp 47 Juta</b>, sehingga secara total bulanan terjadi penurunan beban gaji sebesar <b>-Rp 4 Juta</b> dibandingkan posisi akhir bulan lalu. Meskipun masih berstatus defisit, penurunan biaya ini berhasil menekan angka defisit agar tidak semakin melebar (dari -Rp 681 Juta di bulan November menjadi <b>-Rp 677 Juta</b> di bulan Desember 2026).
+                <b>Catatan Tambahan :</b> - Terjadi penurunan pada unit SSI sebesar <b>Rp 51 Juta</b> dan kenaikan pada JST sebesar <b>Rp 47 Juta</b>, sehingga secara total bulanan terjadi penurunan beban gaji sebesar <b>-Rp 4 Juta</b> dibandingkan posisi akhir bulan lalu. Meskipun masih berstatus defisit (Over Budget), penurunan biaya ini berhasil menekan angka defisit agar tidak semakin melebar (dari -Rp 681 Juta di bulan November menjadi <b>-Rp 677 Juta</b> di bulan Desember 2026).
             </div>
         </div>
     </div>
