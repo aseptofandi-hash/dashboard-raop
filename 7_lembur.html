@@ -2,278 +2,551 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<title>7. Rekapitulasi Over-Time (Lembur)</title>
+<title>Over Time (Lembur) & Rincian Biaya OT — November 2026</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Segoe UI',Arial,sans-serif;background:#eef2f7;padding:20px;color:#1e293b}
-.dashboard{max-width:1350px;margin:0 auto}
-.main-header{background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff;padding:25px 30px;border-radius:14px;margin-bottom:25px;box-shadow:0 10px 25px rgba(0,0,0,.15)}
-.main-header h1{font-size:22px;font-weight:700}
-.main-header p{font-size:14px;opacity:.8;margin-top:5px}
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
+    body { background-color: #eef2f7; padding: 20px; color: #1e293b; }
+    .dashboard { max-width: 1400px; margin: 0 auto; }
 
-/* KPI CARDS */
-.kpi-grid{display:grid;grid-template-columns:repeat(4, 1fr);gap:15px;margin-bottom:25px}
-.kpi-card{border-radius:10px;padding:20px;color:#fff;box-shadow:0 5px 15px rgba(0,0,0,0.1)}
-.kpi-card .label{font-size:11px;text-transform:uppercase;font-weight:700;opacity:0.9;margin-bottom:5px}
-.kpi-card .value{font-size:24px;font-weight:800;margin-bottom:5px}
-.kpi-card .desc{font-size:12px;opacity:0.8}
-.bg-blue{background:linear-gradient(135deg,#3b82f6,#2563eb)}
-.bg-purple{background:linear-gradient(135deg,#a855f7,#7e22ce)}
-.bg-orange{background:linear-gradient(135deg,#f97316,#ea580c)}
-.bg-red{background:linear-gradient(135deg,#ef4444,#dc2626)}
+    /* HEADER */
+    .main-header { background: linear-gradient(135deg, #0f172a, #1e3a8a); color: #fff; padding: 25px 30px; border-radius: 14px; margin-bottom: 25px; box-shadow: 0 10px 25px rgba(0,0,0,.15); }
+    .main-header h1 { font-size: 22px; font-weight: 800; }
+    .main-header p { font-size: 14px; opacity: .8; margin-top: 5px; }
+    .data-section { background: #fff; border-radius: 14px; padding: 25px; box-shadow: 0 10px 30px rgba(0,0,0,.06); }
 
-/* SECTION TITLE */
-.section-title{font-size:18px;font-weight:700;margin:25px 0 15px;border-bottom:2px solid #e2e8f0;padding-bottom:10px;color:#1e293b}
+    /* KPI CARDS (Kotak Berwarna Gradient) */
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin-bottom: 25px; }
+    .kpi-card { border-radius: 10px; padding: 18px 20px; color: #fff; box-shadow: 0 6px 15px rgba(0,0,0,0.12); transition: transform 0.2s ease; }
+    .kpi-card:hover { transform: translateY(-2px); }
+    .kpi-card.red { background: linear-gradient(135deg, #dc2626, #ef4444); }
+    .kpi-card.blue { background: linear-gradient(135deg, #2563eb, #3b82f6); }
+    .kpi-card.purple { background: linear-gradient(135deg, #7c3aed, #a855f7); }
+    .kpi-card.green { background: linear-gradient(135deg, #16a34a, #22c55e); }
+    .kpi-card .label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.6px; font-weight: 700; opacity: 0.92; margin-bottom: 6px; }
+    .kpi-card .value { font-size: 23px; font-weight: 800; margin-bottom: 4px; font-variant-numeric: tabular-nums; }
+    .kpi-card .desc { font-size: 12px; opacity: 0.92; font-weight: 500; }
 
-/* LAYOUT GRID (TABEL BARU & DONAT) */
-.grid-2 { display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; margin-bottom: 25px; }
-.card { background: #fff; border-radius: 12px; padding: 20px; box-shadow: 0 5px 15px rgba(0,0,0,.05); border: 1px solid #e2e8f0;}
-.card h3 { font-size: 14px; font-weight: 700; color: #1e293b; margin-bottom: 15px; text-align: center; }
+    /* SECTION TITLE */
+    .section-title { font-size: 16px; font-weight: 800; color: #0f172a; margin: 25px 0 15px; padding-left: 12px; border-left: 4px solid #2563eb; }
 
-/* TABEL RINCIAN BARU */
-table.tbl-rincian { width: 100%; border-collapse: collapse; text-align: center; font-size: 13px; }
-table.tbl-rincian th { background-color: #f8fafc; color: #475569; padding: 12px 8px; border-bottom: 2px solid #e2e8f0; font-weight: 700; border: 1px solid #cbd5e1;}
-table.tbl-rincian td { padding: 12px 8px; border-bottom: 1px solid #e2e8f0; color: #334155; border: 1px solid #cbd5e1;}
-table.tbl-rincian tr:nth-child(even) td { background-color: #f8fafc; }
-table.tbl-rincian tr:hover td { background-color: #eff6ff; }
-.row-total { background-color: #e2e8f0 !important; font-weight: 800; color: #0f172a; }
-.text-green { color: #16a34a; font-weight: 800; }
+    /* TABEL UTAMA */
+    .table-container { overflow-x: auto; margin-bottom: 25px; border-radius: 8px; border: 1px solid #e2e8f0; box-shadow: 0 4px 10px rgba(0,0,0,.03); }
+    table { width: 100%; border-collapse: collapse; text-align: center; font-size: 12px; font-variant-numeric: tabular-nums; }
+    thead th { padding: 10px 6px; font-weight: 700; font-size: 11px; text-transform: uppercase; color: #fff; border-right: 1px solid rgba(255,255,255,.15); white-space: normal; line-height: 1.25; vertical-align: middle; }
+    thead th:last-child { border-right: none; }
 
-/* CHART CONTAINER */
-.chart-card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:20px;box-shadow:0 5px 15px rgba(0,0,0,.05); margin-bottom:25px;}
-.chart-card h3{font-size:14px;font-weight:700;margin-bottom:15px;color:#475569;text-align:center}
-.canvas-container{position:relative;height:320px}
-.canvas-container-small{position:relative;height:280px}
+    /* Warna Header Tabel Rekap */
+    .h-q,.h-b { background: #dc2626; }
+    .h-sdm-ops { background: #2563eb; }
+    .h-sdm-hq { background: #0ea5e9; }
+    .h-sdm-tot { background: #1d4ed8; }
+    .h-biaya { background: #b45309; }
+    .h-diff { background: #facc15; color: #1e293b; }
+    .h-pct { background: #0284c7; }
+    .h-rkap { background: #475569; }
+    .h-ket { background: #16a34a; }
 
-/* TABEL MATRIKS BAWAH */
-.table-container{background:#fff;border-radius:12px;box-shadow:0 5px 15px rgba(0,0,0,.05);overflow-x:auto;margin-bottom:25px;padding:15px;}
-table.tbl-matriks { width: 100%; border-collapse: collapse; text-align: center; font-size: 12px; }
-table.tbl-matriks th { background:#f8fafc; color:#475569; padding:12px 6px; border-bottom:2px solid #e2e8f0; font-weight:700; border:1px solid #cbd5e1;}
-table.tbl-matriks td { padding:10px 6px; border-bottom:1px solid #f1f5f9; color:#334155; border:1px solid #cbd5e1;}
-table.tbl-matriks tr:nth-child(even) td { background:#f8fafc; }
-.total-row-matriks { background:#e2e8f0 !important; font-weight:800;}
-.text-red { color:#dc2626; font-weight:bold;}
+    /* Warna Header Tabel Divisi */
+    .h-div { background: #0f172a; }
+    .h-ssi { background: #2563eb; }
+    .h-jst { background: #7c3aed; }
+    .h-totrp { background: #b45309; }
+    .h-porsi { background: #0284c7; }
 
-/* HIGHLIGHT */
-.highlight-box{background:#fef2f2;border-left:5px solid #dc2626;border-radius:8px;padding:20px;margin-top:20px;box-shadow:0 4px 10px rgba(0,0,0,.03)}
-.highlight-box h4{font-size:15px;font-weight:800;margin-bottom:12px;color:#1e293b}
-.highlight-box ul{list-style:none;padding-left:0;font-size:13.5px;line-height:1.7}
-.highlight-box li{padding-left:20px;position:relative;margin-bottom:8px}
-.highlight-box li::before{content:'▪';position:absolute;left:0;color:#dc2626;font-weight:bold}
-.highlight-box.info{border-left-color:#3b82f6;background:#eff6ff}
-.highlight-box.info li::before{color:#3b82f6}
-.highlight-box.warning{border-left-color:#f59e0b;background:#fffbeb}
-.highlight-box.warning li::before{color:#f59e0b}
+    tbody td { padding: 9px 6px; border-bottom: 1px solid #e2e8f0; color: #334155; text-align: center; white-space: nowrap; vertical-align: middle; }
+    tbody tr:nth-child(even) { background: #f8fafc; }
+    tbody tr:hover { background: #f1f5f9; }
+
+    td.col-q { font-weight: 800; background-color: #f1f5f9; color: #0f172a; border-right: 1px solid #e2e8f0; }
+    td.col-b { font-weight: 700; color: #1e293b; border-right: 1px solid #e2e8f0; }
+    td.col-tot { font-weight: 800; background-color: #fffbeb; color: #0f172a; border-left: 1px solid #e2e8f0; }
+    td.col-rp { font-weight: 800; color: #0f172a; background-color: #fffdf5; }
+    td.col-div { font-weight: 800; text-align: left; padding-left: 15px; background-color: #f8fafc; color: #0f172a; }
+
+    /* Warna Selisih & Persen */
+    .diff-plus { color: #dc2626; font-weight: 700; background: #fef2f2; } /* Naik biaya = merah */
+    .diff-minus { color: #16a34a; font-weight: 700; background: #f0fdf4; } /* Turun biaya = hijau */
+    .pct-ok { color: #16a34a; font-weight: 700; }
+    .pct-over { color: #dc2626; font-weight: 700; }
+
+    /* Badge Keterangan */
+    .badge { padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; display: inline-block; min-width: 78px; text-align: center; }
+    .badge-ontrack { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .badge-over { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+
+    /* Highlight Baris Terakhir (Nov) */
+    tr.highlight-row { background-color: #fffbeb !important; }
+    tr.highlight-row td { font-weight: 700; }
+
+    /* Baris Grand Total */
+    tr.row-total { background-color: #e2e8f0 !important; font-weight: 800; font-size: 12.5px; }
+    tr.row-total td { border-top: 2px solid #94a3b8; padding: 11px 6px; color: #0f172a; }
+
+    /* CHARTS GRID */
+    .chart-grid-2 { display: grid; grid-template-columns: 1.6fr 1fr; gap: 20px; margin-bottom: 20px; }
+    .chart-grid-1 { display: grid; grid-template-columns: 1fr; gap: 20px; margin-bottom: 20px; }
+    .chart-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 18px; box-shadow: 0 4px 12px rgba(0,0,0,.03); }
+    .chart-card h3 { font-size: 13.5px; font-weight: 700; margin-bottom: 15px; color: #475569; text-align: center; }
+    .canvas-container { position: relative; height: 320px; width: 100%; }
+    .canvas-container-tall { position: relative; height: 380px; width: 100%; }
+
+    /* HIGHLIGHT BOX */
+    .highlight-box { background: #f0f9ff; border-left: 5px solid #0284c7; border-radius: 8px; padding: 20px; margin-top: 20px; box-shadow: 0 4px 10px rgba(0,0,0,.03); }
+    .highlight-box h4 { font-size: 15px; font-weight: 800; margin-bottom: 12px; color: #1e293b; }
+    .highlight-content { font-size: 13.5px; line-height: 1.8; color: #1e293b; text-align: justify; }
+    .highlight-content b { color: #0f172a; }
+    .highlight-content .p-1 { margin-bottom: 12px; }
+    .highlight-content .p-2 { margin-top: 12px; padding-top: 10px; border-top: 1px dashed #cbd5e1; }
+
+    @media (max-width: 1150px) {
+        .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+        .chart-grid-2 { grid-template-columns: 1fr; }
+    }
 </style>
 </head>
 <body>
 <div class="dashboard">
     <div class="main-header">
-        <h1>7. Rekapitulasi Over-Time (Lembur) Karyawan SSI & JST</h1>
-        <p>Periode Januari s.d Oktober 2026 | PT. Swadharma Sarana Informatika</p>
+        <h1>Over Time (Lembur) & Rincian Biaya OT Pegawai</h1>
+        <p>Update Data: <b>November 2026</b> | PT. Swadharma Sarana Informatika</p>
     </div>
 
-    <!-- KPI CARDS -->
-    <div class="kpi-grid">
-        <div class="kpi-card bg-blue">
-            <div class="label">Total Biaya Lembur (Jan-Okt)</div>
-            <div class="value">Rp 4,48 M</div>
-            <div class="desc">Akumulasi seluruh posisi</div>
+    <div class="data-section">
+        <!-- 4 KPI CARDS BERWARNA -->
+        <div class="kpi-grid">
+            <div class="kpi-card red">
+                <div class="label">Total Biaya OT (Nov 2026)</div>
+                <div class="value">Rp 475,01 Jt</div>
+                <div class="desc">+Rp 2,33 Jt (+0,49%) vs Okt | 95,00% RKAP</div>
+            </div>
+            <div class="kpi-card blue">
+                <div class="label">Total SDM OT (Nov 2026)</div>
+                <div class="value">1.569 Orang</div>
+                <div class="desc">1.399 Operation | 170 Head Quarter</div>
+            </div>
+            <div class="kpi-card purple">
+                <div class="label">Realisasi OT YTD (Jan-Nov)</div>
+                <div class="value">Rp 4,95 Miliar</div>
+                <div class="desc">Total 87,06% dari Pagu RKAP</div>
+            </div>
+            <div class="kpi-card green">
+                <div class="label">Efisiensi / Sisa RKAP YTD</div>
+                <div class="value">Rp 736,39 Jt</div>
+                <div class="desc">On Track (Di bawah Anggaran)</div>
+            </div>
         </div>
-        <div class="kpi-card bg-purple">
-            <div class="label">Posisi Biaya Tertinggi</div>
-            <div class="value">FLM (JST)</div>
-            <div class="desc">Kontributor utama lembur</div>
-        </div>
-        <div class="kpi-card bg-orange">
-            <div class="label">Bulan Biaya Tertinggi</div>
-            <div class="value">Mei 2026</div>
-            <div class="desc">Rp 545,2 Juta (Moment Idul Adha)</div>
-        </div>
-        <div class="kpi-card bg-red">
-            <div class="label">Total SDM Terdampak</div>
-            <div class="value">15.476</div>
-            <div class="desc">Akumulasi per bulan</div>
-        </div>
-    </div>
 
-    <!-- BARIS 1: TABEL RINCIAN (KIRI) & DONAT (KANAN) -->
-    <div class="grid-2">
-        <!-- Tabel Rincian Oktober -->
-        <div class="card">
-            <h3>📋 Rincian Biaya OT Oktober 2026</h3>
-            <table class="tbl-rincian">
+        <!-- ========================================== -->
+        <!-- BAGIAN 1: TABEL REKAP BULANAN JAN - NOV   -->
+        <!-- ========================================== -->
+        <div class="section-title">1. Rekap Over Time Bulanan (Januari - November 2026)</div>
+        <div class="table-container">
+            <table>
+                <colgroup>
+                    <col style="width: 55px;">  <!-- Quartal -->
+                    <col style="width: 65px;">  <!-- Bulan -->
+                    <col style="width: 95px;">  <!-- SDM Ops -->
+                    <col style="width: 95px;">  <!-- SDM HQ -->
+                    <col style="width: 90px;">  <!-- Total SDM -->
+                    <col style="width: 135px;"> <!-- Total Biaya OT -->
+                    <col style="width: 105px;"> <!-- Selisih Biaya -->
+                    <col style="width: 80px;">  <!-- % Growth -->
+                    <col style="width: 120px;"> <!-- Anggaran RKAP -->
+                    <col style="width: 110px;"> <!-- Sisa RKAP -->
+                    <col style="width: 85px;">  <!-- % thd RKAP -->
+                    <col style="width: 105px;"> <!-- Keterangan -->
+                </colgroup>
                 <thead>
                     <tr>
-                        <th>Divisi</th>
-                        <th>SDM SSI</th>
-                        <th>SDM JST</th>
-                        <th>Total Biaya (Rp)</th>
+                        <th class="h-q">Quartal</th>
+                        <th class="h-b">Bulan</th>
+                        <th class="h-sdm-ops">SDM<br>Operation</th>
+                        <th class="h-sdm-hq">SDM<br>Head Quarter</th>
+                        <th class="h-sdm-tot">Total<br>SDM</th>
+                        <th class="h-biaya">Total Biaya OT<br>(Rp)</th>
+                        <th class="h-diff">Selisih vs<br>Bln Lalu</th>
+                        <th class="h-pct">%<br>Growth</th>
+                        <th class="h-rkap">Anggaran<br>RKAP (Rp)</th>
+                        <th class="h-rkap">Sisa / Efisiensi<br>RKAP (Rp)</th>
+                        <th class="h-pct">% Thd<br>RKAP</th>
+                        <th class="h-ket">Keterangan</th>
                     </tr>
                 </thead>
-                <tbody>
-                    <tr><td>CIT</td><td>1</td><td>120</td><td>29.641.835</td></tr>
-                    <tr><td>CR</td><td>1</td><td>1.448</td><td>414.018.103</td></tr>
-                    <tr><td>SLM</td><td>-</td><td>13</td><td>3.701.841</td></tr>
-                    <tr><td>PLM</td><td>-</td><td>11</td><td>20.551.742</td></tr>
-                    <tr><td>OPS</td><td>3</td><td>20</td><td>7.464.468</td></tr>
-                    <tr class="row-total">
-                        <td>TOTAL</td>
-                        <td>5</td>
-                        <td>1.612</td>
-                        <td class="text-green">475.377.989</td>
-                    </tr>
+                <tbody id="tblRekapOT">
+                    <!-- Render via JS -->
                 </tbody>
             </table>
         </div>
 
-        <!-- Grafik Donat Posisi -->
-        <div class="card">
-            <h3>🍩 Kontribusi Biaya Lembur Berdasarkan Posisi</h3>
-            <div class="canvas-container-small"><canvas id="chartDivisi"></canvas></div>
+        <!-- ========================================== -->
+        <!-- BAGIAN 2: RINCIAN OT NOVEMBER PER DIVISI   -->
+        <!-- ========================================== -->
+        <div class="section-title">2. Rincian Biaya Over Time November 2026 per Divisi</div>
+        <div class="table-container">
+            <table>
+                <colgroup>
+                    <col style="width: 160px;">
+                    <col style="width: 130px;">
+                    <col style="width: 130px;">
+                    <col style="width: 180px;">
+                    <col style="width: 130px;">
+                </colgroup>
+                <thead>
+                    <tr>
+                        <th class="h-div">Divisi</th>
+                        <th class="h-ssi">SDM SSI</th>
+                        <th class="h-jst">SDM JST</th>
+                        <th class="h-totrp">Total Biaya (Rp)</th>
+                        <th class="h-porsi">Porsi Biaya (%)</th>
+                    </tr>
+                </thead>
+                <tbody id="tblDivisiOT">
+                    <!-- Render via JS -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- BAGIAN 3: GRAFIK & KURVA                   -->
+        <!-- ========================================== -->
+        <div class="chart-grid-2">
+            <div class="chart-card">
+                <h3>📈 Tren Biaya OT vs Anggaran RKAP & Jumlah SDM (Jan - Nov 2026)</h3>
+                <div class="canvas-container">
+                    <canvas id="chartTrenOT"></canvas>
+                </div>
+            </div>
+            <div class="chart-card">
+                <h3>🍩 Komposisi Biaya OT Nov 2026 per Divisi</h3>
+                <div class="canvas-container">
+                    <canvas id="chartDonatDivisi"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="chart-grid-1">
+            <div class="chart-card">
+                <h3>📊 Rincian Biaya OT November 2026 Berdasarkan Jabatan / Peran</h3>
+                <div class="canvas-container-tall">
+                    <canvas id="chartJabatanOT"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- BAGIAN 4: HIGHLIGHT & ANALISA              -->
+        <!-- ========================================== -->
+        <div class="highlight-box">
+            <h4>💡 Highlight & Analisa Over Time (Cut-off November 2026) :</h4>
+            <div class="highlight-content">
+                <div class="p-1">
+                    <b>1. Kinerja Biaya OT November 2026 vs RKAP & Bulan Lalu:</b> Realisasi biaya lembur (Over Time) pada November 2026 tercatat sebesar <b>Rp 475.005.480</b> (Rp 475,01 Juta) untuk <b>1.569 orang</b> pegawai (1.399 Operation & 170 Head Quarter). Angka ini mengalami kenaikan tipis sebesar <b>+Rp 2.330.004 (+0,49%)</b> dibandingkan Oktober 2026 (Rp 472,68 Juta), namun masih sangat terkendali dan berstatus <b>On Track</b> karena hanya mencapai <b>95,00%</b> dari pagu Anggaran RKAP November (Rp 500 Juta), menyisakan efisiensi sebesar <b>Rp 24,99 Juta</b>.
+                </div>
+                <div class="p-1">
+                    <b>2. Konsentrasi per Divisi (November 2026):</b> Beban biaya OT November didominasi mutlak oleh <b>Divisi CR</b> sebesar <b>Rp 412,11 Juta (86,76%)</b> dengan 1.409 SDM (1 SSI & 1.408 JST), diikuti oleh Divisi <b>CIT Rp 32,47 Juta (6,84%)</b> (109 SDM), Divisi <b>PLM Rp 18,89 Juta (3,98%)</b> (7 JST), Divisi <b>OPS Rp 7,68 Juta (1,62%)</b> (30 SDM), dan <b>SLM Rp 3,86 Juta (0,81%)</b> (14 JST). Secara keseluruhan SDM lembur berasal dari Alih Daya (JST) sebanyak 1.565 orang dan hanya 4 orang dari SSI.
+                </div>
+                <div class="p-1">
+                    <b>3. Struktur Jabatan Penyumbang OT Tertinggi (November 2026):</b> Berdasarkan jabatan, kontribusi biaya OT terbesar berasal dari <b>FLM (Rp 164,36 Jt)</b> dengan 548 orang, disusul <b>Restocker (Rp 110,44 Jt)</b> dengan 383 orang, <b>Driver (Rp 68,66 Jt)</b> dengan 231 orang, <b>Admin (Rp 36,03 Jt)</b> dengan 118 orang, dan <b>Cashier (Rp 35,64 Jt)</b> dengan 138 orang.
+                </div>
+                <div class="p-2">
+                    <b>4. Akumulasi YTD Januari - November 2026:</b> Total realisasi biaya OT selama 11 bulan mencapai <b>Rp 4,95 Miliar</b> dari total pagu RKAP sebesar <b>Rp 5,69 Miliar</b> (<b>87,06%</b>). Puncak biaya tertinggi terjadi pada Mei 2026 (Rp 545,29 Jt) dan April 2026 (Rp 515,25 Jt), sedangkan titik terendah terjadi pada Januari 2026 (Rp 391,20 Jt). Seluruh bulan (Jan-Nov) konsisten berada di bawah pagu RKAP (<b>On Track</b>) dengan akumulasi efisiensi/sisa anggaran sebesar <b>Rp 736,39 Juta</b>.
+                </div>
+            </div>
         </div>
     </div>
-
-    <!-- BARIS 2: TREN BULANAN -->
-    <div class="chart-card">
-        <h3>📊 Tren Biaya Lembur Bulanan (Juta Rp)</h3>
-        <div class="canvas-container" style="height: 300px;"><canvas id="chartTren"></canvas></div>
-    </div>
-
-    <!-- BARIS 3: TABEL MATRIKS FULL -->
-    <div class="section-title">Detail Rekapitulasi Biaya Over-Time (Rp)</div>
-    <div class="table-container">
-        <table class="tbl-matriks">
-            <thead>
-                <tr>
-                    <th rowspan="2">Bulan</th>
-                    <th colspan="6">OPERATION (JST)</th>
-                    <th colspan="2">HEAD QUARTER</th>
-                    <th rowspan="2">TOTAL</th>
-                </tr>
-                <tr>
-                    <th>Cashier</th>
-                    <th>Cash In Transit</th>
-                    <th>FLM</th>
-                    <th>Driver</th>
-                    <th>Restocker</th>
-                    <th>Admin Staf</th>
-                    <th>Supir</th>
-                    <th>Staf OPS/PLM</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr><td>Jan</td><td>24,1 Jt</td><td>30,7 Jt</td><td>132,7 Jt</td><td>67,3 Jt</td><td>89,6 Jt</td><td>16,8 Jt</td><td>17,2 Jt</td><td>12,0 Jt</td><td class="total-row-matriks">391,1 Jt</td></tr>
-                <tr><td>Feb</td><td>27,3 Jt</td><td>29,0 Jt</td><td>131,4 Jt</td><td>70,5 Jt</td><td>92,2 Jt</td><td>22,5 Jt</td><td>14,3 Jt</td><td>9,0 Jt</td><td class="total-row-matriks">397,2 Jt</td></tr>
-                <tr><td>Mar</td><td>28,8 Jt</td><td>27,1 Jt</td><td>124,5 Jt</td><td>67,8 Jt</td><td>97,2 Jt</td><td>30,0 Jt</td><td>14,5 Jt</td><td>15,5 Jt</td><td class="total-row-matriks">405,8 Jt</td></tr>
-                <tr><td>Apr</td><td>37,1 Jt</td><td>38,1 Jt</td><td>176,3 Jt</td><td>81,4 Jt</td><td>119,9 Jt</td><td>38,6 Jt</td><td>14,4 Jt</td><td>9,0 Jt</td><td class="total-row-matriks">515,2 Jt</td></tr>
-                <tr><td>Mei</td><td>39,3 Jt</td><td>40,0 Jt</td><td>176,4 Jt</td><td>89,4 Jt</td><td>131,4 Jt</td><td>34,0 Jt</td><td>15,0 Jt</td><td>19,4 Jt</td><td class="total-row-matriks">545,2 Jt</td></tr>
-                <tr><td>Jun</td><td>30,2 Jt</td><td>29,7 Jt</td><td>134,5 Jt</td><td>61,1 Jt</td><td>104,7 Jt</td><td>25,1 Jt</td><td>16,8 Jt</td><td>10,9 Jt</td><td class="total-row-matriks">415,3 Jt</td></tr>
-                <tr><td>Jul</td><td>27,9 Jt</td><td>26,3 Jt</td><td>134,3 Jt</td><td>65,8 Jt</td><td>107,1 Jt</td><td>26,3 Jt</td><td>12,8 Jt</td><td>10,2 Jt</td><td class="total-row-matriks">411,3 Jt</td></tr>
-                <tr><td>Aug</td><td>29,2 Jt</td><td>30,8 Jt</td><td>131,2 Jt</td><td>63,0 Jt</td><td>98,6 Jt</td><td>33,8 Jt</td><td>9,1 Jt</td><td>12,6 Jt</td><td class="total-row-matriks">408,7 Jt</td></tr>
-                <tr><td>Sept</td><td>41,9 Jt</td><td>35,7 Jt</td><td>169,1 Jt</td><td>80,5 Jt</td><td>123,2 Jt</td><td>39,1 Jt</td><td>15,9 Jt</td><td>9,6 Jt</td><td class="total-row-matriks">515,3 Jt</td></tr>
-                <!-- KOREKSI BULAN OKT -->
-                <tr><td>Okt</td><td>34,4 Jt</td><td>29,5 Jt</td><td>159,3 Jt</td><td>71,2 Jt</td><td>117,6 Jt</td><td>32,5 Jt</td><td>18,3 Jt</td><td>9,0 Jt</td><td class="total-row-matriks">475,4 Jt</td></tr>
-                <tr class="total-row-matriks text-red">
-                    <td>TOTAL</td><td>321,2 Jt</td><td>317,4 Jt</td><td>1.469,7 Jt</td><td>718,5 Jt</td><td>1.082,4 Jt</td><td>299,2 Jt</td><td>148,9 Jt</td><td>107,2 Jt</td><td>4.480,9 Jt</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-
-    <!-- HIGHLIGHT WARNING (MEI) -->
-    <div class="highlight-box warning">
-        <h4>⚠️ Highlight: Anomali Kenaikan OT Bulan Mei 2026</h4>
-        <ul>
-            <li><b>Puncak Biaya Tertinggi:</b> Bulan Mei mencatatkan biaya OT tertinggi sepanjang tahun 2026, yaitu sebesar <b>Rp 545,2 Juta</b>.</li>
-            <li><b>Faktor Pendorong:</b> Lonjakan ini sangat dipengaruhi oleh momen <b>Hari Raya Idul Adha</b>. Kebutuhan operasional untuk pengamanan uang tunai, penyesuaian jadwal <i>cash handling</i>, dan pengawalan ekstra selama periode libur panjang menyebabkan lonjakan lembur yang signifikan.</li>
-        </ul>
-    </div>
-
-    <!-- HIGHLIGHT INFO (OKT) -->
-    <div class="highlight-box info">
-        <h4>📌 Highlight: Realisasi Pembayaran OT Oktober 2026</h4>
-        <ul>
-            <li><b>Total Beban:</b> Terjadi penyesuaian total beban OT bulan Oktober menjadi <b>Rp 475,4 Juta</b> (dari perhitungan awal Rp 472,6 Juta).</li>
-            <li><b>Realisasi 2 Tahap:</b> Pembayaran dibagi menjadi 2 tahap:
-                <br>1. <b>Tanggal 13/11/2026:</b> Sebesar <b>Rp 472,6 Juta</b>.
-                <br>2. <b>Tanggal 17/11/2026:</b> Sebesar <b>Rp 2,7 Juta</b>.
-            </li>
-            <li><b>Penyebab:</b> Direktur Sektoral (Dir. FRM) akan menjalankan perjalanan dinas luar kota. Jadwal <i>approval</i> yang seharusnya dilaksanakan tanggal 12 ditarik menjadi tanggal 09/11. Kondisi ini menyebabkan masih ada beberapa data lembur/OT pegawai yang masih berjalan dan belum terverifikasi oleh pimpinan, sehingga realisasi pembayarannya terbagi dalam 2 tahap.</li>
-        </ul>
-    </div>
-
 </div>
 
 <script>
-    // ---------------------------------------------------------
-    // GRAFIK 1: KONTRIBUSI POSISI (Akumulasi Jan-Okt)
-    // ---------------------------------------------------------
-    new Chart(document.getElementById('chartDivisi').getContext('2d'), {
-        type: 'doughnut',
-        data: {
-            labels: ['FLM', 'Restocker', 'Driver', 'Cashier', 'Cash In Transit', 'Admin Staf', 'Supir', 'Staf OPS/PLM'],
-            datasets: [{
-                data: [1469.7, 1082.4, 718.5, 321.2, 317.4, 299.2, 148.9, 107.2],
-                backgroundColor: ['#dc2626', '#ea580c', '#f59e0b', '#3b82f6', '#2563eb', '#7c3aed', '#16a34a', '#059669'],
-                borderWidth: 4, borderColor: '#fff'
-            }]
-        },
-        options: {
-            responsive: true, maintainAspectRatio: false, cutout: '60%',
-            plugins: {
-                legend: { position: 'right', labels: { padding: 15, usePointStyle: true, pointStyle: 'circle', font: {size: 10} } },
-                tooltip: { backgroundColor: '#1e293b', padding: 12, cornerRadius: 6,
-                    callbacks: { label: function(c) {
-                        let total = c.dataset.data.reduce((a,b) => a+b, 0);
-                        let pct = ((c.parsed / total) * 100).toFixed(1);
-                        return c.label + ': Rp ' + c.parsed.toFixed(1) + ' Jt (' + pct + '%)';
-                    }}
-                }
+function fNum(num) { return num.toLocaleString('id-ID'); }
+
+// ==========================================
+// DATA REKAP BULANAN (Jan - Nov 2026)
+// ==========================================
+var rekapOT = [
+    {q:'I',   b:'Jan',  ops:1200, hq:127, totSdm:1327, biaya:391197655, diff:0,           pct:0,      rkap:450000000, sisa:58802345,  pctRkap:86.93, ket:'On Track'},
+    {q:'I',   b:'Feb',  ops:1240, hq:141, totSdm:1381, biaya:397241126, diff:6043471,     pct:1.54,   rkap:480000000, sisa:82758874,  pctRkap:82.76, ket:'On Track'},
+    {q:'I',   b:'Mar',  ops:1393, hq:190, totSdm:1583, biaya:405815493, diff:8574367,     pct:2.16,   rkap:480000000, sisa:74184507,  pctRkap:84.55, ket:'On Track'},
+    {q:'II',  b:'Apr',  ops:1331, hq:174, totSdm:1505, biaya:515254793, diff:109439300,   pct:26.96,  rkap:600000000, sisa:84745207,  pctRkap:85.88, ket:'On Track'},
+    {q:'II',  b:'Mei',  ops:1427, hq:179, totSdm:1606, biaya:545285562, diff:30030769,    pct:5.83,   rkap:600000000, sisa:54714438,  pctRkap:90.88, ket:'On Track'},
+    {q:'II',  b:'Jun',  ops:1390, hq:169, totSdm:1559, biaya:415736006, diff:-129549556,  pct:-23.76, rkap:500000000, sisa:84263994,  pctRkap:83.15, ket:'On Track'},
+    {q:'III', b:'Jul',  ops:1373, hq:145, totSdm:1518, biaya:411308004, diff:-4428002,    pct:-1.07,  rkap:500000000, sisa:88691996,  pctRkap:82.26, ket:'On Track'},
+    {q:'III', b:'Aug',  ops:1391, hq:186, totSdm:1577, biaya:408711145, diff:-2596859,    pct:-0.63,  rkap:480000000, sisa:71288855,  pctRkap:85.15, ket:'On Track'},
+    {q:'III', b:'Sept', ops:1616, hq:211, totSdm:1827, biaya:515377965, diff:106666820,   pct:26.10,  rkap:600000000, sisa:84622035,  pctRkap:85.90, ket:'On Track'},
+    {q:'IV',  b:'Okt',  ops:1433, hq:161, totSdm:1594, biaya:472675476, diff:-42702489,   pct:-8.29,  rkap:500000000, sisa:27324524,  pctRkap:94.54, ket:'On Track'},
+    {q:'IV',  b:'Nov',  ops:1399, hq:170, totSdm:1569, biaya:475005480, diff:2330004,     pct:0.49,   rkap:500000000, sisa:24994520,  pctRkap:95.00, ket:'On Track'}
+];
+
+// ==========================================
+// DATA RINCIAN DIVISI NOVEMBER 2026
+// ==========================================
+var rincianDivisi = [
+    { div: 'CIT', ssi: 1, jst: 108,  biaya: 32467853,  porsi: 6.84 },
+    { div: 'CR',  ssi: 1, jst: 1408, biaya: 412106611, porsi: 86.76 },
+    { div: 'SLM', ssi: 0, jst: 14,   biaya: 3863698,   porsi: 0.81 },
+    { div: 'PLM', ssi: 0, jst: 7,    biaya: 18885595,  porsi: 3.98 },
+    { div: 'OPS', ssi: 2, jst: 28,   biaya: 7681723,   porsi: 1.62 }
+];
+
+// ==========================================
+// DATA JABATAN NOVEMBER 2026
+// ==========================================
+var jabatanNov = [
+    { nama: 'FLM',       biaya: 164357760, sdm: 548 },
+    { nama: 'Restocker', biaya: 110442425, sdm: 383 },
+    { nama: 'Driver',    biaya: 68657085,  sdm: 231 },
+    { nama: 'Admin',     biaya: 36030982,  sdm: 118 },
+    { nama: 'Cashier',   biaya: 35644485,  sdm: 138 },
+    { nama: 'CIT',       biaya: 29227755,  sdm: 99 },
+    { nama: 'Supir',     biaya: 18392843,  sdm: 5 },
+    { nama: 'Staff',     biaya: 8388447,   sdm: 33 },
+    { nama: 'Teknisi',   biaya: 3863698,   sdm: 14 }
+];
+
+// Render Tabel Rekap Bulanan
+var tblRekap = '';
+rekapOT.forEach(function(r, i) {
+    var isNewQ = (i === 0 || rekapOT[i-1].q !== r.q);
+    var rowSpan = rekapOT.filter(d => d.q === r.q).length;
+    var hl = (r.b === 'Nov') ? 'highlight-row' : '';
+    var diffClass = r.diff > 0 ? 'diff-plus' : (r.diff < 0 ? 'diff-minus' : '');
+    var diffSign = r.diff > 0 ? '+' : '';
+    var pctClass = r.pctRkap <= 100 ? 'pct-ok' : 'pct-over';
+    var badgeClass = r.ket === 'On Track' ? 'badge-ontrack' : 'badge-over';
+
+    tblRekap += `<tr class="${hl}">`;
+    if (isNewQ) tblRekap += `<td rowspan="${rowSpan}" class="col-q">${r.q}</td>`;
+    tblRekap += `
+        <td class="col-b">${r.b}</td>
+        <td>${fNum(r.ops)}</td>
+        <td>${fNum(r.hq)}</td>
+        <td class="col-tot">${fNum(r.totSdm)}</td>
+        <td class="col-rp">${fNum(r.biaya)}</td>
+        <td class="${diffClass}">${r.diff === 0 ? '-' : diffSign + fNum(r.diff)}</td>
+        <td class="${diffClass}">${r.diff === 0 ? '-' : (r.diff > 0 ? '+' : '') + r.pct.toFixed(2) + '%'}</td>
+        <td>${fNum(r.rkap)}</td>
+        <td style="color:#16a34a; font-weight:600;">${fNum(r.sisa)}</td>
+        <td class="${pctClass}">${r.pctRkap.toFixed(2)}%</td>
+        <td><span class="badge ${badgeClass}">${r.ket}</span></td>
+    </tr>`;
+});
+
+// Baris Grand Total
+var totOps = rekapOT.reduce((a,b) => a + b.ops, 0);
+var totHq = rekapOT.reduce((a,b) => a + b.hq, 0);
+var totSdmAll = rekapOT.reduce((a,b) => a + b.totSdm, 0);
+var totBiayaAll = rekapOT.reduce((a,b) => a + b.biaya, 0);
+var totRkapAll = rekapOT.reduce((a,b) => a + b.rkap, 0);
+var totSisaAll = totRkapAll - totBiayaAll;
+var pctAll = (totBiayaAll / totRkapAll) * 100;
+
+tblRekap += `
+    <tr class="row-total">
+        <td colspan="2">TOTAL (JAN - NOV)</td>
+        <td style="color:#1d4ed8;">${fNum(totOps)}</td>
+        <td style="color:#0284c7;">${fNum(totHq)}</td>
+        <td style="color:#0f172a;">${fNum(totSdmAll)}</td>
+        <td style="color:#b45309;">${fNum(totBiayaAll)}</td>
+        <td colspan="2"></td>
+        <td>${fNum(totRkapAll)}</td>
+        <td style="color:#16a34a;">${fNum(totSisaAll)}</td>
+        <td style="color:#16a34a;">${pctAll.toFixed(2)}%</td>
+        <td><span class="badge badge-ontrack">On Track</span></td>
+    </tr>
+`;
+document.getElementById('tblRekapOT').innerHTML = tblRekap;
+
+// Render Tabel Divisi
+var tblDiv = '';
+var totSsiDiv = 0, totJstDiv = 0, totBiayaDiv = 0;
+rincianDivisi.forEach(d => {
+    totSsiDiv += d.ssi;
+    totJstDiv += d.jst;
+    totBiayaDiv += d.biaya;
+    tblDiv += `<tr>
+        <td class="col-div">${d.div}</td>
+        <td>${d.ssi === 0 ? '-' : fNum(d.ssi)}</td>
+        <td>${fNum(d.jst)}</td>
+        <td class="col-rp">${fNum(d.biaya)}</td>
+        <td class="pct-ok">${d.porsi.toFixed(2)}%</td>
+    </tr>`;
+});
+tblDiv += `<tr class="row-total">
+    <td class="col-div" style="background:#cbd5e1;">TOTAL</td>
+    <td>${fNum(totSsiDiv)}</td>
+    <td>${fNum(totJstDiv)}</td>
+    <td style="color:#b45309;">${fNum(totBiayaDiv)}</td>
+    <td>100,00%</td>
+</tr>`;
+document.getElementById('tblDivisiOT').innerHTML = tblDiv;
+
+// ==========================================
+// CHART 1: COMBO TREN BIAYA OT VS RKAP & SDM
+// ==========================================
+var labelsBulan = rekapOT.map(d => d.b);
+var dataBiaya = rekapOT.map(d => d.biaya);
+var dataRkap = rekapOT.map(d => d.rkap);
+var dataSdm = rekapOT.map(d => d.totSdm);
+
+new Chart(document.getElementById('chartTrenOT').getContext('2d'), {
+    type: 'bar',
+    data: {
+        labels: labelsBulan,
+        datasets: [
+            {
+                type: 'bar',
+                label: 'Jumlah SDM OT',
+                data: dataSdm,
+                backgroundColor: 'rgba(59, 130, 246, 0.25)',
+                borderColor: '#3b82f6',
+                borderWidth: 1.5,
+                borderRadius: 4,
+                yAxisID: 'y1',
+                order: 3
+            },
+            {
+                type: 'line',
+                label: 'Total Biaya OT (Rp Juta)',
+                data: dataBiaya.map(v => v / 1000000),
+                borderColor: '#dc2626',
+                backgroundColor: 'rgba(220, 38, 38, 0.1)',
+                borderWidth: 3,
+                tension: 0.35,
+                pointRadius: 4.5,
+                pointBackgroundColor: '#fff',
+                pointBorderWidth: 2.5,
+                fill: true,
+                yAxisID: 'y',
+                order: 1
+            },
+            {
+                type: 'line',
+                label: 'Anggaran RKAP (Rp Juta)',
+                data: dataRkap.map(v => v / 1000000),
+                borderColor: '#16a34a',
+                borderWidth: 2,
+                borderDash: [6, 5],
+                tension: 0.2,
+                pointRadius: 3,
+                fill: false,
+                yAxisID: 'y',
+                order: 2
             }
-        }
-    });
-
-    // ---------------------------------------------------------
-    // GRAFIK 2: TREN BULANAN
-    // ---------------------------------------------------------
-    const labelsBulan = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sept', 'Okt'];
-    const dataTotal = [391.1, 397.2, 405.8, 515.2, 545.2, 415.3, 411.3, 408.7, 515.3, 475.4];
-
-    new Chart(document.getElementById('chartTren').getContext('2d'), {
-        type: 'bar',
-        data: {
-            labels: labelsBulan,
-            datasets: [{
-                label: 'Total Biaya OT (Juta Rp)',
-                data: dataTotal,
-                backgroundColor: ['#3b82f6', '#3b82f6', '#3b82f6', '#3b82f6', '#ef4444', '#3b82f6', '#3b82f6', '#3b82f6', '#3b82f6', '#f59e0b'],
-                borderRadius: 6,
-                barThickness: 40
-            }]
-        },
-        options: {
-            responsive: true, maintainAspectRatio: false,
-            plugins: {
-                legend: { display: false },
-                tooltip: { backgroundColor: '#1e293b', padding: 12, cornerRadius: 6,
-                    callbacks: { 
-                        label: function(c) { return ' Rp ' + c.parsed.y.toFixed(1) + ' Juta'; },
-                        afterLabel: function(c) {
-                            if(c.label === 'Mei') return ' (Idul Adha)';
-                            if(c.label === 'Okt') return ' (Penyesuaian Beban)';
-                            return '';
-                        }
+        ]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+            legend: { position: 'top', labels: { usePointStyle: true, boxWidth: 10, font: {weight: 'bold'} } },
+            tooltip: {
+                backgroundColor: 'rgba(15, 23, 42, 0.95)',
+                padding: 12,
+                callbacks: {
+                    label: function(ctx) {
+                        if (ctx.dataset.yAxisID === 'y1') return ' ' + ctx.dataset.label + ': ' + fNum(ctx.parsed.y) + ' Orang';
+                        return ' ' + ctx.dataset.label + ': Rp ' + ctx.parsed.y.toLocaleString('id-ID', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + ' Jt';
                     }
                 }
+            }
+        },
+        scales: {
+            x: { grid: { display: false } },
+            y: {
+                position: 'left',
+                beginAtZero: true,
+                max: 650,
+                title: { display: true, text: 'Biaya OT (Rp Juta)', font: {weight: 'bold'} },
+                grid: { color: '#f1f5f9' }
             },
-            scales: {
-                y: { grid: { color: '#f1f5f9' }, ticks: { callback: function(v) { return 'Rp ' + v + ' Jt'; } } },
-                x: { grid: { display: false } }
+            y1: {
+                position: 'right',
+                beginAtZero: false,
+                min: 1000,
+                max: 2000,
+                title: { display: true, text: 'Jumlah SDM', font: {weight: 'bold'} },
+                grid: { drawOnChartArea: false }
             }
         }
-    });
+    }
+});
+
+// ==========================================
+// CHART 2: DONUT KOMPOSISI DIVISI NOV
+// ==========================================
+new Chart(document.getElementById('chartDonatDivisi').getContext('2d'), {
+    type: 'doughnut',
+    data: {
+        labels: ['CR (86,8%)', 'CIT (6,8%)', 'PLM (4,0%)', 'OPS (1,6%)', 'SLM (0,8%)'],
+        datasets: [{
+            data: rincianDivisi.map(d => d.biaya),
+            backgroundColor: ['#dc2626', '#2563eb', '#f59e0b', '#16a34a', '#7c3aed'],
+            borderWidth: 3,
+            borderColor: '#fff'
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: '58%',
+        plugins: {
+            legend: { position: 'bottom', labels: { font: {size: 11, weight: 'bold'}, padding: 12 } },
+            tooltip: {
+                callbacks: {
+                    label: function(c) {
+                        let val = c.parsed;
+                        return ' Rp ' + fNum(val) + ' (' + (val/totBiayaDiv*100).toFixed(2) + '%)';
+                    }
+                }
+            }
+        }
+    }
+});
+
+// ==========================================
+// CHART 3: BAR HORIZONTAL JABATAN NOV
+// ==========================================
+var sortedJabatan = [...jabatanNov].sort((a,b) => a.biaya - b.biaya);
+var labelsJab = sortedJabatan.map(d => d.nama + ' (' + d.sdm + ' org)');
+var dataBiayaJab = sortedJabatan.map(d => d.biaya / 1000000);
+
+new Chart(document.getElementById('chartJabatanOT').getContext('2d'), {
+    type: 'bar',
+    data: {
+        labels: labelsJab,
+        datasets: [{
+            label: 'Biaya OT (Rp Juta)',
+            data: dataBiayaJab,
+            backgroundColor: ['#94a3b8','#64748b','#7c3aed','#16a34a','#0ea5e9','#f59e0b','#ea580c','#2563eb','#dc2626'],
+            borderRadius: 6,
+            barThickness: 24
+        }]
+    },
+    options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: { display: false },
+            tooltip: {
+                backgroundColor: 'rgba(15, 23, 42, 0.95)',
+                callbacks: {
+                    label: function(c) {
+                        return ' Biaya: Rp ' + c.parsed.x.toFixed(2) + ' Juta';
+                    }
+                }
+            }
+        },
+        scales: {
+            x: {
+                grid: { color: '#f1f5f9' },
+                ticks: { callback: v => 'Rp ' + v + ' Jt' }
+            },
+            y: { grid: { display: false }, ticks: { font: {size: 11, weight: '600'} } }
+        }
+    }
+});
 </script>
 </body>
 </html>
