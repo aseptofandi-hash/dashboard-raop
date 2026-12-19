@@ -65,8 +65,8 @@
     td.col-div { font-weight: 800; text-align: left; padding-left: 15px; background-color: #f8fafc; color: #0f172a; }
 
     /* Warna Selisih & Persen */
-    .diff-plus { color: #dc2626; font-weight: 700; background: #fef2f2; } /* Naik biaya = merah */
-    .diff-minus { color: #16a34a; font-weight: 700; background: #f0fdf4; } /* Turun biaya = hijau */
+    .diff-plus { color: #dc2626; font-weight: 700; background: #fef2f2; }
+    .diff-minus { color: #16a34a; font-weight: 700; background: #f0fdf4; }
     .pct-ok { color: #16a34a; font-weight: 700; }
     .pct-over { color: #dc2626; font-weight: 700; }
 
@@ -144,18 +144,18 @@
         <div class="table-container">
             <table>
                 <colgroup>
-                    <col style="width: 55px;">  <!-- Quartal -->
-                    <col style="width: 65px;">  <!-- Bulan -->
-                    <col style="width: 95px;">  <!-- SDM Ops -->
-                    <col style="width: 95px;">  <!-- SDM HQ -->
-                    <col style="width: 90px;">  <!-- Total SDM -->
-                    <col style="width: 135px;"> <!-- Total Biaya OT -->
-                    <col style="width: 105px;"> <!-- Selisih Biaya -->
-                    <col style="width: 80px;">  <!-- % Growth -->
-                    <col style="width: 120px;"> <!-- Anggaran RKAP -->
-                    <col style="width: 110px;"> <!-- Sisa RKAP -->
-                    <col style="width: 85px;">  <!-- % thd RKAP -->
-                    <col style="width: 105px;"> <!-- Keterangan -->
+                    <col style="width: 55px;">
+                    <col style="width: 65px;">
+                    <col style="width: 95px;">
+                    <col style="width: 95px;">
+                    <col style="width: 90px;">
+                    <col style="width: 135px;">
+                    <col style="width: 105px;">
+                    <col style="width: 80px;">
+                    <col style="width: 120px;">
+                    <col style="width: 110px;">
+                    <col style="width: 85px;">
+                    <col style="width: 105px;">
                 </colgroup>
                 <thead>
                     <tr>
@@ -173,9 +173,7 @@
                         <th class="h-ket">Keterangan</th>
                     </tr>
                 </thead>
-                <tbody id="tblRekapOT">
-                    <!-- Render via JS -->
-                </tbody>
+                <tbody id="tblRekapOT"></tbody>
             </table>
         </div>
 
@@ -201,9 +199,7 @@
                         <th class="h-porsi">Porsi Biaya (%)</th>
                     </tr>
                 </thead>
-                <tbody id="tblDivisiOT">
-                    <!-- Render via JS -->
-                </tbody>
+                <tbody id="tblDivisiOT"></tbody>
             </table>
         </div>
 
@@ -331,7 +327,6 @@ rekapOT.forEach(function(r, i) {
     </tr>`;
 });
 
-// Baris Grand Total
 var totOps = rekapOT.reduce((a,b) => a + b.ops, 0);
 var totHq = rekapOT.reduce((a,b) => a + b.hq, 0);
 var totSdmAll = rekapOT.reduce((a,b) => a + b.totSdm, 0);
@@ -356,10 +351,11 @@ tblRekap += `
 `;
 document.getElementById('tblRekapOT').innerHTML = tblRekap;
 
-// Render Tabel Divisi
+// Render Tabel Divisi (Diurutkan dari porsi terbesar agar rapi)
+var sortedDivisi = [...rincianDivisi].sort((a, b) => b.biaya - a.biaya);
 var tblDiv = '';
 var totSsiDiv = 0, totJstDiv = 0, totBiayaDiv = 0;
-rincianDivisi.forEach(d => {
+sortedDivisi.forEach(d => {
     totSsiDiv += d.ssi;
     totJstDiv += d.jst;
     totBiayaDiv += d.biaya;
@@ -473,15 +469,19 @@ new Chart(document.getElementById('chartTrenOT').getContext('2d'), {
 });
 
 // ==========================================
-// CHART 2: DONUT KOMPOSISI DIVISI NOV
+// CHART 2: DONUT KOMPOSISI DIVISI NOV (SUDAH DIKOREKSI 100% SINKRON)
 // ==========================================
+var labelsDiv = sortedDivisi.map(d => `${d.div} (${d.porsi.toFixed(1).replace('.', ',')}%)`);
+var dataDiv = sortedDivisi.map(d => d.biaya);
+var colorsDiv = ['#dc2626', '#2563eb', '#f59e0b', '#16a34a', '#7c3aed'];
+
 new Chart(document.getElementById('chartDonatDivisi').getContext('2d'), {
     type: 'doughnut',
     data: {
-        labels: ['CR (86,8%)', 'CIT (6,8%)', 'PLM (4,0%)', 'OPS (1,6%)', 'SLM (0,8%)'],
+        labels: labelsDiv,
         datasets: [{
-            data: rincianDivisi.map(d => d.biaya),
-            backgroundColor: ['#dc2626', '#2563eb', '#f59e0b', '#16a34a', '#7c3aed'],
+            data: dataDiv,
+            backgroundColor: colorsDiv,
             borderWidth: 3,
             borderColor: '#fff'
         }]
@@ -496,7 +496,8 @@ new Chart(document.getElementById('chartDonatDivisi').getContext('2d'), {
                 callbacks: {
                     label: function(c) {
                         let val = c.parsed;
-                        return ' Rp ' + fNum(val) + ' (' + (val/totBiayaDiv*100).toFixed(2) + '%)';
+                        let name = sortedDivisi[c.dataIndex].div;
+                        return ' ' + name + ': Rp ' + fNum(val) + ' (' + (val/totBiayaDiv*100).toFixed(2) + '%)';
                     }
                 }
             }
