@@ -2,63 +2,95 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<title>5. Update PKWT - 11 Desember 2026</title>
+<title>5. Update PKWT — 18 Desember 2026</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Segoe UI',Arial,sans-serif;background:#eef2f7;padding:20px;color:#1e293b}
-.dashboard{max-width:1300px;margin:0 auto}
+.dashboard{max-width:1280px;margin:0 auto}
 .main-header{background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff;padding:25px 30px;border-radius:14px;margin-bottom:25px;box-shadow:0 10px 25px rgba(0,0,0,.15)}
 .main-header h1{font-size:22px;font-weight:700}
 .main-header p{font-size:14px;opacity:.8;margin-top:5px}
 .data-section{background:#fff;border-radius:14px;padding:25px;box-shadow:0 10px 30px rgba(0,0,0,.06)}
 
-/* KPI CARDS */
+/* KPI CARDS (Kotak Berwarna Gradient) */
 .kpi-grid{display:grid;grid-template-columns:repeat(4, 1fr);gap:15px;margin-bottom:25px}
-.kpi-card{background:#f8fafc;border-radius:10px;padding:15px;border-left:5px solid #3b82f6;box-shadow:0 2px 5px rgba(0,0,0,0.05)}
-.kpi-card.grey{border-left-color:#64748b}
-.kpi-card.green{border-left-color:#16a34a}
-.kpi-card.red{border-left-color:#dc2626}
-.kpi-card.orange{border-left-color:#f59e0b}
-.kpi-card .label{font-size:11px;text-transform:uppercase;letter-spacing:0.5px;color:#64748b;font-weight:700;margin-bottom:5px}
-.kpi-card .value{font-size:22px;font-weight:800;color:#1e293b}
-.kpi-card .desc{font-size:12px;color:#64748b;margin-top:5px}
+.kpi-card{border-radius:10px;padding:18px 20px;color:#fff;box-shadow:0 6px 15px rgba(0,0,0,0.12);transition:transform 0.2s ease}
+.kpi-card:hover{transform:translateY(-2px)}
+.kpi-card.blue{background:linear-gradient(135deg,#2563eb,#3b82f6)}
+.kpi-card.green{background:linear-gradient(135deg,#16a34a,#22c55e)}
+.kpi-card.teal{background:linear-gradient(135deg,#0d9488,#14b8a6)}
+.kpi-card.orange{background:linear-gradient(135deg,#ea580c,#f97316)}
+.kpi-card .label{font-size:11px;text-transform:uppercase;letter-spacing:0.6px;font-weight:700;opacity:0.92;margin-bottom:6px}
+.kpi-card .value{font-size:22px;font-weight:800;margin-bottom:4px;font-variant-numeric:tabular-nums}
+.kpi-card .desc{font-size:12px;opacity:0.92;font-weight:500}
 
 /* TABEL UTAMA */
-.table-container{overflow-x:auto;margin-bottom:25px;border-radius:8px;border:1px solid #e2e8f0; box-shadow: 0 4px 10px rgba(0,0,0,.02);}
-table{width:100%;border-collapse:collapse;text-align:center;font-size:13px}
-thead th{padding:12px 8px;font-weight:700;font-size:11px;text-transform:uppercase;color:#fff;border-right:1px solid rgba(255,255,255,.15)}
+.table-container{overflow-x:auto;margin-bottom:25px;border-radius:8px;border:1px solid #e2e8f0;box-shadow:0 4px 10px rgba(0,0,0,.03)}
+table{width:100%;border-collapse:collapse;text-align:center;font-size:13px;font-variant-numeric:tabular-nums}
+thead th{padding:12px 8px;font-weight:700;font-size:11px;text-transform:uppercase;color:#fff;border-right:1px solid rgba(255,255,255,.15);white-space:normal;line-height:1.25;vertical-align:middle}
 thead th:last-child{border-right:none}
 
 /* Warna Header Tabel */
 .h-reg{background:#dc2626}
-.h-tot{background:#94a3b8; color:#1e293b;}
+.h-tot{background:#64748b}
 .h-done{background:#16a34a}
 .h-prog{background:#dc2626}
+.h-pct-done{background:#0284c7}
+.h-pct-prog{background:#b45309}
 
-tbody td{padding:10px 8px;border-bottom:1px solid #e2e8f0;color:#334155;text-align:center; white-space: nowrap;}
+tbody td{padding:10px 8px;border-bottom:1px solid #e2e8f0;color:#334155;text-align:center;white-space:nowrap;vertical-align:middle}
 tbody tr:nth-child(even){background:#f8fafc}
-.total-row { background: #f1f5f9 !important; font-weight: 800; border-top: 2px solid #94a3b8; }
-.text-blue{color:#2563eb; font-weight:bold;}
-.text-red{color:#dc2626; font-weight:bold;}
-.text-green{color:#16a34a; font-weight:bold;}
+tbody tr:hover{background:#f1f5f9}
+
+/* Gaya Kolom Presisi */
+td.col-reg{font-weight:800;color:#0f172a;border-right:1px solid #e2e8f0;text-align:left;padding-left:15px;background:#f8fafc}
+td.col-tot{font-weight:700;color:#334155;background:#f8fafc;border-right:1px solid #e2e8f0}
+td.col-done{font-weight:700;color:#2563eb}
+td.col-prog{color:#94a3b8;font-weight:600}
+
+/* Badge Persentase */
+.badge-pct{display:inline-block;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:700;min-width:76px;text-align:center}
+.pct-green{background:#dcfce7;color:#166534;border:1px solid #86efac}
+.pct-zero{background:#f1f5f9;color:#64748b;border:1px solid #cbd5e1}
+
+/* Grand Total Row */
+.row-total { background: #e2e8f0 !important; font-weight: 800; font-size: 13.5px; }
+.row-total td { border-top: 2px solid #94a3b8; padding: 12px 8px; color: #0f172a; }
+.row-total td.col-reg { background: #cbd5e1; }
+.row-total td.col-tot { background: #cbd5e1; }
 
 /* CHARTS */
 .chart-grid{display:grid;grid-template-columns:1fr 2fr;gap:20px;margin-bottom:20px}
 .chart-card{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:15px}
 .chart-card h3{font-size:13px;font-weight:700;margin-bottom:15px;color:#475569;text-align:center}
-.canvas-container{position:relative;height:300px; width:100%;}
+.canvas-container{position:relative;height:300px;width:100%}
 
-/* HIGHLIGHT */
-.highlight-box{background:#f8fafc;border-left:5px solid #3b82f6;border-radius:8px;padding:20px;margin-top:20px;box-shadow:0 4px 10px rgba(0,0,0,.03)}
+/* HIGHLIGHT & ANALISA TERPADU */
+.highlight-box{background:#f8fafc;border-left:5px solid #16a34a;border-radius:8px;padding:20px;margin-top:20px;box-shadow:0 4px 10px rgba(0,0,0,.03)}
 .highlight-box h4{font-size:15px;font-weight:800;margin-bottom:12px;color:#1e293b}
 .highlight-content{font-size:13.5px;line-height:1.8;color:#1e293b}
-.highlight-content ol { margin-left: 20px; }
-.highlight-content li { margin-bottom: 10px; text-align: justify; }
+.highlight-content ol{margin-left:20px;margin-bottom:15px}
+.highlight-content li{margin-bottom:8px;text-align:justify}
+.highlight-content b{color:#0f172a}
+
+.analysis-wrapper{margin-top:18px;padding-top:18px;border-top:2px solid #bbf7d0}
+.analysis-title{font-size:14px;font-weight:800;color:#166534;margin-bottom:14px}
+.analysis-grid{display:grid;grid-template-columns:repeat(3, 1fr);gap:15px}
+.analysis-card{border-radius:8px;padding:15px;font-size:12.5px;line-height:1.65;text-align:left;box-shadow:0 2px 6px rgba(0,0,0,0.03)}
+.analysis-card.cause{background:#eff6ff;border:1px solid #bfdbfe;border-top:4px solid #2563eb}
+.analysis-card.impact{background:#f0fdf4;border:1px solid #bbf7d0;border-top:4px solid #16a34a}
+.analysis-card.action{background:#fff7ed;border:1px solid #fed7aa;border-top:4px solid #ea580c}
+.analysis-card h5{font-size:13px;font-weight:800;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.analysis-card.cause h5{color:#1e40af}
+.analysis-card.impact h5{color:#166534}
+.analysis-card.action h5{color:#9a3412}
+.analysis-card ul{padding-left:16px;margin:0;color:#334155}
+.analysis-card li{margin-bottom:6px;text-align:justify}
 
 @media (max-width: 1024px) {
     .kpi-grid { grid-template-columns: repeat(2, 1fr); }
-    .chart-grid { grid-template-columns: 1fr; }
+    .chart-grid, .analysis-grid { grid-template-columns: 1fr; }
 }
 </style>
 </head>
@@ -66,49 +98,55 @@ tbody tr:nth-child(even){background:#f8fafc}
 <div class="dashboard">
     <div class="main-header">
         <h1>5. Update PKWT (Perjanjian Kerja Waktu Tertentu)</h1>
-        <p>Update Data: <b>11 Desember 2026</b> | PT. Swadharma Sarana Informatika</p>
+        <p>Update Data: <b>18 Desember 2026</b> | PT. Swadharma Sarana Informatika</p>
     </div>
     <div class="data-section">
-        <!-- KPI CARDS -->
+        <!-- 4 KPI CARDS BERWARNA -->
         <div class="kpi-grid">
-            <div class="kpi-card grey">
+            <div class="kpi-card blue">
                 <div class="label">Total Target Desember</div>
-                <div class="value">1.392 Dokumen</div>
+                <div class="value">1.433 Dokumen</div>
                 <div class="desc">Seluruh Region & Pusat</div>
             </div>
             <div class="kpi-card green">
                 <div class="label">Done (Sudah Kembali)</div>
-                <div class="value">140 Dokumen</div>
-                <div class="desc">10,06% dari total target</div>
+                <div class="value">1.433 Dokumen</div>
+                <div class="desc">100,00% dari total target</div>
             </div>
-            <div class="kpi-card red">
+            <div class="kpi-card teal">
                 <div class="label">On-Progress</div>
-                <div class="value">1.252 Dokumen</div>
-                <div class="desc">89,94% menunggu TTD</div>
+                <div class="value">0 Dokumen</div>
+                <div class="desc">0,00% (Seluruhnya tuntas)</div>
             </div>
             <div class="kpi-card orange">
-                <div class="label">Target Selesai</div>
-                <div class="value">20 Des 2026</div>
-                <div class="desc">Batas waktu pengembalian</div>
+                <div class="label">Status Target (20 Des)</div>
+                <div class="value">100% Selesai</div>
+                <div class="desc">Tuntas sebelum batas waktu</div>
             </div>
         </div>
 
-        <!-- TABEL -->
+        <!-- TABEL PROPORSI SEIMBANG -->
         <div class="table-container">
             <table>
+                <colgroup>
+                    <col style="width: 140px;">
+                    <col style="width: 155px;">
+                    <col style="width: 140px;">
+                    <col style="width: 150px;">
+                    <col style="width: 145px;">
+                    <col style="width: 165px;">
+                </colgroup>
                 <thead>
                     <tr>
-                        <th class="h-reg">REGION</th>
-                        <th class="h-tot">TOTAL DESEMBER 2026</th>
-                        <th class="h-done">DONE (SSI/JST)</th>
-                        <th class="h-prog">ON-PROGRESS (SSI/JST)</th>
-                        <th class="h-done">DONE SSI/JST (%)</th>
-                        <th class="h-prog">ON-PROGRESS SSI/JST (%)</th>
+                        <th class="h-reg">Region</th>
+                        <th class="h-tot">Total Desember 2026</th>
+                        <th class="h-done">Done<br>(SSI/JST)</th>
+                        <th class="h-prog">On-Progress<br>(SSI/JST)</th>
+                        <th class="h-pct-done">Done SSI/JST<br>(%)</th>
+                        <th class="h-pct-prog">On-Progress SSI/JST<br>(%)</th>
                     </tr>
                 </thead>
-                <tbody id="tblPkwt">
-                    <!-- Akan diisi via JS -->
-                </tbody>
+                <tbody id="tblPkwt"></tbody>
             </table>
         </div>
 
@@ -119,76 +157,110 @@ tbody tr:nth-child(even){background:#f8fafc}
                 <div class="canvas-container"><canvas id="chartPiePkwt"></canvas></div>
             </div>
             <div class="chart-card">
-                <h3>📊 Progres PKWT Per Region</h3>
+                <h3>📊 Progres PKWT Per Region (100% Done)</h3>
                 <div class="canvas-container"><canvas id="chartBarPkwt"></canvas></div>
             </div>
         </div>
 
-        <!-- HIGHLIGHT -->
+        <!-- HIGHLIGHT & ANALISA MANAJERIAL -->
         <div class="highlight-box">
-            <h4>📌 Highlight :</h4>
+            <h4>📌 Highlight & Analisa Manajerial (Per 18 Desember 2026) :</h4>
             <div class="highlight-content">
                 <ol>
-                    <li>Pengembalian dokumen Perjanjian Kerja Waktu Tertentu (PKWT) periode Desember 2026 untuk SSI/JST telah mencapai <b>10,06% (Done)</b> dengan total <b>140 dokumen PKWT</b> yang telah kembali ditandatangani oleh karyawan.</li>
-                    <li>Untuk dokumen PKWT yang belum kembali dan ditandatangani oleh karyawan sebanyak <b>89,94% (On-Progress)</b> dengan total <b>1.252 orang</b>. Saat ini seluruh dokumen PKWT telah disampaikan kepada masing-masing pegawai, dan tinggal menunggu progress pengembalian Tanda Tangan (TTD) pegawai hingga batas target tanggal <b>20 Desember 2026</b>.</li>
+                    <li>Pengembalian dokumen Perjanjian Kerja Waktu Tertentu (PKWT) periode Desember 2026 untuk SSI/JST telah mencapai <b>100,00% (Done)</b> dengan total <b>1.433 dokumen PKWT</b> yang telah kembali dan ditandatangani oleh karyawan di seluruh wilayah (Pusat dan REG-1 s.d REG-10).</li>
+                    <li>Dokumen PKWT yang berstatus <b>On-Progress sebesar 0,00% (0 dokumen)</b>. Seluruh proses administrasi PKWT Desember 2026 telah selesai sebelum batas target tanggal <b>20 Desember 2026</b>, menunjukkan kepatuhan penuh terhadap tenggat waktu HR.</li>
                 </ol>
+
+                <div class="analysis-wrapper">
+                    <div class="analysis-title">📊 Analisa Manajerial: Faktor, Dampak & Antisipasi Ke Depan</div>
+                    <div class="analysis-grid">
+                        
+                        <div class="analysis-card cause">
+                            <h5>🔍 A. Pencapaian & Faktor Keberhasilan</h5>
+                            <ul>
+                                <li><b>Penyelesaian 100% Merata:</b> Seluruh 11 wilayah (Pusat, REG-1 s.d REG-10) mencatat Done 100,00%, dipimpin volume terbesar di <b>REG-3 (362 dokumen)</b>, <b>REG-2 (182 dokumen)</b>, dan <b>REG-6 (165 dokumen)</b>.</li>
+                                <li><b>Penambahan Target +41 Dokumen:</b> Total target naik dari 1.392 menjadi <b>1.433 dokumen</b> (tambahan 41 dokumen), namun tetap tuntas 100%.</li>
+                                <li><b>Koordinasi OPR & Monitoring Intensif:</b> Komitmen pengembalian TTD sebelum tanggal 20 Desember berjalan efektif tanpa tunggakan di akhir periode.</li>
+                            </ul>
+                        </div>
+
+                        <div class="analysis-card impact">
+                            <h5>✅ B. Dampak (Impact)</h5>
+                            <ul>
+                                <li><b>Kepatuhan Legalitas Ketenagakerjaan:</b> 1.433 karyawan memiliki ikatan PKWT yang sah, meminimalkan risiko sengketa hukum, denda, atau temuan audit.</li>
+                                <li><b>Kepastian Status Kerja & Payroll:</b> Dasar hukum pembayaran gaji, tunjangan, jaminan sosial, dan perhitungan masa kerja 18 bulan untuk masa jeda 2027 menjadi valid.</li>
+                                <li><b>Efisiensi Biaya Kompensasi:</b> Tertibnya siklus PKWT mendukung perencanaan kewajiban kompensasi akhir kontrak (Desember 2026 telah selesai dibayarkan Rp 804,6 Jt).</li>
+                            </ul>
+                        </div>
+
+                        <div class="analysis-card action">
+                            <h5>🛡️ C. Antisipasi & Rekomendasi Ke Depan</h5>
+                            <ul>
+                                <li><b>Update Database HRIS:</b> Sinkronkan 1.433 data PKWT baru ke sistem agar jadwal jatuh tempo & proyeksi jeda 18 bulan (3.711 karyawan di 2027) akurat.</li>
+                                <li><b>Persiapan PKWT Periode Januari 2027:</b> Segera siapkan draf perpanjangan/kontrak baru akhir Desember untuk mengantisipasi siklus Januari agar tidak menumpuk.</li>
+                                <li><b>Mitigasi Masa Jeda 18 Bulan:</b> Identifikasi karyawan yang kontraknya akan memasuki batas 18 bulan di Q1 2027 bersama OPR agar target SLA tetap terjaga.</li>
+                                <li><b>Digitalisasi TTD PKWT:</b> Pertimbangkan tanda tangan elektronik untuk mempercepat proses serupa di periode berikutnya.</li>
+                            </ul>
+                        </div>
+
+                    </div>
+                </div>
             </div>
         </div>
     </div>
 </div>
 
 <script>
-    // Data Region
+    // Data Region per 18 Des 2026 (Seluruhnya Done 100%)
     const dataPkwt = [
-        { reg: 'PUSAT', tot: 36, done: 32, prog: 4, pctDone: '88,89%', pctProg: '11,11%' },
-        { reg: 'REG-1', tot: 138, done: 2, prog: 136, pctDone: '1,45%', pctProg: '98,55%' },
-        { reg: 'REG-2', tot: 177, done: 36, prog: 141, pctDone: '20,34%', pctProg: '79,66%' },
-        { reg: 'REG-3', tot: 356, done: 50, prog: 306, pctDone: '14,04%', pctProg: '85,96%' },
-        { reg: 'REG-4', tot: 36, done: 20, prog: 16, pctDone: '55,56%', pctProg: '44,44%' },
-        { reg: 'REG-5', tot: 91, done: 0, prog: 91, pctDone: '0,00%', pctProg: '100,00%' },
-        { reg: 'REG-6', tot: 160, done: 0, prog: 160, pctDone: '0,00%', pctProg: '100,00%' },
-        { reg: 'REG-7', tot: 134, done: 0, prog: 134, pctDone: '0,00%', pctProg: '100,00%' },
-        { reg: 'REG-8', tot: 98, done: 0, prog: 98, pctDone: '0,00%', pctProg: '100,00%' },
-        { reg: 'REG-9', tot: 52, done: 0, prog: 52, pctDone: '0,00%', pctProg: '100,00%' },
-        { reg: 'REG-10', tot: 114, done: 0, prog: 114, pctDone: '0,00%', pctProg: '100,00%' }
+        { reg: 'PUSAT',  tot: 38,  done: 38,  prog: 0, pctDone: 100.00, pctProg: 0.00 },
+        { reg: 'REG-1',  tot: 145, done: 145, prog: 0, pctDone: 100.00, pctProg: 0.00 },
+        { reg: 'REG-2',  tot: 182, done: 182, prog: 0, pctDone: 100.00, pctProg: 0.00 },
+        { reg: 'REG-3',  tot: 362, done: 362, prog: 0, pctDone: 100.00, pctProg: 0.00 },
+        { reg: 'REG-4',  tot: 43,  done: 43,  prog: 0, pctDone: 100.00, pctProg: 0.00 },
+        { reg: 'REG-5',  tot: 94,  done: 94,  prog: 0, pctDone: 100.00, pctProg: 0.00 },
+        { reg: 'REG-6',  tot: 165, done: 165, prog: 0, pctDone: 100.00, pctProg: 0.00 },
+        { reg: 'REG-7',  tot: 138, done: 138, prog: 0, pctDone: 100.00, pctProg: 0.00 },
+        { reg: 'REG-8',  tot: 93,  done: 93,  prog: 0, pctDone: 100.00, pctProg: 0.00 },
+        { reg: 'REG-9',  tot: 52,  done: 52,  prog: 0, pctDone: 100.00, pctProg: 0.00 },
+        { reg: 'REG-10', tot: 121, done: 121, prog: 0, pctDone: 100.00, pctProg: 0.00 }
     ];
 
-    // Render Tabel
     let html = '';
     dataPkwt.forEach(d => {
-        let doneTxt = d.done === 0 ? '-' : d.done;
+        let progTxt = d.prog === 0 ? '-' : d.prog;
         html += `
             <tr>
-                <td style="font-weight:bold;">${d.reg}</td>
-                <td>${d.tot}</td>
-                <td class="text-blue">${doneTxt}</td>
-                <td class="text-red">${d.prog}</td>
-                <td class="text-green">${d.pctDone}</td>
-                <td class="text-red">${d.pctProg}</td>
+                <td class="col-reg">${d.reg}</td>
+                <td class="col-tot">${d.tot}</td>
+                <td class="col-done">${d.done}</td>
+                <td class="col-prog">${progTxt}</td>
+                <td><span class="badge-pct pct-green">${d.pctDone.toFixed(2).replace('.', ',')}%</span></td>
+                <td><span class="badge-pct pct-zero">${d.pctProg.toFixed(2).replace('.', ',')}%</span></td>
             </tr>
         `;
     });
     
     // Grand Total
     html += `
-        <tr class="total-row">
-            <td>TOTAL</td>
-            <td>1.392</td>
-            <td class="text-blue">140</td>
-            <td class="text-red">1.252</td>
-            <td class="text-green">10,06%</td>
-            <td class="text-red">89,94%</td>
+        <tr class="row-total">
+            <td class="col-reg">TOTAL</td>
+            <td class="col-tot">1.433</td>
+            <td class="col-done">1.433</td>
+            <td class="col-prog">-</td>
+            <td><span class="badge-pct pct-green">100,00%</span></td>
+            <td><span class="badge-pct pct-zero">0,00%</span></td>
         </tr>
     `;
     document.getElementById('tblPkwt').innerHTML = html;
 
-    // Chart 1: Doughnut
+    // Chart 1: Doughnut (100% Done)
     new Chart(document.getElementById('chartPiePkwt'), {
         type: 'doughnut',
         data: {
-            labels: ['Done (140)', 'On-Progress (1.252)'],
+            labels: ['Done (1.433)', 'On-Progress (0)'],
             datasets: [{
-                data: [140, 1252],
+                data: [1433, 0],
                 backgroundColor: ['#16a34a', '#dc2626'],
                 borderWidth: 4,
                 borderColor: '#fff'
@@ -201,7 +273,7 @@ tbody tr:nth-child(even){background:#f8fafc}
                 tooltip: {
                     callbacks: {
                         label: function(c) {
-                            let pct = ((c.parsed / 1392) * 100).toFixed(2);
+                            let pct = ((c.parsed / 1433) * 100).toFixed(2);
                             return ' ' + c.parsed + ' Dokumen (' + pct + '%)';
                         }
                     }
@@ -210,7 +282,7 @@ tbody tr:nth-child(even){background:#f8fafc}
         }
     });
 
-    // Chart 2: Stacked Bar
+    // Chart 2: Bar Per Region
     const labelsReg = dataPkwt.map(d => d.reg);
     const dataDone = dataPkwt.map(d => d.done);
     const dataProg = dataPkwt.map(d => d.prog);
@@ -220,8 +292,8 @@ tbody tr:nth-child(even){background:#f8fafc}
         data: {
             labels: labelsReg,
             datasets: [
-                { label: 'Done', data: dataDone, backgroundColor: '#16a34a', borderRadius: 2 },
-                { label: 'On-Progress', data: dataProg, backgroundColor: '#dc2626', borderRadius: 2 }
+                { label: 'Done', data: dataDone, backgroundColor: '#16a34a', borderRadius: 4 },
+                { label: 'On-Progress', data: dataProg, backgroundColor: '#dc2626', borderRadius: 4 }
             ]
         },
         options: {
