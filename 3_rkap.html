@@ -15,7 +15,7 @@
     .main-header p { font-size: 14px; opacity: .8; margin-top: 5px; }
     .data-section { background: #fff; border-radius: 14px; padding: 25px; box-shadow: 0 10px 30px rgba(0,0,0,.06); }
 
-    /* KPI CARDS (Kotak Berwarna Gradient) */
+    /* KPI CARDS */
     .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin-bottom: 25px; }
     .kpi-card { border-radius: 10px; padding: 18px 22px; color: #fff; box-shadow: 0 6px 15px rgba(0,0,0,0.12); transition: transform 0.2s ease; }
     .kpi-card:hover { transform: translateY(-2px); }
@@ -50,7 +50,7 @@
     tbody td { padding: 10px 6px; border-bottom: 1px solid #e2e8f0; color: #334155; text-align: center; white-space: nowrap; vertical-align: middle; }
     tbody tr:nth-child(even) { background: #f8fafc; }
 
-    /* Kolom Quartal, Bulan, Realisasi, Anggaran */
+    /* Kolom Presisi */
     td.col-q { font-weight: 800; background-color: #f1f5f9; color: #0f172a; border-right: 1px solid #e2e8f0; font-size: 13px; }
     td.col-b { font-weight: 700; color: #1e293b; border-right: 1px solid #e2e8f0; }
     td.col-realisasi { font-weight: 800; color: #0f172a; background-color: #fffdf5; }
@@ -127,7 +127,7 @@
 <script>
 function fNum(num) { return num.toLocaleString('id-ID'); }
 
-// Data Historis Lengkap RKAP & Gaji (Update Des 18: Real 31107, Diff -685, 102.25%)
+// Data Historis Lengkap RKAP & Gaji (Update Des 18)
 var rkapData = [
     {q:'I',   b:'JAN',  ssi:4486, jst:21906, glo:1886, bca:176, dika:158, tkn:6, real:28618, ang:30422, diff:1804,  pct:94.07,  ket:'On Track'},
     {q:'I',   b:'FEB',  ssi:4365, jst:23487, glo:1879, bca:163, dika:127, tkn:6, real:30028, ang:30422, diff:394,   pct:98.70,  ket:'On Track'},
@@ -140,7 +140,7 @@ var rkapData = [
     {q:'III', b:'SEPT', ssi:5111, jst:23305, glo:1973, bca:171, dika:114, tkn:6, real:30681, ang:30422, diff:-258,  pct:100.85, ket:'Over Budget'},
     {q:'IV',  b:'OKT',  ssi:5196, jst:23861, glo:1973, bca:171, dika:114, tkn:6, real:31322, ang:30422, diff:-899,  pct:102.96, ket:'Over Budget'},
     {q:'IV',  b:'NOP',  ssi:5217, jst:23622, glo:1973, bca:171, dika:114, tkn:6, real:31103, ang:30422, diff:-681,  pct:102.24, ket:'Over Budget'},
-    {q:'IV',  b:'DES',  ssi:5148, jst:23695, glo:1973, bca:171, dika:114, tkn:6, real:31107, ang:30422, diff:-685,  pct:102.25, ket:'Over Budget'} // Update 18 Des 2026
+    {q:'IV',  b:'DES',  ssi:5148, jst:23695, glo:1973, bca:171, dika:114, tkn:6, real:31107, ang:30422, diff:-685,  pct:102.25, ket:'Over Budget'}
 ];
 
 // Ekstrak data untuk Chart
@@ -178,10 +178,10 @@ rkapData.forEach(function(r, i) {
     </tr>`;
 });
 
-// Hitung Total YTD (Jan - Des)
+// Total YTD Jan - Des
 var totRealYTD = rkapData.reduce((a,b) => a + b.real, 0); // 364296
 var totAngYTD = rkapData.reduce((a,b) => a + b.ang, 0);   // 365064
-var totDiffYTD = totRealYTD - totAngYTD;                  // -768 (surplus)
+var totDiffYTD = totRealYTD - totAngYTD;                  // -768
 var pctYTD = (totRealYTD / totAngYTD) * 100;              // 99.79%
 
 tblRkap += `
@@ -189,14 +189,14 @@ tblRkap += `
         <td colspan="8" style="text-align:right; padding-right:15px;">TOTAL AKUMULATIF YTD (JAN - DES 2026)</td>
         <td style="color:#dc2626;">${fNum(totRealYTD)}</td>
         <td style="color:#475569;">${fNum(totAngYTD)}</td>
-        <td style="color:#16a34a;">${totDiffYTD.toLocaleString('id-ID')} (Surplus)</td>
+        <td style="color:#16a34a;">${fNum(Math.abs(totDiffYTD))} (Surplus)</td>
         <td style="color:#16a34a;">${pctYTD.toFixed(2)}%</td>
         <td><span class="badge badge-ontrack">On Track (YTD)</span></td>
     </tr>
 `;
 
 var content = `
-    <!-- 4 KPI CARDS BERWARNA -->
+    <!-- 4 KPI CARDS -->
     <div class="kpi-grid">
         <div class="kpi-card red">
             <div class="label">Realisasi Des</div>
@@ -220,23 +220,23 @@ var content = `
         </div>
     </div>
     
-    <!-- TABEL UTAMA DENGAN PROPORSI KOLOM SEIMBANG -->
+    <!-- TABEL UTAMA -->
     <div class="table-container">
         <table>
             <colgroup>
-                <col style="width: 64px;">   <!-- Quartal -->
-                <col style="width: 62px;">   <!-- Bulan -->
-                <col style="width: 76px;">   <!-- SSI -->
-                <col style="width: 82px;">   <!-- JST -->
-                <col style="width: 74px;">   <!-- GLO -->
-                <col style="width: 86px;">   <!-- MAG-BCA -->
-                <col style="width: 68px;">   <!-- DIKA -->
-                <col style="width: 70px;">   <!-- T. KBN -->
-                <col style="width: 110px;">  <!-- Realisasi Gaji -->
-                <col style="width: 110px;">  <!-- Anggaran Gaji -->
-                <col style="width: 72px;">   <!-- +/- -->
-                <col style="width: 84px;">   <!-- % thd RKAP -->
-                <col style="width: 112px;">  <!-- Keterangan -->
+                <col style="width: 64px;">
+                <col style="width: 62px;">
+                <col style="width: 76px;">
+                <col style="width: 82px;">
+                <col style="width: 74px;">
+                <col style="width: 86px;">
+                <col style="width: 68px;">
+                <col style="width: 70px;">
+                <col style="width: 110px;">
+                <col style="width: 110px;">
+                <col style="width: 72px;">
+                <col style="width: 84px;">
+                <col style="width: 112px;">
             </colgroup>
             <thead>
                 <tr>
@@ -265,7 +265,7 @@ var content = `
         <div class="chart-card"><h3>📊 Defisit/Surplus Per Bulan</h3><div class="canvas-container"><canvas id="chartRkapBar"></canvas></div></div>
     </div>
     
-    <!-- HIGHLIGHT & ANALISA MANAJERIAL TERPADU -->
+    <!-- HIGHLIGHT & ANALISA MANAJERIAL -->
     <div class="highlight-box">
         <h4>⚠️ Highlight & Analisa Komprehensif :</h4>
         <div class="highlight-content">
@@ -279,7 +279,7 @@ var content = `
                 <b>Catatan Tambahan :</b> - Pada Desember 2026, unit SSI turun <b>-Rp 69 Juta</b> dan JST naik <b>+Rp 73 Juta</b> (net +Rp 4 Juta vs Nov Rp 31.103 Jt), sehingga defisit bulanan melebar tipis dari -Rp 681 Juta (Nov) menjadi <b>-Rp 685 Juta</b> (Des).
             </div>
 
-            <!-- SUB-ANALISA DAMPAK & ANTISIPASI KE DEPAN -->
+            <!-- SUB-ANALISA DAMPAK & ANTISIPASI -->
             <div class="analysis-wrapper">
                 <div class="analysis-title">📊 Analisa Manajerial: Dampak & Antisipasi Ke Depan Terhadap RKAP</div>
                 <div class="analysis-grid">
@@ -289,7 +289,7 @@ var content = `
                         <ul>
                             <li><b>Tekanan Defisit Q4 Beruntun:</b> 4 bulan terakhir (Sep -258, Okt -899, Nov -681, Des -685) terus <b>Over Budget</b>. Meski YTD masih surplus Rp 768 Jt, tren Q4 menghabiskan buffer efisiensi tahunan.</li>
                             <li><b>Baseline Gaji 2027 Meningkat:</b> Realisasi Desember Rp 31.107 Jt sudah berada di atas pagu RKAP 2026 (Rp 30.422 Jt). Jika dijadikan basis 2027 tanpa revisi, akan langsung defisit sejak awal tahun.</li>
-                            <li><b>Risiko Guncangan UMP/UMK 2027:</b> Kenaikan rata-rata UMP/K 2027 sebesar <b>7,38% (+Rp 292.547)</b> berpotensi menambah tekanan beban upah bila tidak diimbangi efisiensi jumlah SDM.</li>
+                            <li><b>Risiko Guncangan UMP/UMK 2027:</b> Kenaikan rata-rata UMP/K 2027 sebesar <b>7,42% atau rata-rata sekitar (+Rp 293.987)</b> berpotensi menambah tekanan beban upah bila tidak diimbangi efisiensi jumlah SDM.</li>
                         </ul>
                     </div>
 
@@ -305,9 +305,9 @@ var content = `
                     <div class="analysis-card action">
                         <h5>🛡️ C. Antisipasi & Langkah Ke Depan</h5>
                         <ul>
-                            <li><b>Revisi / Penyesuaian Pagu RKAP 2027:</b> Tetapkan pagu bulanan 2027 berbasis *baseline* Rp 31.107 Jt ditambah proyeksi kenaikan UMP/K (+7,38%), bukan lagi Rp 30.422 Jt.</li>
-                            <li><b>Eksekusi Program Jeda 18 Bulan (3.711 Org):</b> Percepat realisasi penjadwalan masa jeda 2027 (391 SSI & 3.320 JST) untuk menurunkan biaya upah tetap bulanan secara terukur.</li>
-                            <li><b>Early Warning & Cost Control:</b> Terapkan batas toleransi defisit maksimal ≤2% per bulan (≤Rp 600 Jt). Jika terlampaui, aktifkan *freeze* headcount, evaluasi promosi, dan pengetatan lembur (OT).</li>
+                            <li><b>Revisi / Penyesuaian Pagu RKAP 2027:</b> Tetapkan pagu bulanan 2027 berbasis <i>baseline</i> <b>Rp 31.107 Jt</b> ditambah proyeksi kenaikan UMP/K (<b>+7,42%</b>), bukan lagi Rp 30.422 Jt.</li>
+                            <li><b>Eksekusi Program Jeda 18 Bulan (4.346 Org):</b> Percepat realisasi penjadwalan masa jeda 2027 (<b>391 SSI & 3.955 JST</b>) untuk menurunkan biaya upah tetap bulanan secara terukur.</li>
+                            <li><b>Early Warning & Cost Control:</b> Terapkan batas toleransi defisit maksimal ≤2% per bulan (≤Rp 600 Jt). Jika terlampaui, aktifkan <i>freeze</i> headcount, evaluasi promosi, dan pengetatan lembur (OT).</li>
                             <li><b>Negosiasi Tarif/SLA ke Pemberi Kerja:</b> Ajukan penyesuaian tarif proyek terutama pada unit dengan porsi JST & lembur tertinggi (Divisi CR) agar kenaikan beban gaji terserap ke pendapatan.</li>
                         </ul>
                     </div>
