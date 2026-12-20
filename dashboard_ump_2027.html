@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<title>Update UMP & UMK 2027 - 11 Desember 2026</title>
+<title>Update UMP & UMK 2027 - 18 Desember 2026</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
@@ -13,7 +13,7 @@
     .main-header h1 { font-size: 24px; font-weight: 800; }
     .main-header p { font-size: 14px; opacity: .8; margin-top: 5px; }
 
-    .section-title { font-size: 20px; font-weight: 800; margin: 40px 0 20px; padding-bottom: 10px; border-bottom: 3px solid #3b82f6; color: #0f172a;}
+    .section-title { font-size: 20px; font-weight: 800; margin: 35px 0 20px; padding-bottom: 10px; border-bottom: 3px solid #3b82f6; color: #0f172a;}
     .section-title span { font-size: 14px; font-weight: 500; color: #64748b; margin-left: 10px;}
 
     .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin-bottom: 25px; }
@@ -44,7 +44,7 @@
     /* CSS Khusus untuk Perataan Teks Titik Dua */
     .align-list { margin-top: 8px; margin-bottom: 5px; margin-left: 15px; font-size: 13.5px; }
     .align-list div { display: flex; margin-bottom: 6px; }
-    .align-list .label { width: 140px; text-align: left; }
+    .align-list .label { width: 155px; text-align: left; }
     .align-list .sep { width: 20px; text-align: center; }
     .align-list .val { flex: 1; text-align: left; }
 
@@ -59,24 +59,24 @@
 
     <div class="main-header">
         <h1>📊 Analisa UMP & UMK 2027 - Wilayah Operasional SSI</h1>
-        <p>Update per <b>11 Desember 2026</b> | Data terverifikasi berdasarkan SK Gubernur/Walikota/Bupati</p>
+        <p>Update per <b>18 Desember 2026</b> | Data terverifikasi berdasarkan SK Gubernur/Walikota/Bupati</p>
     </div>
 
     <!-- ========================================== -->
     <!-- BAGIAN 1: UMP NASIONAL 2027 -->
     <!-- ========================================== -->
-    <div class="section-title">1. Update UMP 2027 <span>(33 dari 38 Provinsi Sudah Menetapkan)</span></div>
+    <div class="section-title">1. Update UMP 2027 <span>(38 dari 38 Provinsi Sudah Menetapkan SK)</span></div>
 
     <div class="kpi-grid">
         <div class="kpi-card green">
             <div class="label">Provinsi Sudah SK</div>
-            <div class="value">33 Provinsi</div>
-            <div class="desc">86,8% dari total nasional</div>
+            <div class="value">38 Provinsi</div>
+            <div class="desc">100% dari total nasional</div>
         </div>
         <div class="kpi-card red">
             <div class="label">Provinsi Belum SK</div>
-            <div class="value">5 Provinsi</div>
-            <div class="desc">Kalbar, Sultra, Papua Tengah, Papua Pegunungan, Papua Selatan</div>
+            <div class="value">0 Provinsi</div>
+            <div class="desc">Seluruh provinsi telah terbit SK Gubernur</div>
         </div>
         <div class="kpi-card orange">
             <div class="label">UMP Tertinggi</div>
@@ -114,17 +114,17 @@
         </div>
         <div class="kpi-card red">
             <div class="label">Lokasi Belum SK</div>
-            <div class="value">4 Lokasi</div>
-            <div class="desc">Dari total 142 Kab/Kota & Provinsi</div>
+            <div class="value">1 Lokasi (Aceh)</div>
+            <div class="desc">Terverifikasi, menunggu SK Gubernur</div>
         </div>
         <div class="kpi-card orange">
             <div class="label">Rata-rata Kenaikan (Rp)</div>
-            <div class="value">+ Rp 292.547</div>
+            <div class="value">+ Rp 293.987</div>
             <div class="desc">Estimasi selisih 2026 vs 2027</div>
         </div>
         <div class="kpi-card blue">
             <div class="label">Rata-rata Kenaikan (%)</div>
-            <div class="value">7.38%</div>
+            <div class="value">7.42%</div>
             <div class="desc">Kenaikan persentase rata-rata</div>
         </div>
     </div>
@@ -150,13 +150,19 @@
                 <b>Total Wilayah & Status SK :</b> 
                 <div class="align-list">
                     <div><span class="label">- Total Wilayah</span><span class="sep">:</span><span class="val"><b>142 Lokasi Operasional SSI</b></span></div>
-                    <div><span class="label">- Lokasi Belum SK</span><span class="sep">:</span><span class="val"><b>4 lokasi</b> yg blm ada penetapan SK. Gubernur/Walikota/Bupati setempat masih berstatus usulan.</span></div>
+                    <div><span class="label">- UMP Nasional</span><span class="sep">:</span><span class="val"><b>38 Provinsi</b> telah menerbitkan SK Gubernur.</span></div>
+                    <div><span class="label">- UMK Area SSI</span><span class="sep">:</span><span class="val">Tinggal <b>1 Lokasi (Aceh)</b> yang menunggu penerbitan SK Gubernur/Walikota/Bupati, meskipun besaran upah minimumnya telah terverifikasi.</span></div>
                 </div>
             </li>
-            <li><b>Kenaikan Tertinggi :</b> Kenaikan tertinggi didominasi oleh <b>Denpasar (36,78%)</b> dan <b>Kab. Garut (25,25%)</b>. Lonjakan ini sangat tajam dan berada jauh di atas rata-rata kenaikan area SSI (7,38%). Jika SSI memiliki cabang di wilayah ini, margin keuntungan berpotensi tergerus drastis dan memerlukan efisiensi SDM.</li>
-            <li><b>Rata-rata UMP/K Gabungan :</b> Rata-rata upah di 142 lokasi operasional SSI diproyeksikan berada di kisaran <b>Rp 4,24 Juta</b> dengan rata-rata kenaikan sebesar <b>7,38%</b> (atau + Rp 292.547). Angka ini menjadi dasar krusial dalam penyusunan <i>budgeting</i> SDM tahun 2027.</li>
-            <li><b>Proyeksi Beban Riil Gaji 2027 :</b> Proyeksi beban riil Gaji di 2027 dengan menggunakan data Gaji Nov 2026 saat ini <b>masih dalam on-progress Tim</b>.</li>
-            <li><b>Proyeksi Penyesuaian Gaji 2027 :</b> Proyeksi penyesuaian Gaji 2027 terhadap ketersediaan Anggaran RKAP di th.2027 saat ini <b>masih dalam on-progress Tim</b>.</li>
+            <li><b>Kenaikan Tertinggi :</b> Kenaikan tertinggi didominasi oleh <b>Denpasar (36,78%)</b> dan <b>Kab. Garut (25,25%)</b>. Lonjakan ini sangat tajam dan berada jauh di atas rata-rata kenaikan area SSI (7,42%). Jika SSI memiliki cabang di wilayah ini, margin keuntungan berpotensi tergerus drastis dan memerlukan efisiensi SDM.</li>
+            <li><b>Rata-rata UMP/K Gabungan :</b> Kenaikan rata-rata upah di 142 lokasi operasional SSI adalah sebesar <b>7,42%</b> atau sekitar <b>+Rp 293.987</b>. Angka ini menjadi dasar krusial dalam penyusunan <i>budgeting</i> SDM tahun 2027.</li>
+            <li>
+                <b>Proyeksi & Penyesuaian Gaji 2027 :</b>
+                <div class="align-list">
+                    <div><span class="label">- Beban Riil Gaji 2027</span><span class="sep">:</span><span class="val">Proyeksi beban riil Gaji di 2027 akan menggunakan data <b>Gaji DES 2026</b> agar lebih riil pendekatannya (<i>on-progress Tim</i>).</span></div>
+                    <div><span class="label">- Penyesuaian RKAP 2027</span><span class="sep">:</span><span class="val">Proyeksi penyesuaian Gaji 2027 terhadap ketersediaan Anggaran RKAP di th.2027 saat ini dilakukan penyesuaian dengan update data <b>G-11-2026</b>.</span></div>
+                </div>
+            </li>
         </ul>
     </div>
 
