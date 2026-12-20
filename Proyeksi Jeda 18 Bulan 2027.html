@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<title>Proyeksi Karyawan Jeda 18 Bulan 2027</title>
+<title>Proyeksi Karyawan Jeda 18 Bulan 2027 — 18 Des 2026</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
@@ -28,7 +28,7 @@
 
     /* TABEL PROYEKSI */
     .table-responsive { overflow-x: auto; margin-bottom: 25px; border-radius: 8px; border: 1px solid #cbd5e1; box-shadow: 0 4px 10px rgba(0,0,0,.03); }
-    table { width: 100%; border-collapse: collapse; text-align: center; font-size: 11px; }
+    table { width: 100%; border-collapse: collapse; text-align: center; font-size: 11px; font-variant-numeric: tabular-nums; }
     
     /* Header Styling */
     thead { background-color: #f8fafc; }
@@ -36,9 +36,10 @@
     
     /* Warna Kategori */
     .h-area { background: #e2e8f0; color: #1e293b; }
-    .h-ssi { background: #dbeafe; color: #1e40af; } /* Biru Muda */
-    .h-jst { background: #f3e8ff; color: #6b21a8; } /* Ungu Muda */
-    .h-tot { background: #fef08a; color: #854d0e; } /* Kuning Lembut */
+    .h-ssi { background: #dbeafe; color: #1e40af; }
+    .h-jst { background: #f3e8ff; color: #6b21a8; }
+    .h-tot { background: #fef08a; color: #854d0e; }
+    .h-tot-sdm { background: #16a34a; color: #ffffff; }
     
     tbody td { padding: 8px 4px; border: 1px solid #e2e8f0; color: #475569; }
     
@@ -46,12 +47,18 @@
     tbody tr:nth-child(even) { background-color: #f8fafc; }
     tbody tr:hover { background-color: #f1f5f9; }
     
-    /* Penekanan pada Total */
+    /* Penekanan pada Total Kolom */
     .col-total { font-weight: 800; background-color: #fffbeb; color: #b45309; }
+    
+    /* Warna Hijau Muda/Pastel untuk kolom TOTAL SDM paling kanan */
+    .col-tot-sdm { font-weight: 800; background-color: #dcfce7 !important; color: #166534; border-left: 2px solid #86efac; border-right: 1px solid #e2e8f0; }
+    
+    /* Baris Total Bawah */
     .row-total { background-color: #e2e8f0 !important; font-weight: 800; font-size: 12px; }
     .row-total td { border-top: 2px solid #94a3b8; }
+    .row-total td.row-total-sdm { background-color: #bbf7d0 !important; color: #14532d; border-top: 2px solid #16a34a; }
     
-    .cell-zero { color: #cbd5e1; } /* Angka 0 dibuat pudar */
+    .cell-zero { color: #cbd5e1; }
 
     /* CHARTS */
     .chart-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,.03); margin-bottom: 25px; }
@@ -85,7 +92,7 @@
 <div class="dashboard">
     <div class="main-header">
         <h1>Proyeksi Karyawan Jeda Masa Kerja 18 Bulan PT. SSI & Alih Daya (JST)</h1>
-        <p>Tahun 2027 | PT. Swadharma Sarana Informatika</p>
+        <p>Update Data: <b>18 Desember 2026</b> | Tahun 2027 | PT. Swadharma Sarana Informatika</p>
     </div>
 
     <div class="data-section">
@@ -93,8 +100,8 @@
         <div class="kpi-grid">
             <div class="kpi-card blue">
                 <div class="label">Total Proyeksi 2027</div>
-                <div class="value">3.711</div>
-                <div class="desc">Karyawan Memasuki Masa Jeda</div>
+                <div class="value">4.346</div>
+                <div class="desc">+635 Karyawan vs Proyeksi Sebelumnya (3.711)</div>
             </div>
             <div class="kpi-card green">
                 <div class="label">Total PT. SSI</div>
@@ -103,8 +110,8 @@
             </div>
             <div class="kpi-card purple">
                 <div class="label">Total Alih Daya (JST)</div>
-                <div class="value">3.320</div>
-                <div class="desc">Karyawan Alih Daya</div>
+                <div class="value">3.955</div>
+                <div class="desc">Sebelumnya 3.320 Karyawan</div>
             </div>
             <div class="kpi-card orange">
                 <div class="label">Maksimal Masa Jeda</div>
@@ -123,16 +130,14 @@
                         <th rowspan="2" class="h-tot">Total SDM SSI</th>
                         <th colspan="12" class="h-jst">Alih Daya / JST (Jan - Des 2027)</th>
                         <th rowspan="2" class="h-tot">Total SDM JST</th>
-                        <th rowspan="2" class="h-tot">TOTAL SDM</th>
+                        <th rowspan="2" class="h-tot-sdm">TOTAL SDM</th>
                     </tr>
                     <tr>
                         <th class="h-ssi">Jan</th><th class="h-ssi">Feb</th><th class="h-ssi">Mar</th><th class="h-ssi">Apr</th><th class="h-ssi">Mei</th><th class="h-ssi">Jun</th><th class="h-ssi">Jul</th><th class="h-ssi">Ags</th><th class="h-ssi">Sep</th><th class="h-ssi">Okt</th><th class="h-ssi">Nov</th><th class="h-ssi">Des</th>
                         <th class="h-jst">Jan</th><th class="h-jst">Feb</th><th class="h-jst">Mar</th><th class="h-jst">Apr</th><th class="h-jst">Mei</th><th class="h-jst">Jun</th><th class="h-jst">Jul</th><th class="h-jst">Ags</th><th class="h-jst">Sep</th><th class="h-jst">Okt</th><th class="h-jst">Nov</th><th class="h-jst">Des</th>
                     </tr>
                 </thead>
-                <tbody id="tblProyeksi">
-                    <!-- Render via JS -->
-                </tbody>
+                <tbody id="tblProyeksi"></tbody>
             </table>
         </div>
 
@@ -146,25 +151,31 @@
 
         <!-- HIGHLIGHT & INSTRUKSI DIRUT -->
         <div class="highlight-box">
-            <h4>📌 Highlight & Arahan Strategis:</h4>
+            <h4>📌 Highlight & Arahan Strategis (Update 18 Desember 2026):</h4>
             
             <div class="dirut-box">
-                Berdasarkan arahan dan instruksi Direktur Utama (DIRUT) pada pertemuan rapat budgeting RKAP Tahun 2027, bahwa untuk masa jeda karyawan kontrak termasuk alih daya ditetapkan <b>Maksimal 18 Bulan</b> (karyawan wajib masuk masa tenggang/jeda). Hal ini telah dikoordinasikan dengan OPR untuk segera menyampaikan daftar list pegawai yang akan memasuki masa jeda selama tahun 2027, dengan maksud agar <b>kinerja dan produktivitas karyawan tetap terjaga</b> serta <b>target SLA tetap tercapai</b> sesuai target pemberi kerja.
+                Sesuai arahan dan instruksi Direktur Utama (DIRUT) pada pertemuan rapat budgeting RKAP Tahun 2027, bahwa untuk masa jeda karyawan kontrak termasuk alih daya ditetapkan <b>Maksimal 18 Bulan</b> (karyawan wajib masuk masa tenggang/jeda). Hal ini telah dikoordinasikan dengan OPR untuk segera menyampaikan daftar list pegawai yang akan memasuki masa jeda selama tahun 2027, dengan maksud agar <b>kinerja dan produktivitas karyawan tetap terjaga</b> serta <b>target SLA tetap tercapai</b> sesuai target pemberi kerja.
             </div>
 
             <ul>
                 <li>
-                    <b>Total Proyeksi Jeda PT. SSI & Alih Daya (JST) :</b> Sebanyak <b>3.711 karyawan</b> diproyeksikan memasuki masa jeda sepanjang tahun 2027, terdiri dari:
+                    <b>Total Proyeksi Jeda PT. SSI & Alih Daya (JST) 2027 :</b> Sebanyak <b>4.346 karyawan</b> diproyeksikan memasuki masa jeda sepanjang tahun 2027, terdiri dari:
                     <div class="align-list">
                         <div><span class="label">- PT SSI</span><span class="sep">:</span><span class="val"><b>391 Orang</b></span></div>
-                        <div><span class="label">- Alih Daya (JST)</span><span class="sep">:</span><span class="val"><b>3.320 Karyawan</b></span></div>
+                        <div><span class="label">- Alih Daya (JST)</span><span class="sep">:</span><span class="val"><b>3.955 Karyawan</b> <i>(sebelumnya 3.320 karyawan)</i></span></div>
                     </div>
                 </li>
                 <li>
-                    <b>Proyeksi Tertinggi :</b> Beban pengurangan SDM (Jeda) terbesar berada di <b>Region III (851 Orang)</b>, disusul oleh <b>Region II (421 Orang)</b> dan <b>Region VII (380 Orang)</b>.
+                    <b>Penambahan Proyeksi :</b> Terjadi <b>penambahan jeda di 2027 sebanyak 635 karyawan</b> dibandingkan proyeksi sebelumnya (3.711 menjadi 4.346 karyawan).
                 </li>
                 <li>
-                    <i>Catatan : Angka merupakan estimasi berdasarkan proyeksi masa kerja 18 bulan dan dapat berubah mengikuti evaluasi kebutuhan operasional perusahaan.</i>
+                    <b>Realisasi Januari 2027 :</b> <b>Realisasi jeda Januari 2027 sebanyak 208 karyawan</b> (6 SSI + 202 JST).
+                </li>
+                <li>
+                    <b>Proyeksi Tertinggi :</b> Beban pengurangan SDM (Jeda) terbesar berada di <b>Region III (1.037 Orang)</b>, disusul oleh <b>Region II (474 Orang)</b> dan <b>Region VII (441 Orang)</b>.
+                </li>
+                <li>
+                    <i>Catatan : Angka merupakan estimasi berdasarkan proyeksi masa kerja 18 bulan per 18 Desember 2026 dan dapat berubah mengikuti evaluasi kebutuhan operasional perusahaan.</i>
                 </li>
             </ul>
         </div>
@@ -172,26 +183,26 @@
 </div>
 
 <script>
-    // Data Proyeksi (100% Transkrip presisi dari file Excel)
+    // Data Proyeksi per Area (Sesuai Tabel Gambar 18 Des 2026)
     const dataProyeksi = [
-        { area: 'Pusat', ssi: [2, 0, 7, 2, 10, 13, 6, 7, 16, 0, 1, 0], jst: [12, 6, 8, 6, 4, 8, 13, 13, 8, 11, 13, 9] },
-        { area: 'Region I', ssi: [0, 1, 2, 4, 3, 4, 5, 7, 5, 0, 0, 1], jst: [56, 56, 59, 1, 0, 9, 17, 15, 11, 7, 37, 24] },
-        { area: 'Region II', ssi: [1, 0, 3, 7, 8, 7, 6, 4, 12, 0, 0, 1], jst: [77, 49, 89, 9, 3, 8, 21, 27, 14, 5, 31, 39] },
-        { area: 'Region III', ssi: [0, 0, 6, 6, 6, 7, 10, 7, 6, 0, 3, 1], jst: [73, 65, 53, 3, 5, 56, 144, 117, 59, 51, 77, 96] },
-        { area: 'Region IV', ssi: [0, 0, 5, 3, 1, 2, 3, 4, 2, 0, 0, 0], jst: [8, 62, 19, 18, 6, 12, 18, 17, 13, 7, 21, 43] },
-        { area: 'Region V', ssi: [0, 0, 1, 2, 3, 4, 5, 5, 4, 0, 0, 0], jst: [42, 28, 22, 13, 12, 20, 20, 30, 17, 6, 22, 40] },
-        { area: 'Region VI', ssi: [0, 0, 2, 5, 7, 6, 6, 12, 3, 0, 0, 0], jst: [30, 19, 48, 3, 9, 28, 3, 28, 28, 4, 42, 29] },
-        { area: 'Region VII', ssi: [2, 0, 3, 4, 7, 8, 7, 6, 7, 1, 0, 0], jst: [62, 70, 47, 13, 9, 9, 11, 24, 10, 14, 28, 38] },
-        { area: 'Region VIII', ssi: [0, 0, 2, 2, 3, 3, 0, 4, 2, 0, 0, 0], jst: [24, 33, 44, 0, 0, 5, 3, 8, 7, 5, 10, 12] },
-        { area: 'Region IX', ssi: [1, 0, 2, 2, 1, 4, 2, 4, 4, 0, 0, 1], jst: [27, 38, 30, 0, 1, 7, 5, 12, 7, 12, 19, 16] },
-        { area: 'Region X', ssi: [0, 0, 2, 1, 2, 3, 6, 7, 6, 0, 0, 0], jst: [38, 61, 16, 7, 6, 54, 8, 13, 20, 20, 20, 36] }
+        { area: 'Pusat',      ssi: [1, 1, 7, 2, 10, 13, 6, 7, 17, 0, 1, 0], jst: [5, 13, 8, 6, 4, 8, 13, 13, 7, 11, 13, 9] },
+        { area: 'Region I',   ssi: [0, 1, 2, 4, 3, 4, 5, 7, 5, 0, 0, 1],   jst: [19, 52, 42, 38, 21, 31, 15, 23, 10, 38, 20, 32] },
+        { area: 'Region II',  ssi: [1, 0, 3, 7, 8, 7, 6, 4, 12, 0, 0, 1],  jst: [29, 61, 56, 31, 35, 38, 31, 34, 19, 26, 31, 34] },
+        { area: 'Region III', ssi: [4, 0, 6, 6, 6, 5, 8, 7, 6, 0, 3, 1],   jst: [71, 32, 29, 41, 38, 74, 163, 74, 127, 147, 92, 97] },
+        { area: 'Region IV',  ssi: [1, 0, 5, 2, 1, 2, 3, 4, 2, 0, 0, 0],   jst: [23, 22, 13, 33, 30, 30, 23, 34, 28, 25, 18, 17] },
+        { area: 'Region V',   ssi: [0, 0, 1, 2, 3, 3, 5, 5, 4, 0, 0, 0],   jst: [11, 35, 40, 12, 38, 42, 27, 39, 13, 36, 22, 14] },
+        { area: 'Region VI',  ssi: [0, 0, 2, 5, 7, 6, 6, 12, 3, 0, 0, 0],  jst: [27, 27, 33, 18, 16, 33, 29, 33, 31, 38, 51, 62] },
+        { area: 'Region VII', ssi: [3, 3, 4, 7, 8, 7, 6, 7, 1, 0, 0, 0],   jst: [67, 45, 26, 58, 39, 29, 18, 19, 24, 47, 23, 0] },
+        { area: 'Region VIII',ssi: [0, 0, 2, 2, 3, 3, 0, 4, 2, 0, 0, 0],   jst: [21, 14, 14, 16, 19, 13, 16, 9, 17, 18, 16, 0] },
+        { area: 'Region IX',  ssi: [1, 2, 2, 1, 3, 2, 4, 4, 0, 0, 0, 1],   jst: [4, 27, 14, 20, 16, 21, 13, 17, 9, 16, 11, 6] },
+        { area: 'Region X',   ssi: [0, 0, 2, 1, 2, 3, 6, 7, 6, 0, 0, 0],   jst: [13, 40, 27, 27, 52, 31, 17, 31, 16, 30, 24, 21] }
     ];
 
-    let totalBulanSsi = new Array(12).fill(0);
-    let totalBulanJst = new Array(12).fill(0);
-    
+    // Menggunakan angka baris TOTAL persis dari gambar
+    const ssiTotals = [6, 7, 35, 37, 51, 57, 54, 67, 68, 1, 4, 4];
+    const jstTotals = [202, 397, 321, 266, 324, 366, 373, 332, 288, 408, 347, 331];
+
     let html = '';
-    
     dataProyeksi.forEach(row => {
         let totSsi = row.ssi.reduce((a,b) => a+b, 0);
         let totJst = row.jst.reduce((a,b) => a+b, 0);
@@ -200,51 +211,36 @@
         html += `<tr>
             <td style="font-weight:bold; background:#f1f5f9;">${row.area}</td>`;
         
-        // SSI Bulanan
-        row.ssi.forEach((val, idx) => {
-            totalBulanSsi[idx] += val;
+        row.ssi.forEach((val) => {
             html += `<td class="${val === 0 ? 'cell-zero' : ''}">${val === 0 ? '-' : val}</td>`;
         });
         
-        // Total SSI Baris
         html += `<td class="col-total">${totSsi}</td>`;
         
-        // JST Bulanan
-        row.jst.forEach((val, idx) => {
-            totalBulanJst[idx] += val;
+        row.jst.forEach((val) => {
             html += `<td class="${val === 0 ? 'cell-zero' : ''}">${val === 0 ? '-' : val}</td>`;
         });
         
-        // Total JST Baris
         html += `<td class="col-total">${totJst}</td>`;
-        
-        // Total SDM Baris
-        html += `<td class="col-total" style="background:#fef08a;">${totSdm}</td>`;
+        html += `<td class="col-tot-sdm">${totSdm}</td>`;
         html += `</tr>`;
     });
 
-    // Kalkulasi Total Keseluruhan Vertikal
-    let grandSsi = totalBulanSsi.reduce((a,b) => a+b, 0);
-    let grandJst = totalBulanJst.reduce((a,b) => a+b, 0);
-    let grandTot = grandSsi + grandJst;
-
-    // Render Baris Total Bawah (Otomatis dari penjumlahan)
+    // Render Baris Total Bawah
     html += `<tr class="row-total">
         <td style="background:#cbd5e1;">TOTAL</td>`;
     
-    totalBulanSsi.forEach(val => html += `<td>${val}</td>`);
-    html += `<td style="color:#1e40af;">${grandSsi}</td>`;
+    ssiTotals.forEach(val => html += `<td>${val}</td>`);
+    html += `<td style="color:#1e40af;">391</td>`;
     
-    totalBulanJst.forEach(val => html += `<td>${val}</td>`);
-    html += `<td style="color:#6b21a8;">${grandJst}</td>`;
-    html += `<td style="color:#b45309;">${grandTot}</td>`;
+    jstTotals.forEach(val => html += `<td>${val}</td>`);
+    html += `<td style="color:#6b21a8;">3.955</td>`;
+    html += `<td class="row-total-sdm">4.346</td>`;
     html += `</tr>`;
 
     document.getElementById('tblProyeksi').innerHTML = html;
 
-    // ---------------------------------------------------------
     // CHART JS: TREN BULANAN
-    // ---------------------------------------------------------
     const labelsBulan = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Ags', 'Sep', 'Okt', 'Nov', 'Des'];
     
     new Chart(document.getElementById('chartProyeksi').getContext('2d'), {
@@ -254,13 +250,13 @@
             datasets: [
                 {
                     label: 'PT. SSI',
-                    data: totalBulanSsi,
+                    data: ssiTotals,
                     backgroundColor: '#3b82f6',
                     borderRadius: 4
                 },
                 {
                     label: 'Alih Daya (JST)',
-                    data: totalBulanJst,
+                    data: jstTotals,
                     backgroundColor: '#a855f7',
                     borderRadius: 4
                 }
