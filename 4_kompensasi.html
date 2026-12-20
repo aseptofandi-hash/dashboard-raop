@@ -2,47 +2,51 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<title>4. Kompensasi Akhir Masa Kontrak</title>
+<title>4. Kompensasi Akhir Masa Kontrak — 18 Desember 2026</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Segoe UI',Arial,sans-serif;background:#eef2f7;padding:20px;color:#1e293b}
-.dashboard{max-width:1200px;margin:0 auto}
+.dashboard{max-width:1250px;margin:0 auto}
 .main-header{background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff;padding:25px 30px;border-radius:14px;margin-bottom:25px;box-shadow:0 10px 25px rgba(0,0,0,.15)}
 .main-header h1{font-size:22px;font-weight:700}
 .main-header p{font-size:14px;opacity:.8;margin-top:5px}
 .data-section{background:#fff;border-radius:14px;padding:25px;box-shadow:0 10px 30px rgba(0,0,0,.06)}
-.table-container{overflow-x:auto;margin-bottom:25px;border-radius:8px;border:1px solid #e2e8f0}
-table{width:100%;border-collapse:collapse;text-align:center;font-size:13px}
-thead th{padding:12px 8px;font-weight:700;font-size:11px;text-transform:uppercase;color:#fff;border-right:1px solid rgba(255,255,255,.15)}
+
+/* TABEL */
+.table-container{overflow-x:auto;margin-bottom:25px;border-radius:8px;border:1px solid #e2e8f0;box-shadow:0 4px 10px rgba(0,0,0,.03)}
+table{width:100%;border-collapse:collapse;text-align:center;font-size:13px;font-variant-numeric:tabular-nums}
+thead th{padding:12px 8px;font-weight:700;font-size:11px;text-transform:uppercase;color:#fff;border-right:1px solid rgba(255,255,255,.15);white-space:normal;line-height:1.25;vertical-align:middle}
 thead th:last-child{border-right:none}
 
 /* Warna Header Tabel */
 .h-no{background:#dc2626}
 .h-prog{background:#dc2626}
 .h-bln{background:#dc2626}
-.h-unit{background:#0000ff}
+.h-unit{background:#1d4ed8}
 .h-jml{background:#2563eb}
 .h-tot{background:#b45309}
 .h-ket{background:#b45309}
 .h-tgl{background:#d97706}
-.h-sts{background:#94a3b8}
+.h-sts{background:#64748b}
 
-tbody td{padding:10px 8px;border-bottom:1px solid #e2e8f0;color:#334155;text-align:center; vertical-align:middle;}
+tbody td{padding:10px 8px;border-bottom:1px solid #e2e8f0;color:#334155;text-align:center;vertical-align:middle}
 tbody tr:nth-child(even){background:#f8fafc}
-.total-cell{font-weight:800;background:#f1f5f9}
+tbody tr:hover{background:#f1f5f9}
+.total-cell{font-weight:800;background:#fffdf5;color:#0f172a}
 
-/* Style Status */
-.status-target{color:#1d4ed8;font-weight:bold; font-style:italic;}
+/* Style Status Done (Hijau Miring sesuai Gambar) */
+.status-done{color:#16a34a;font-weight:800;font-style:italic}
 
 /* Style untuk Baris Total Bawah */
-.row-total { background: #f8fafc; font-weight: 800; border-top: 2px solid #cbd5e1;}
-.row-total td { padding: 12px 8px; }
+.row-total{background:#e2e8f0 !important;font-weight:800;border-top:2px solid #94a3b8}
+.row-total td{padding:12px 8px;color:#0f172a}
 
+/* CHARTS */
 .chart-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px}
-.chart-card{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:15px}
-.chart-card h3{font-size:13px;font-weight:700;margin-bottom:15px;color:#475569;text-align:center}
-.canvas-container{position:relative;height:280px}
+.chart-card{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:18px;box-shadow:0 4px 12px rgba(0,0,0,.03)}
+.chart-card h3{font-size:13.5px;font-weight:700;margin-bottom:15px;color:#475569;text-align:center}
+.canvas-container{position:relative;height:280px;width:100%}
 
 /* STYLE HIGHLIGHT */
 .highlight-box{background:#fffbeb;border-left:5px solid #f59e0b;border-radius:8px;padding:20px;margin-top:20px;box-shadow:0 4px 10px rgba(0,0,0,.03)}
@@ -50,23 +54,27 @@ tbody tr:nth-child(even){background:#f8fafc}
 .highlight-content{font-size:13.5px;line-height:1.7;color:#1e293b}
 
 /* CSS Grid untuk Highlight yang presisi */
-.desc-list{display:grid; grid-template-columns: 170px 10px 1fr; gap: 8px 0; margin-bottom: 15px;}
-.desc-list .num{font-weight:700; text-align:left;}
-.desc-list .colon{text-align:center; font-weight:700;}
-.desc-list .val{text-align:left; text-align:justify;}
+.desc-list{display:grid;grid-template-columns:180px 12px 1fr;gap:8px 0;margin-bottom:15px}
+.desc-list .num{font-weight:700;text-align:left}
+.desc-list .colon{text-align:center;font-weight:700}
+.desc-list .val{text-align:left;text-align:justify}
 
-.highlight-content b { color: #0f172a; }
-.p-catatan{margin-top:15px; padding-top:15px; border-top:1px dashed #cbd5e1; font-size:12.5px;}
-.p-catatan ul{list-style:none; padding-left:0; margin-top:5px;}
-.p-catatan li{padding-left:15px; position:relative; margin-bottom:6px; font-style:italic; line-height:1.6;}
-.p-catatan li::before{content:'-'; position:absolute; left:0;}
+.highlight-content b{color:#0f172a}
+.p-catatan{margin-top:15px;padding-top:15px;border-top:1px dashed #cbd5e1;font-size:12.5px}
+.p-catatan ul{list-style:none;padding-left:0;margin-top:5px}
+.p-catatan li{padding-left:15px;position:relative;margin-bottom:6px;font-style:italic;line-height:1.6}
+.p-catatan li::before{content:'-';position:absolute;left:0}
+
+@media (max-width: 900px) {
+    .chart-grid { grid-template-columns: 1fr; }
+}
 </style>
 </head>
 <body>
 <div class="dashboard">
     <div class="main-header">
         <h1>4. Kompensasi Akhir Masa Kontrak</h1>
-        <p>Update Data: <b>11 Desember 2026</b> | PT. Swadharma Sarana Informatika</p>
+        <p>Update Data: <b>18 Desember 2026</b> | PT. Swadharma Sarana Informatika</p>
     </div>
     <div class="data-section">
         <div id="dataContent"></div>
@@ -76,17 +84,17 @@ tbody tr:nth-child(even){background:#f8fafc}
 <script>
 function fNum(num) { return num.toLocaleString('id-ID'); }
 
-// Data Kompensasi November (Target Desember)
+// Data Kompensasi November (Realisasi Desember per 18 Des 2026 — Status: Done)
 var kompData = [
-    { no: 1, prog: 'Kompensasi', bln: 'Desember', unit: 'SSI', org: 5, rp: 10944979, ket: 'Kompensasi Akhir Masa Kontrak November (Jeda) - PB (1x Upah)', tgl: '15/12/2026', status: 'On-Progress' },
-    { no: 1, prog: 'Kompensasi', bln: 'Desember', unit: 'SSI', org: 49, rp: 406661719, ket: 'Kompensasi Akhir Masa Kontrak November-2026 (MK-1 Th)', tgl: '18/12/2026', status: 'On-Progress' },
-    { no: 1, prog: 'Kompensasi', bln: 'Desember', unit: 'JST', org: 55, rp: 112160331, ket: 'Kompensasi Akhir Masa Kontrak November (Jeda) - PB (1x Upah)', tgl: '15/12/2026', status: 'On-Progress' },
-    { no: 1, prog: 'Kompensasi', bln: 'Desember', unit: 'JST', org: 55, rp: 274826477, ket: 'Kompensasi Akhir Masa Kontrak November-2026 (MK-1 Th)', tgl: '18/12/2026', status: 'On-Progress' }
+    { no: 1, prog: 'Kompensasi', bln: 'Desember', unit: 'SSI', org: 5,  rp: 10944979,  ket: 'Kompensasi Akhir Masa Kontrak November (Jeda) - PB (1x Upah)', tgl: '15/12/2026', status: 'Done' },
+    { no: 1, prog: 'Kompensasi', bln: 'Desember', unit: 'SSI', org: 49, rp: 406661719, ket: 'Kompensasi Akhir Masa Kontrak November-2026 (MK-1 Th)', tgl: '18/12/2026', status: 'Done' },
+    { no: 1, prog: 'Kompensasi', bln: 'Desember', unit: 'JST', org: 55, rp: 112160331, ket: 'Kompensasi Akhir Masa Kontrak November (Jeda) - PB (1x Upah)', tgl: '15/12/2026', status: 'Done' },
+    { no: 1, prog: 'Kompensasi', bln: 'Desember', unit: 'JST', org: 55, rp: 274826477, ket: 'Kompensasi Akhir Masa Kontrak November-2026 (MK-1 Th)', tgl: '18/12/2026', status: 'Done' }
 ];
 
 // Kalkulasi Total
-var totOrg = 5 + 49 + 55 + 55;
-var totRp = 10944979 + 406661719 + 112160331 + 274826477;
+var totOrg = 5 + 49 + 55 + 55; // 164
+var totRp = 10944979 + 406661719 + 112160331 + 274826477; // 804.593.506
 
 var tblKomp = '';
 kompData.forEach(function(r, index) {
@@ -108,9 +116,9 @@ kompData.forEach(function(r, index) {
         <td style="background:${unitColor}; color:white; font-weight:bold;">${r.unit}</td>
         <td>${fNum(r.org)}</td>
         <td class="total-cell">${fNum(r.rp)}</td>
-        <td style="text-align:left; font-size:12px;">${r.ket}</td>
+        <td style="text-align:left; font-size:12px; font-style:italic;">${r.ket}</td>
         <td>${r.tgl}</td>
-        <td class="status-target">${r.status}</td>
+        <td class="status-done">${r.status}</td>
     </tr>`;
 });
 
@@ -120,13 +128,24 @@ tblKomp += `
         <td colspan="4" style="text-align:right; padding-right:15px;">TOTAL KESELURUHAN</td>
         <td style="color:#dc2626;">${fNum(totOrg)}</td>
         <td style="color:#16a34a; text-align:center;">${fNum(totRp)}</td>
-        <td colspan="3" style="text-align:left; font-size:11px; color:#64748b; font-style:italic;">*Target realisasi pada tanggal 15 & 18 Desember 2026</td>
+        <td colspan="3" style="text-align:left; font-size:11px; color:#475569; font-style:italic;">*Seluruh pembayaran telah selesai (Done) pada tanggal 15 & 18 Desember 2026</td>
     </tr>
 `;
 
 var content = `
     <div class="table-container">
         <table>
+            <colgroup>
+                <col style="width: 45px;">   <!-- NO -->
+                <col style="width: 115px;">  <!-- PROGRAM -->
+                <col style="width: 95px;">   <!-- BULAN -->
+                <col style="width: 65px;">   <!-- UNIT -->
+                <col style="width: 95px;">   <!-- JML (ORANG) -->
+                <col style="width: 140px;">  <!-- TOTAL KOMPENSASI -->
+                <col style="width: 310px;">  <!-- KETERANGAN -->
+                <col style="width: 115px;">  <!-- TGL PEMBAYARAN -->
+                <col style="width: 95px;">   <!-- STATUS -->
+            </colgroup>
             <thead>
                 <tr>
                     <th class="h-no">NO</th>
@@ -135,7 +154,7 @@ var content = `
                     <th class="h-unit">UNIT</th>
                     <th class="h-jml">JML (ORANG)</th>
                     <th class="h-tot">TOTAL KOMPENSASI</th>
-                    <th class="h-ket" style="width:30%;">KETERANGAN</th>
+                    <th class="h-ket">KETERANGAN</th>
                     <th class="h-tgl">TGL PEMBAYARAN</th>
                     <th class="h-sts">STATUS</th>
                 </tr>
@@ -156,21 +175,21 @@ var content = `
     </div>
 
     <div class="chart-grid">
-        <div class="chart-card"><h3>🍩 Porsi Anggaran Kompensasi</h3><div class="canvas-container"><canvas id="chartKompensasi"></canvas></div></div>
-        <div class="chart-card"><h3>👥 Jumlah Pegawai Terdampak</h3><div class="canvas-container"><canvas id="chartKompensasiBar"></canvas></div></div>
+        <div class="chart-card"><h3>🍩 Porsi Anggaran Kompensasi (SSI vs JST)</h3><div class="canvas-container"><canvas id="chartKompensasi"></canvas></div></div>
+        <div class="chart-card"><h3>👥 Jumlah Pegawai Terdampak (SSI vs JST)</h3><div class="canvas-container"><canvas id="chartKompensasiBar"></canvas></div></div>
     </div>
     
     <div class="highlight-box">
-        <h4>📌 Highlight :</h4>
+        <h4>📌 Highlight (Per 18 Desember 2026) :</h4>
         <div class="highlight-content">
             <div class="desc-list">
-                <div class="num">4.1 Target Pembayaran</div>
+                <div class="num">4.1 Realisasi Pembayaran</div>
                 <div class="colon">:</div>
-                <div class="val">Terdapat <b>4 batch pembayaran</b> kompensasi yang saat ini berstatus <b>On-Progress</b> dengan total nilai <b>Rp 804,6 Juta</b> untuk <b>164 pegawai</b> (54 SSI & 110 JST).</div>
+                <div class="val">Seluruh <b>4 batch pembayaran</b> kompensasi untuk periode Desember 2026 telah selesai direalisasikan dengan status <b>Done</b>. Total nilai kompensasi yang telah dibayarkan mencapai <b>Rp 804,6 Juta</b> untuk <b>164 pegawai</b> (54 SSI & 110 JST).</div>
                 
                 <div class="num">4.2 Timeline Realisasi</div>
                 <div class="colon">:</div>
-                <div class="val">Pembayaran Kompensasi Akhir Masa Kontrak (Jeda) yang sebelumnya ditargetkan tanggal 11 Desember, dimundurkan menjadi tanggal <b>15 Desember 2026</b>. Sedangkan untuk Kompensasi MK-1 Th ditargetkan selesai pada tanggal <b>18 Desember 2026</b>.</div>
+                <div class="val">Pembayaran Kompensasi Akhir Masa Kontrak (Jeda) telah selesai dibayarkan pada tanggal <b>15 Desember 2026</b>. Sedangkan untuk Kompensasi MK-1 Th telah selesai dibayarkan pada tanggal <b>18 Desember 2026</b>.</div>
             </div>
         </div>
     </div>
@@ -179,15 +198,28 @@ document.getElementById('dataContent').innerHTML = content;
 
 setTimeout(() => {
     // Donat: SSI vs JST
-    var totSsi = 10944979 + 406661719;
-    var totJst = 112160331 + 274826477;
+    var totSsi = 10944979 + 406661719; // 417.606.698
+    var totJst = 112160331 + 274826477; // 386.986.808
     new Chart(document.getElementById('chartKompensasi'), { 
         type: 'doughnut', 
         data: { 
-            labels: ['SSI', 'JST'], 
+            labels: ['SSI (Rp 417,6 Jt)', 'JST (Rp 387,0 Jt)'], 
             datasets: [{ data: [totSsi, totJst], backgroundColor: ['#dc2626', '#7c3aed'], borderWidth: 4, borderColor: '#fff' }] 
         }, 
-        options: { responsive: true, maintainAspectRatio: false, cutout: '60%', plugins: { legend: { position: 'bottom' } } } 
+        options: { 
+            responsive: true, maintainAspectRatio: false, cutout: '60%', 
+            plugins: { 
+                legend: { position: 'bottom', labels: { font: {weight:'bold'} } },
+                tooltip: {
+                    callbacks: {
+                        label: function(c) {
+                            let pct = (c.parsed / totRp * 100).toFixed(1);
+                            return ' Rp ' + c.parsed.toLocaleString('id-ID') + ' (' + pct + '%)';
+                        }
+                    }
+                }
+            } 
+        } 
     });
 
     // Bar: Jumlah Orang per Unit
@@ -196,10 +228,14 @@ setTimeout(() => {
         data: { 
             labels: ['SSI', 'JST'], 
             datasets: [
-                { label: 'Jumlah Orang', data: [54, 110], backgroundColor: ['#dc2626', '#7c3aed'], borderRadius: 4 }
+                { label: 'Jumlah Orang', data: [54, 110], backgroundColor: ['#dc2626', '#7c3aed'], borderRadius: 6, barThickness: 50 }
             ] 
         }, 
-        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } } 
+        options: { 
+            responsive: true, maintainAspectRatio: false, 
+            plugins: { legend: { display: false } }, 
+            scales: { y: { beginAtZero: true, grid: { color: '#f1f5f9' } }, x: { grid: { display: false } } } 
+        } 
     });
 }, 100);
 </script>
