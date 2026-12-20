@@ -2,30 +2,33 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<title>2. Komparasi Gaji</title>
+<title>2. Komparasi Gaji — 18 Des 2026</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Segoe UI',Arial,sans-serif;background:#eef2f7;padding:20px;color:#1e293b}
-.dashboard{max-width:1200px;margin:0 auto}
+.dashboard{max-width:1250px;margin:0 auto}
 .main-header{background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff;padding:25px 30px;border-radius:14px;margin-bottom:25px;box-shadow:0 10px 25px rgba(0,0,0,.15)}
 .main-header h1{font-size:22px;font-weight:700}
 .main-header p{font-size:14px;opacity:.8;margin-top:5px}
 .data-section{background:#fff;border-radius:14px;padding:25px;box-shadow:0 10px 30px rgba(0,0,0,.06)}
 
-/* KPI CARDS */
-.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px;margin-bottom:25px}
-.kpi-card{background:#f8fafc;border-radius:10px;padding:15px;border-left:5px solid #3b82f6;box-shadow:0 2px 5px rgba(0,0,0,0.05)}
-.kpi-card.green{border-left-color:#16a34a}.kpi-card.red{border-left-color:#dc2626}
-.kpi-card.purple{border-left-color:#7c3aed}.kpi-card.orange{border-left-color:#f59e0b}
-.kpi-card .label{font-size:11px;text-transform:uppercase;letter-spacing:0.5px;color:#64748b;font-weight:700;margin-bottom:5px}
-.kpi-card .value{font-size:20px;font-weight:800;color:#1e293b}
-.kpi-card .desc{font-size:12px;color:#64748b;margin-top:5px}
+/* KPI CARDS (Kotak Berwarna Gradient) */
+.kpi-grid{display:grid;grid-template-columns:repeat(4, 1fr);gap:15px;margin-bottom:25px}
+.kpi-card{border-radius:10px;padding:18px 20px;color:#fff;box-shadow:0 6px 15px rgba(0,0,0,0.12);transition:transform 0.2s ease}
+.kpi-card:hover{transform:translateY(-2px)}
+.kpi-card.green{background:linear-gradient(135deg,#16a34a,#22c55e)}
+.kpi-card.purple{background:linear-gradient(135deg,#7c3aed,#a855f7)}
+.kpi-card.blue{background:linear-gradient(135deg,#2563eb,#3b82f6)}
+.kpi-card.orange{background:linear-gradient(135deg,#ea580c,#f97316)}
+.kpi-card .label{font-size:11px;text-transform:uppercase;letter-spacing:0.6px;font-weight:700;opacity:0.92;margin-bottom:6px}
+.kpi-card .value{font-size:22px;font-weight:800;margin-bottom:4px;font-variant-numeric:tabular-nums}
+.kpi-card .desc{font-size:12px;opacity:0.92;font-weight:500}
 
 /* TABEL UTAMA */
-.table-container{overflow-x:auto;margin-bottom:25px;border-radius:8px;border:1px solid #e2e8f0}
-table{width:100%;border-collapse:collapse;text-align:center;font-size:13px}
-thead th{padding:12px 8px;font-weight:700;font-size:11px;text-transform:uppercase;color:#fff;border-right:1px solid rgba(255,255,255,.15)}
+.table-container{overflow-x:auto;margin-bottom:25px;border-radius:8px;border:1px solid #e2e8f0;box-shadow:0 4px 10px rgba(0,0,0,.03)}
+table{width:100%;border-collapse:collapse;text-align:center;font-size:13px;font-variant-numeric:tabular-nums}
+thead th{padding:12px 8px;font-weight:700;font-size:11px;text-transform:uppercase;color:#fff;border-right:1px solid rgba(255,255,255,.15);white-space:normal;line-height:1.25;vertical-align:middle}
 thead th:last-child{border-right:none}
 
 /* Warna Header Tabel */
@@ -33,20 +36,24 @@ thead th:last-child{border-right:none}
 .h-ssi{background:#2563eb}
 .h-jst{background:#7c3aed}
 .h-glo{background:#16a34a}
-.h-mag{background:#0000ff}
+.h-mag{background:#1d4ed8}
 .h-dika{background:#dc2626}
 .h-tk{background:#b45309}
 .h-tot{background:#dc2626}
 .h-diff{background:#facc15;color:#1e293b}
 
-tbody td{padding:10px 8px;border-bottom:1px solid #e2e8f0;color:#334155;text-align:center; white-space: nowrap;}
+tbody td{padding:10px 8px;border-bottom:1px solid #e2e8f0;color:#334155;text-align:center;white-space:nowrap;vertical-align:middle}
 tbody tr:nth-child(even){background:#f8fafc}
-tbody tr.highlight-row{background:#fffbeb;font-weight:bold;}
-.total-cell{font-weight:800;background:#f1f5f9}
+tbody tr.highlight-row{background:#fffbeb !important;font-weight:bold}
+
+/* Gaya Kolom Presisi */
+td.col-b{font-weight:700;color:#1e293b;border-right:1px solid #e2e8f0}
+td.total-cell{font-weight:800;background-color:#fffdf5;color:#0f172a;border-left:1px solid #e2e8f0}
+td.diff-cell{border-left:1px solid #e2e8f0}
 
 /* Warna Teks Selisih */
-.text-plus{color:#16a34a; font-weight:bold;}
-.text-minus{color:#dc2626; font-weight:bold;}
+.text-plus{color:#16a34a;font-weight:700;background:#f0fdf4}
+.text-minus{color:#dc2626;font-weight:700;background:#fef2f2}
 
 /* CHARTS */
 .chart-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px}
@@ -54,22 +61,38 @@ tbody tr.highlight-row{background:#fffbeb;font-weight:bold;}
 .chart-card h3{font-size:13px;font-weight:700;margin-bottom:15px;color:#475569;text-align:center}
 .canvas-container{position:relative;height:280px}
 
-/* HIGHLIGHT */
-.highlight-box{background:#f8fafc;border-left:5px solid #dc2626;border-radius:8px;padding:20px;margin-top:20px;box-shadow:0 4px 10px rgba(0,0,0,.03)}
+/* HIGHLIGHT & ANALISA PAKET TERPADU */
+.highlight-box{background:#f8fafc;border-left:5px solid #16a34a;border-radius:8px;padding:20px;margin-top:20px;box-shadow:0 4px 10px rgba(0,0,0,.03)}
 .highlight-box h4{font-size:15px;font-weight:800;margin-bottom:12px;color:#1e293b}
 .highlight-content{font-size:13.5px;line-height:1.8;color:#1e293b}
-.highlight-content .p-1{margin-bottom:15px;}
-.highlight-content .p-2{margin-bottom:10px; margin-top:5px; font-weight:600;}
-.highlight-content .desc-list{margin-top:5px; font-size:12.5px; line-height:1.6; margin-bottom: 15px;}
-.highlight-content .desc-list div{margin-bottom:3px; display:flex;}
-.highlight-content .desc-list .num{width:190px; display:inline-block; font-weight:600;}
-.highlight-content .desc-list .val{flex:1;}
-.highlight-content b { color: #0f172a; }
-.highlight-content .p-3{margin-top:15px; padding-top:10px; border-top:1px dashed #cbd5e1;}
+.highlight-content .p-1{margin-bottom:15px}
+.highlight-content .p-2{margin-bottom:10px;margin-top:5px;font-weight:600}
+.highlight-content .desc-list{margin-top:5px;font-size:12.5px;line-height:1.7;margin-bottom:15px}
+.highlight-content .desc-list div{margin-bottom:4px;display:flex}
+.highlight-content .desc-list .num{width:210px;display:inline-block;font-weight:600}
+.highlight-content .desc-list .val{flex:1}
+.highlight-content b{color:#0f172a}
+.highlight-content .p-3{margin-top:15px;padding-top:10px;border-top:1px dashed #cbd5e1}
 
-/* RESPONSIVE */
-@media (max-width: 900px) {
+/* ANALISA MANAJERIAL 3 KOLOM TERPADU */
+.analysis-wrapper{margin-top:18px; padding-top:18px; border-top:2px solid #cbd5e1;}
+.analysis-title{font-size:14px; font-weight:800; color:#0f172a; margin-bottom:14px;}
+.analysis-grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:15px;}
+.analysis-card{border-radius:8px; padding:15px; font-size:12.5px; line-height:1.65; text-align:left; box-shadow:0 2px 6px rgba(0,0,0,0.03);}
+.analysis-card.cause{background:#eff6ff; border:1px solid #bfdbfe; border-top:4px solid #2563eb;}
+.analysis-card.impact{background:#fef2f2; border:1px solid #fecaca; border-top:4px solid #dc2626;}
+.analysis-card.action{background:#f0fdf4; border:1px solid #bbf7d0; border-top:4px solid #16a34a;}
+.analysis-card h5{font-size:13px; font-weight:800; margin-bottom:8px; display:flex; align-items:center; gap:6px;}
+.analysis-card.cause h5{color:#1e40af;}
+.analysis-card.impact h5{color:#991b1b;}
+.analysis-card.action h5{color:#166534;}
+.analysis-card ul{padding-left:16px; margin:0; color:#334155;}
+.analysis-card li{margin-bottom:6px; text-align:justify;}
+
+@media (max-width: 1024px) {
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
     .chart-grid { grid-template-columns: 1fr; }
+    .analysis-grid { grid-template-columns: 1fr; }
 }
 </style>
 </head>
@@ -77,7 +100,7 @@ tbody tr.highlight-row{background:#fffbeb;font-weight:bold;}
 <div class="dashboard">
     <div class="main-header">
         <h1>2. Komparasi Gaji</h1>
-        <p>Update Data: <b>11 Desember 2026</b> | PT. Swadharma Sarana Informatika</p>
+        <p>Update Data: <b>18 Desember 2026</b> | PT. Swadharma Sarana Informatika</p>
     </div>
     <div class="data-section">
         <div id="dataContent"></div>
@@ -87,20 +110,20 @@ tbody tr.highlight-row{background:#fffbeb;font-weight:bold;}
 <script>
 function fNum(num) { return num.toLocaleString('id-ID'); }
 
-// Data Gaji Historis (Update Des 2026 - Cut-off 11 Des)
+// Data Gaji Historis (Update Des 2026 - Cut-off 18 Des)
 var details = [
-    {m:'Jan', s:4486, j:21906, g:1886, b:176, d:158, t:6, tot:28618, diff:1040},
-    {m:'Feb', s:4365, j:23487, g:1879, b:163, d:127, t:6, tot:30028, diff:1410},
-    {m:'Mar', s:5041, j:23926, g:1970, b:167, d:140, t:6, tot:31252, diff:1224},
-    {m:'Apr', s:5078, j:22661, g:1970, b:175, d:146, t:6, tot:30036, diff:-1216},
-    {m:'Mei', s:4996, j:22649, g:1970, b:172, d:134, t:6, tot:29928, diff:-108},
-    {m:'Jun', s:5007, j:22610, g:1973, b:158, d:124, t:6, tot:29878, diff:-50},
-    {m:'Jul', s:5045, j:22674, g:1973, b:171, d:111, t:6, tot:29980, diff:102},
-    {m:'Agu', s:5067, j:23031, g:1973, b:172, d:114, t:6, tot:30363, diff:384},
+    {m:'Jan',  s:4486, j:21906, g:1886, b:176, d:158, t:6, tot:28618, diff:1040},
+    {m:'Feb',  s:4365, j:23487, g:1879, b:163, d:127, t:6, tot:30028, diff:1410},
+    {m:'Mar',  s:5041, j:23926, g:1970, b:167, d:140, t:6, tot:31252, diff:1224},
+    {m:'Apr',  s:5078, j:22661, g:1970, b:175, d:146, t:6, tot:30036, diff:-1216},
+    {m:'Mei',  s:4996, j:22649, g:1970, b:172, d:134, t:6, tot:29928, diff:-108},
+    {m:'Jun',  s:5007, j:22610, g:1973, b:158, d:124, t:6, tot:29878, diff:-50},
+    {m:'Jul',  s:5045, j:22674, g:1973, b:171, d:111, t:6, tot:29980, diff:102},
+    {m:'Agu',  s:5067, j:23031, g:1973, b:172, d:114, t:6, tot:30363, diff:384},
     {m:'Sept', s:5111, j:23305, g:1973, b:171, d:114, t:6, tot:30681, diff:317},
-    {m:'Okt', s:5196, j:23861, g:1973, b:171, d:114, t:6, tot:31322, diff:641},
-    {m:'Nov', s:5217, j:23622, g:1973, b:171, d:114, t:6, tot:31103, diff:-219},
-    {m:'Des', s:5166, j:23669, g:1973, b:171, d:114, t:6, tot:31099, diff:-4} // Data Baru 11 Des
+    {m:'Okt',  s:5196, j:23861, g:1973, b:171, d:114, t:6, tot:31322, diff:641},
+    {m:'Nov',  s:5217, j:23622, g:1973, b:171, d:114, t:6, tot:31103, diff:-219},
+    {m:'Des',  s:5148, j:23695, g:1973, b:171, d:114, t:6, tot:31107, diff:4}
 ];
 
 var tblMain = '';
@@ -110,7 +133,7 @@ details.forEach(function(r) {
     var diffSign = r.diff >= 0 ? '+' : '';
     
     tblMain += `<tr class="${hl}">
-        <td>${r.m}</td>
+        <td class="col-b">${r.m}</td>
         <td>${fNum(r.s)}</td>
         <td>${fNum(r.j)}</td>
         <td>${fNum(r.g)}</td>
@@ -118,21 +141,49 @@ details.forEach(function(r) {
         <td>${fNum(r.d)}</td>
         <td>${fNum(r.t)}</td>
         <td class="total-cell">${fNum(r.tot)}</td>
-        <td class="${diffClass}">${diffSign}${fNum(r.diff)}</td>
+        <td class="diff-cell ${diffClass}">${diffSign}${fNum(r.diff)}</td>
     </tr>`;
 });
 
 var content = `
+    <!-- 4 KPI CARDS BERWARNA -->
     <div class="kpi-grid">
-        <div class="kpi-card red"><div class="label">Total Gaji Des</div><div class="value">Rp 31.099 Jt</div><div class="desc" style="color:#dc2626; font-weight:bold;">-Rp 4 Jt (-0,01%)</div></div>
-        <div class="kpi-card purple"><div class="label">Gaji JST (Dominan)</div><div class="value">Rp 23.669 Jt</div><div class="desc">76,1% dari Total</div></div>
-        <div class="kpi-card orange"><div class="label">Gaji SSI</div><div class="value">Rp 5.166 Jt</div><div class="desc">16,6% dari Total</div></div>
-        <div class="kpi-card green"><div class="label">Gaji Tertinggi</div><div class="value">Oktober</div><div class="desc">Rp 31.322 Jt</div></div>
+        <div class="kpi-card green">
+            <div class="label">Total Gaji Des</div>
+            <div class="value">Rp 31.107 Jt</div>
+            <div class="desc">+Rp 4 Jt (+0,01%) vs Nov</div>
+        </div>
+        <div class="kpi-card purple">
+            <div class="label">Gaji JST (Dominan)</div>
+            <div class="value">Rp 23.695 Jt</div>
+            <div class="desc">76,2% dari Total Gaji</div>
+        </div>
+        <div class="kpi-card blue">
+            <div class="label">Gaji SSI</div>
+            <div class="value">Rp 5.148 Jt</div>
+            <div class="desc">16,5% dari Total Gaji</div>
+        </div>
+        <div class="kpi-card orange">
+            <div class="label">Gaji Tertinggi</div>
+            <div class="value">Oktober</div>
+            <div class="desc">Rp 31.322 Jt</div>
+        </div>
     </div>
     
-    <!-- TABEL UTAMA -->
+    <!-- TABEL UTAMA DENGAN PROPORSI SEIMBANG -->
     <div class="table-container">
         <table>
+            <colgroup>
+                <col style="width: 70px;">
+                <col style="width: 92px;">
+                <col style="width: 105px;">
+                <col style="width: 92px;">
+                <col style="width: 105px;">
+                <col style="width: 105px;">
+                <col style="width: 92px;">
+                <col style="width: 135px;">
+                <col style="width: 95px;">
+            </colgroup>
             <thead>
                 <tr>
                     <th class="h-b">Bulan</th>
@@ -142,7 +193,7 @@ var content = `
                     <th class="h-mag">MAG-BCA</th>
                     <th class="h-dika">MAG-DIKA</th>
                     <th class="h-tk">T. KBN</th>
-                    <th class="h-tot">Total Gaji (Rp Jt)</th>
+                    <th class="h-tot">Total Gaji<br>(Rp Jt)</th>
                     <th class="h-diff">+/-</th>
                 </tr>
             </thead>
@@ -156,28 +207,68 @@ var content = `
         <div class="chart-card"><h3>🍩 Komposisi Gaji Des 2026</h3><div class="canvas-container"><canvas id="chartDonatGaji"></canvas></div></div>
     </div>
     
-    <!-- HIGHLIGHT -->
+    <!-- HIGHLIGHT & ANALISA MANAJERIAL TERPADU -->
     <div class="highlight-box">
-        <h4>💡 Highlight :</h4>
+        <h4>💡 Highlight & Analisa Komprehensif :</h4>
         <div class="highlight-content">
             <div class="p-1">
-                <b>2.</b> Komparasi Gaji sementara pada Q-4 <b><i>Desember 2026</i></b> mengalami penurunan sebesar <b>-Rp. 4 Juta</b> atau menjadi <b>Rp. 31.099 Juta</b>, turun <b>0,01%</b> dibandingkan dengan posisi bulan November 2026.
+                <b>2.</b> Komparasi Gaji sementara pada Q-4 <b><i>Desember 2026</i></b> mengalami peningkatan sebesar <b>+Rp. 4 Juta</b> atau menjadi <b>Rp. 31.107 Juta</b>, naik <b>0,01%</b> dibandingkan dengan posisi bulan November 2026.
             </div>
             <div class="p-2">
-                Faktor yang mempengaruhi penurunan gaji diantaranya :
+                Faktor yang mempengaruhi kenaikan gaji diantaranya :
             </div>
             <div class="desc-list">
-                <div><span class="num">2.1 Pegawai Out (Jeda)</span> <span class="val">: 5/55 Orang (SSI/JST)</span></div>
-                <div><span class="num">2.2 Pegawai Out (Resign/TP)</span> <span class="val">: -/94 Orang (SSI/JST)</span></div>
-                <div><span class="num">2.3 Pegawai In (New Jeda)</span> <span class="val">: -/1 Orang (SSI)</span></div>
-                <div><span class="num">2.4 Pegawai In (New)</span> <span class="val">: -/18 Orang (JST)</span></div>
+                <div><span class="num">2.1 Pegawai Out (Jeda)</span> <span class="val">: 05/55 Orang (SSI/JST)</span></div>
+                <div><span class="num">2.2 Pegawai Out (Resign/TP)</span> <span class="val">: 01/151 Orang (SSI/JST)</span></div>
+                <div><span class="num">2.3 Pegawai In (New Jeda)</span> <span class="val">: 01 Orang (SSI)</span></div>
+                <div><span class="num">2.4 Pegawai In (New)</span> <span class="val">: 40 Orang (JST)</span></div>
+                <div><span class="num">2.5 Promosi/Demosi</span> <span class="val">: 07/20 (SSI/JST)</span></div>
+                <div><span class="num">2.6 Mutasi/Rotasi</span> <span class="val">: 103/06 (SSI/JST)</span></div>
             </div>
             
             <div class="p-3">
-                Berdasarkan data Komparasi gaji dari <b>Januari s.d Desember 2026</b>, terjadi kenaikan total gaji sebesar <b>+Rp 2.481 Juta</b>. Jika dipersentasekan, pertumbuhan total gaji dari awal tahun hingga Desember adalah sebesar <b>+8,67%</b>.
+                Berdasarkan data Komparasi gaji dari <b>Januari s.d Desember 2026</b>, terjadi kenaikan total gaji sebesar <b>+Rp 2.489 Juta</b>. Jika dipersentasekan, pertumbuhan total gaji dari awal tahun hingga Desember adalah sebesar <b>+8,70%</b>.
                 <br><br>
-                <b>Catatan Tambahan :</b> - Terjadi penurunan pada unit SSI sebesar <b>Rp 51 Juta</b> dan kenaikan pada JST sebesar <b>Rp 47 Juta</b>, sehingga secara total bulanan terjadi penurunan sebesar <b>-Rp 4 Juta</b> dibandingkan posisi akhir bulan lalu.
+                <b>Catatan Tambahan :</b> - Terjadi penurunan pada unit SSI sebesar <b>Rp 69 Juta</b> dan kenaikan pada JST sebesar <b>Rp 73 Juta</b>, sehingga secara total bulanan terjadi kenaikan sebesar <b>+Rp 4 Juta</b> dibandingkan posisi akhir bulan lalu.
             </div>
+
+            <!-- SUB-ANALISA PENYEBAB, DAMPAK & ANTISIPASI -->
+            <div class="analysis-wrapper">
+                <div class="analysis-title">📊 Analisa Manajerial: Penyebab, Dampak & Antisipasi Kenaikan Gaji Desember 2026</div>
+                <div class="analysis-grid">
+                    
+                    <div class="analysis-card cause">
+                        <h5>🔍 A. Penyebab Kenaikan (+Rp 4 Jt)</h5>
+                        <ul>
+                            <li><b>Ekspansi & Pergantian JST (+Rp 73 Jt):</b> Masuknya <b>40 pegawai baru JST</b> (29 Pengganti & 11 Project Baru: KDMB, CIT KDMP, CR FLM, ICS, Monitoring EDR, CSI) menutup penghematan dari keluarnya 151 pegawai JST.</li>
+                            <li><b>Penurunan SSI (-Rp 69 Jt):</b> Efisiensi personel SSI (Out 8 vs In 2) serta pergeseran mutasi/rotasi masif <b>103 pegawai SSI</b> berhasil menekan beban upah SSI.</li>
+                            <li><b>Penyesuaian Jabatan:</b> Terdapat <b>Promosi/Demosi 07 SSI & 20 JST</b> serta mutasi yang menambah tunjangan jabatan di sisi JST.</li>
+                            <li><b>Komponen Statis:</b> GLO, BCA, DIKA, dan T. KBN tidak berubah; fluktuasi 100% murni dari pergeseran komposisi SSI vs JST.</li>
+                        </ul>
+                    </div>
+
+                    <div class="analysis-card impact">
+                        <h5>⚠️ B. Dampak (Impact)</h5>
+                        <ul>
+                            <li><b>Defisit RKAP Melebar Tipis:</b> Realisasi Rp 31.107 Jt vs pagu RKAP Rp 30.422 Jt memicu defisit <b>-Rp 685 Jt (102,25% RKAP)</b>, melebar Rp 8 Jt dari cut-off sebelumnya (-Rp 677 Jt).</li>
+                            <li><b>Ketergantungan Tinggi pada JST:</b> Porsi gaji JST naik ke <b>76,2%</b> (SSI turun ke <b>16,5%</b>), meningkatkan risiko biaya (*cost risk*) bila proyek alih daya tidak segera menghasilkan revenue.</li>
+                            <li><b>Tekanan Produktivitas:</b> Penambahan 40 pegawai baru JST harus langsung diimbangi kenaikan output/revenue agar rasio EBIT/EAT per karyawan tidak tergerus.</li>
+                        </ul>
+                    </div>
+
+                    <div class="analysis-card action">
+                        <h5>🛡️ C. Antisipasi & Rekomendasi Ke Depan</h5>
+                        <ul>
+                            <li><b>Sinkronisasi Jeda 18 Bulan (2027):</b> Jadwalkan secara bertahap <b>3.711 karyawan jeda</b> (391 SSI & 3.320 JST; dominan Region III 851, Region II 421, Region VII 380) agar SLA tetap terjaga dan kewajiban kompensasi terkendali.</li>
+                            <li><b>Gatekeeping Headcount & Promosi:</b> Setujui penambahan/promosi hanya jika disertai *backlog* riil atau penggantian biaya lembur (OT).</li>
+                            <li><b>Revisi RKAP 2027 & Antisipasi UMP:</b> Siapkan buffer anggaran menghadapi rata-rata kenaikan UMP/UMK 2027 sebesar <b>7,38% (+Rp 292.547)</b>, serta terapkan *early warning* jika realisasi bulanan >95% RKAP.</li>
+                            <li><b>Tekan Biaya Lembur (OT):</b> Alokasikan pegawai baru untuk mengompensasi OT November (Rp 475 Jt, 86,76% di Divisi CR) agar efisiensi SDM tercapai.</li>
+                        </ul>
+                    </div>
+
+                </div>
+            </div>
+
         </div>
     </div>
 `;
@@ -196,7 +287,7 @@ setTimeout(() => {
     // 2. Doughnut Chart
     new Chart(document.getElementById('chartDonatGaji'), { 
         type: 'doughnut', 
-        data: { labels: ['SSI', 'JST', 'GLO', 'BCA', 'DIKA', 'TKN'], datasets: [{ data: [5166, 23669, 1973, 171, 114, 6], backgroundColor: ['#2563eb', '#7c3aed', '#16a34a', '#0000ff', '#dc2626', '#b45309'], borderWidth: 4, borderColor: '#fff' }] }, 
+        data: { labels: ['SSI', 'JST', 'GLO', 'BCA', 'DIKA', 'TKN'], datasets: [{ data: [5148, 23695, 1973, 171, 114, 6], backgroundColor: ['#2563eb', '#7c3aed', '#16a34a', '#1d4ed8', '#dc2626', '#b45309'], borderWidth: 4, borderColor: '#fff' }] }, 
         options: { responsive: true, maintainAspectRatio: false, cutout: '60%', plugins: { legend: { position: 'bottom' } } } 
     });
 }, 100);
