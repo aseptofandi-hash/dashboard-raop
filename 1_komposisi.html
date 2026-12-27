@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<title>1. Komposisi Pegawai (Interaktif) — 23 Des 2026 (Revisi)</title>
+<title>1. Komposisi Pegawai (Interaktif) — 23 Des 2026 (3 Grafik Terpisah)</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -52,7 +52,11 @@ tbody tr:nth-child(even){background:#f8fafc}
 .mini-table .row-green{background:#dcfce7;font-weight:bold;color:#166534}
 .clear{clear:both}
 
-/* ANALISA MANAJERIAL TERPADU */
+/* CALLOUT KHUSUS */
+.growth-callout{background:#f0fdf4; border-left:5px solid #16a34a; border-radius:8px; padding:14px 18px; margin:12px 0; font-size:13px; line-height:1.7; color:#14532d;}
+.growth-callout b{color:#052e16;}
+
+/* ANALISA MANAJERIAL */
 .analysis-wrapper{margin-top:18px;padding-top:18px;border-top:2px solid #bae6fd}
 .analysis-title{font-size:14px;font-weight:800;color:#0c4a6e;margin-bottom:14px}
 .analysis-grid{display:grid;grid-template-columns:repeat(3, 1fr);gap:15px}
@@ -67,14 +71,21 @@ tbody tr:nth-child(even){background:#f8fafc}
 .analysis-card ul{padding-left:16px;margin:0;color:#334155}
 .analysis-card li{margin-bottom:6px;text-align:justify}
 
-/* CHART GRID */
-.chart-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px}
-.chart-card{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:15px;box-shadow:0 4px 10px rgba(0,0,0,.02)}
-.chart-card h3{font-size:13px;font-weight:700;margin-bottom:15px;color:#475569;text-align:center}
+/* CHART GRID: 2 kolom atas, 1 kolom penuh bawah */
+.chart-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px}
+.chart-grid-1{display:grid;grid-template-columns:1fr;gap:20px;margin-bottom:20px}
+.chart-card{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:18px;box-shadow:0 4px 10px rgba(0,0,0,.02)}
+.chart-card h3{font-size:13.5px;font-weight:700;margin-bottom:4px;color:#475569;text-align:center}
+.chart-subtitle{font-size:11.5px;color:#64748b;text-align:center;margin-bottom:14px;}
 .canvas-container{position:relative;height:320px}
+.canvas-container-tall{position:relative;height:360px}
+
+/* INFO BAR DI BAWAH GRAFIK */
+.chart-info-bar{display:flex;justify-content:center;gap:25px;font-size:11.5px;color:#475569;margin-top:12px;padding-top:10px;border-top:1px dashed #e2e8f0;flex-wrap:wrap;}
+.chart-info-bar span{font-weight:700;color:#0f172a;}
 
 @media (max-width: 1024px) {
-    .chart-grid, .analysis-grid { grid-template-columns: 1fr; }
+    .chart-grid-2, .analysis-grid { grid-template-columns: 1fr; }
 }
 </style>
 </head>
@@ -92,7 +103,7 @@ tbody tr:nth-child(even){background:#f8fafc}
 <script>
 function fNum(num) { return num.toLocaleString('id-ID'); }
 
-// Data Komposisi Lengkap — Cut-off 23 Des 2026 (Revisi JST Out 150 -> Total 5.578, +23)
+// Data Komposisi Lengkap — Cut-off 23 Des 2026
 var komposisiData = [
 {q:'I',   b:'Jan',   ssi:454, jstLama:4261, jstPeng:75, jstProj:0,   glo:333, dika:60, total:5183, diff:-62},
 {q:'I',   b:'Feb',   ssi:447, jstLama:4334, jstPeng:57, jstProj:192, glo:332, dika:51, total:5413, diff:230},
@@ -105,7 +116,7 @@ var komposisiData = [
 {q:'III', b:'September',ssi:528,jstLama:4461,jstPeng:53,jstProj:60,  glo:332, dika:41, total:5475, diff:70},
 {q:'IV',  b:'Oktober',ssi:535, jstLama:4588, jstPeng:35, jstProj:28, glo:332, dika:41, total:5559, diff:84},
 {q:'IV',  b:'November',ssi:535,jstLama:4595, jstPeng:31, jstProj:21, glo:332, dika:41, total:5555, diff:-4},
-{q:'IV',  b:'Desember',ssi:529,jstLama:4636, jstPeng:29, jstProj:11, glo:332, dika:41, total:5578, diff:23} // Revisi: +1 JST Lama -> Total 5.578
+{q:'IV',  b:'Desember',ssi:529,jstLama:4636, jstPeng:29, jstProj:11, glo:332, dika:41, total:5578, diff:23}
 ];
 
 var projectDetails = {
@@ -113,19 +124,24 @@ var projectDetails = {
     'Desember':'Project Baru (11): (2) Project KDMP, (3) CIT KDMP, (3) CR FLM, (1) ICS, (1) Monitoring EDR Justifikasi, (1) CSI.'
 };
 
-var totalPeng = 0, totalProj = 0;
+var totalPeng = 0, totalProj = 0, totalGrowth = 0;
 komposisiData.forEach(function(d) {
     totalPeng += d.jstPeng;
     totalProj += d.jstProj;
+    totalGrowth += d.diff;
 });
-var totalPegawaiBaru = totalPeng + totalProj;
+var totalPegawaiBaru = totalPeng + totalProj; // 958
+
+// Kumulatif Pertumbuhan
+var kumulatifGrowth = [];
+var acc = 0;
+komposisiData.forEach(d => { acc += d.diff; kumulatifGrowth.push(acc); });
 
 var tbl = '';
 komposisiData.forEach(function(r, i) {
     var isNewQ = (i === 0 || komposisiData[i-1].q !== r.q);
     var rowSpan = komposisiData.filter(d => d.q === r.q).length;
     var hl = (r.b === 'Desember') ? 'style="background:#fffbeb;font-weight:bold;"' : '';
-
     tbl += '<tr ' + hl + '>';
     if(isNewQ) tbl += '<td rowspan="'+rowSpan+'" style="font-weight:bold;background:#f1f5f9;">'+r.q+'</td>';
     tbl += '<td>'+r.b+'</td>';
@@ -138,13 +154,13 @@ komposisiData.forEach(function(r, i) {
     tbl += '<td style="color:'+(r.diff>=0?'#16a34a':'#dc2626')+'; font-weight:bold;">'+(r.diff>=0?'+':'')+fNum(r.diff)+'</td>';
     tbl += '</tr>';
 });
-
 tbl += `
     <tr class="row-total-akumulatif">
         <td colspan="4">TOTAL AKUMULATIF (JAN - DES)</td>
         <td style="color:#b45309;">${fNum(totalPeng)}</td>
         <td style="color:#7c3aed;">${fNum(totalProj)}</td>
-        <td colspan="4"></td>
+        <td colspan="3"></td>
+        <td style="color:#16a34a;">+${fNum(totalGrowth)}</td>
     </tr>
 `;
 
@@ -175,15 +191,40 @@ var content = `
         </table>
     </div>
 
-    <!-- CHART GRID -->
-    <div class="chart-grid">
+    <!-- ============================================= -->
+    <!-- GRAFIK 1 & 2: TREN TOTAL PEGAWAI & PEGAWAI MASUK -->
+    <!-- ============================================= -->
+    <div class="chart-grid-2">
         <div class="chart-card">
-            <h3>📈 Tren Total Pegawai</h3>
+            <h3>📈 Tren Total Pegawai (Jan – Des 2026)</h3>
+            <div class="chart-subtitle">Pergerakan kumulatif jumlah pegawai akhir setiap bulan</div>
             <div class="canvas-container"><canvas id="chartTrendPeg"></canvas></div>
         </div>
         <div class="chart-card">
-            <h3>📊 Kurva Pegawai Masuk (Pengganti vs Project)</h3>
+            <h3>📊 Kurva Pegawai Masuk: Pengganti vs Project Baru</h3>
+            <div class="chart-subtitle">Inflow penerimaan pegawai baru & pengganti per bulan (total 958 org)</div>
             <div class="canvas-container"><canvas id="chartNewEmp"></canvas></div>
+            <div class="chart-info-bar">
+                <div>Pengganti: <span style="color:#3b82f6;">${fNum(totalPeng)} Org</span></div>
+                <div>Project Baru: <span style="color:#f97316;">${fNum(totalProj)} Org</span></div>
+                <div>Total Inflow: <span>${fNum(totalPegawaiBaru)} Org</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================= -->
+    <!-- GRAFIK 3: PERTUMBUHAN PEGAWAI (TERPISAH)      -->
+    <!-- ============================================= -->
+    <div class="chart-grid-1">
+        <div class="chart-card">
+            <h3>📈 Kurva Pertumbuhan Pegawai (Net Growth): Bulanan & Kumulatif (Jan – Des 2026)</h3>
+            <div class="chart-subtitle">Batang = pertumbuhan bersih bulanan (+/-) | Garis hijau dashed = akumulasi pertumbuhan bersih hingga akhir tahun (+333 org)</div>
+            <div class="canvas-container-tall"><canvas id="chartGrowth"></canvas></div>
+            <div class="chart-info-bar">
+                <div>Pertumbuhan Kumulatif Akhir Tahun: <span style="color:#16a34a;">+${fNum(totalGrowth)} Org</span></div>
+                <div>Bulan Pertumbuhan Tertinggi: <span style="color:#16a34a;">+230 Org (Feb)</span></div>
+                <div>Bulan Penurunan Terdalam: <span style="color:#dc2626;">-207 Org (Apr)</span></div>
+            </div>
         </div>
     </div>
     
@@ -221,11 +262,15 @@ var content = `
             <div class="clear"></div>
             
             <div class="p-2">
-                <b>Analisa Akumulatif Pegawai Baru (Jan - Des 2026):</b><br>
-                Selama kurun waktu Januari s.d Desember 2026, total penambahan <b>Pegawai Pengganti</b> mencapai <b>${fNum(totalPeng)} orang</b>, dan penambahan <b>Pegawai Baru Project</b> mencapai <b>${fNum(totalProj)} orang</b>. Sehingga total keseluruhan penambahan pegawai baru selama 1 tahun ini adalah sebanyak <b>${fNum(totalPegawaiBaru)} Orang</b>.
+                <b>Analisa Akumulatif Pegawai Baru vs Pertumbuhan Bersih (Jan - Des 2026):</b><br>
+                Selama kurun waktu Januari s.d Desember 2026, total <b>akumulasi penerimaan</b> pegawai baru dan pengganti mencapai <b>${fNum(totalPegawaiBaru)} orang</b> (terdiri dari <b>${fNum(totalPeng)} Pegawai Pengganti</b> dan <b>${fNum(totalProj)} Pegawai Baru Project</b>).
             </div>
 
-            <!-- ANALISA MANAJERIAL: DAMPAK & ANTISIPASI -->
+            <div class="growth-callout">
+                <b>⚠️ Catatan Penting (Klarifikasi):</b> Angka <b>${fNum(totalPegawaiBaru)} orang</b> tersebut di atas <b>hanya menggambarkan jumlah akumulasi penerimaan pegawai baru & pengganti</b> selama setahun <b>dan BUKAN merupakan kondisi pertumbuhan bersih (net growth)</b> pegawai. Adapun <b>pertumbuhan penambahan pegawai bersih selama periode Jan–Des 2026 adalah +${fNum(totalGrowth)} orang</b>, yang merupakan hasil penjumlahan kolom <b>+/-</b> per bulan (mulai -62 pada Januari hingga +23 pada Desember 2026).
+            </div>
+
+            <!-- ANALISA MANAJERIAL -->
             <div class="analysis-wrapper">
                 <div class="analysis-title">📊 Analisa Manajerial: Faktor Pergerakan, Dampak & Antisipasi Ke Depan</div>
                 <div class="analysis-grid">
@@ -236,6 +281,7 @@ var content = `
                             <li><b>Net +23 Orang Churn Tinggi:</b> Terjadi pergantian masif <b>158 keluar</b> vs <b>181 masuk</b>. Penurunan SSI (-6 org) tertutup oleh lonjakan JST (+29 org).</li>
                             <li><b>Komposisi JST Masuk (179):</b> Mayoritas adalah <b>137 New Jeda + 2 Alihdaya</b> (masuk kategori JST Lama), ditambah <b>29 Pengganti</b> dan <b>11 Project Baru</b> (KDMP, CIT KDMP, CR FLM, ICS, EDR, CSI).</li>
                             <li><b>JST Keluar (150) & Dampak Hilangnya Project SLM:</b> Didominasi <b>64 Tidak Diperpanjang</b>, <b>55 Jeda</b>, dan <b>31 Undur diri</b>. Untuk pengurangan SDM karena hilangnya Project SLM terdapat <b>35 orang teknisi</b> (29 Org Tidak Diperpanjang; 5 Org Undur Diri; 1 Org Jeda).</li>
+                            <li><b>Pertumbuhan Bersih Setahun (+${fNum(totalGrowth)} Org):</b> Meski akumulasi penerimaan pegawai baru mencapai ${fNum(totalPegawaiBaru)} org, pertumbuhan bersih Jan–Des 2026 hanya <b>+${fNum(totalGrowth)} org</b> karena tingginya arus keluar (turn over) sepanjang tahun.</li>
                         </ul>
                     </div>
 
@@ -270,12 +316,37 @@ document.getElementById('dataContent').innerHTML = content;
 setTimeout(() => {
     var labelsBulan = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sept', 'Okt', 'Nov', 'Des'];
     
+    // =====================================================
+    // CHART 1: TREN TOTAL PEGAWAI
+    // =====================================================
     new Chart(document.getElementById('chartTrendPeg'), { 
         type: 'line', 
-        data: { labels: labelsBulan, datasets: [{ label: 'Total Pegawai', data: komposisiData.map(d=>d.total), borderColor: '#1e3a8a', backgroundColor: 'rgba(30,58,138,0.1)', borderWidth: 3, tension: 0.4, fill: true, pointRadius: 4 }] }, 
-        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } } 
+        data: { 
+            labels: labelsBulan, 
+            datasets: [{ 
+                label: 'Total Pegawai', 
+                data: komposisiData.map(d=>d.total), 
+                borderColor: '#1e3a8a', 
+                backgroundColor: 'rgba(30,58,138,0.1)', 
+                borderWidth: 3, 
+                tension: 0.4, 
+                fill: true, 
+                pointRadius: 4,
+                pointBackgroundColor: '#fff',
+                pointBorderColor: '#1e3a8a',
+                pointBorderWidth: 2
+            }] 
+        }, 
+        options: { 
+            responsive: true, maintainAspectRatio: false, 
+            plugins: { legend: { display: false } },
+            scales: { y: { beginAtZero: false, min: 5100, max: 5650, grid: { color: '#f1f5f9' } }, x: { grid: { display: false } } }
+        } 
     });
     
+    // =====================================================
+    // CHART 2: PEGAWAI MASUK (PENGGANTI vs PROJECT)
+    // =====================================================
     new Chart(document.getElementById('chartNewEmp'), {
         type: 'line',
         data: {
@@ -285,42 +356,48 @@ setTimeout(() => {
                     label: 'Pengganti',
                     data: komposisiData.map(d=>d.jstPeng),
                     borderColor: '#3b82f6',
-                    backgroundColor: 'rgba(59, 130, 246, 0.1)',
-                    borderWidth: 3, tension: 0.4, fill: true, pointRadius: 5
+                    backgroundColor: 'rgba(59, 130, 246, 0.12)',
+                    borderWidth: 3,
+                    tension: 0.4,
+                    pointRadius: 5,
+                    pointBackgroundColor: '#fff',
+                    pointBorderColor: '#3b82f6',
+                    pointBorderWidth: 2.5,
+                    fill: true
                 },
                 {
-                    label: 'Project',
+                    label: 'Project Baru',
                     data: komposisiData.map(d=>d.jstProj),
                     borderColor: '#f97316',
-                    backgroundColor: 'rgba(249, 115, 22, 0.1)',
-                    borderWidth: 3, tension: 0.4, fill: true, pointRadius: 5
+                    backgroundColor: 'rgba(249, 115, 22, 0.12)',
+                    borderWidth: 3,
+                    tension: 0.4,
+                    pointRadius: 5,
+                    pointBackgroundColor: '#fff',
+                    pointBorderColor: '#f97316',
+                    pointBorderWidth: 2.5,
+                    fill: true
                 }
             ]
         },
         options: {
             responsive: true, maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
             plugins: { 
-                legend: { position: 'top' },
+                legend: { position: 'top', labels: { usePointStyle: true, boxWidth: 10, font: {weight: 'bold'} } },
                 tooltip: {
                     backgroundColor: 'rgba(15, 23, 42, 0.95)',
-                    titleFont: { size: 14 },
-                    bodyFont: { size: 13 },
-                    padding: 15,
+                    padding: 12,
                     cornerRadius: 8,
                     callbacks: {
                         label: function(context) {
-                            let label = context.dataset.label || '';
-                            if (label) { label += ': '; }
-                            if (context.parsed.y !== null) { label += context.parsed.y + ' Orang'; }
-                            return label;
+                            return ' ' + context.dataset.label + ': ' + context.parsed.y + ' Orang';
                         },
                         afterLabel: function(context) {
-                            if (context.dataset.label === 'Project') {
+                            if (context.dataset.label === 'Project Baru') {
                                 let month = komposisiData[context.dataIndex].b; 
                                 let details = projectDetails[month];
-                                if (details && details !== '-') {
-                                    return 'Detail: ' + details;
-                                }
+                                if (details && details !== '-') return 'Detail: ' + details;
                             }
                             return '';
                         }
@@ -328,7 +405,84 @@ setTimeout(() => {
                 }
             },
             scales: { 
-                y: { beginAtZero: true, grid: { color: '#f1f5f9' } }, 
+                y: { beginAtZero: true, grid: { color: '#f1f5f9' }, title: { display: true, text: 'Jumlah Pegawai Masuk (Org)', font: {weight: 'bold', size: 11} } }, 
+                x: { grid: { display: false } } 
+            }
+        }
+    });
+
+    // =====================================================
+    // CHART 3: PERTUMBUHAN PEGAWAI (BULANAN + KUMULATIF)
+    // =====================================================
+    new Chart(document.getElementById('chartGrowth'), {
+        data: {
+            labels: labelsBulan,
+            datasets: [
+                {
+                    type: 'bar',
+                    label: 'Pertumbuhan Bulanan (+/-)',
+                    data: komposisiData.map(d => d.diff),
+                    backgroundColor: komposisiData.map(d => d.diff >= 0 ? 'rgba(22, 163, 74, 0.55)' : 'rgba(220, 38, 38, 0.55)'),
+                    borderColor: komposisiData.map(d => d.diff >= 0 ? '#16a34a' : '#dc2626'),
+                    borderWidth: 1.5,
+                    borderRadius: 4,
+                    yAxisID: 'y'
+                },
+                {
+                    type: 'line',
+                    label: 'Pertumbuhan Kumulatif (→ +333)',
+                    data: kumulatifGrowth,
+                    borderColor: '#0f172a',
+                    backgroundColor: 'rgba(15, 23, 42, 0.06)',
+                    borderWidth: 3,
+                    borderDash: [7, 4],
+                    tension: 0.35,
+                    pointRadius: 5,
+                    pointBackgroundColor: '#fff',
+                    pointBorderColor: '#0f172a',
+                    pointBorderWidth: 2.5,
+                    fill: false,
+                    yAxisID: 'y1'
+                }
+            ]
+        },
+        options: {
+            responsive: true, maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: { 
+                legend: { position: 'top', labels: { usePointStyle: true, boxWidth: 10, padding: 15, font: {size: 12, weight: 'bold'} } },
+                tooltip: {
+                    backgroundColor: 'rgba(15, 23, 42, 0.95)',
+                    padding: 12,
+                    cornerRadius: 8,
+                    callbacks: {
+                        label: function(context) {
+                            let val = context.parsed.y;
+                            let prefix = (context.dataset.label.includes('Bulanan') && val > 0) ? '+' : '';
+                            return ' ' + context.dataset.label + ': ' + prefix + val + ' Orang';
+                        }
+                    }
+                }
+            },
+            scales: { 
+                y: {
+                    beginAtZero: false,
+                    min: -250,
+                    max: 250,
+                    position: 'left',
+                    title: { display: true, text: 'Pertumbuhan Bulanan (Org)', font: {weight: 'bold', size: 11} },
+                    grid: { color: '#f1f5f9' },
+                    ticks: { callback: v => (v > 0 ? '+' : '') + v }
+                }, 
+                y1: {
+                    beginAtZero: true,
+                    min: -100,
+                    max: 400,
+                    position: 'right',
+                    title: { display: true, text: 'Kumulatif Pertumbuhan (Org)', font: {weight: 'bold', size: 11} },
+                    grid: { drawOnChartArea: false },
+                    ticks: { callback: v => (v > 0 ? '+' : '') + v }
+                },
                 x: { grid: { display: false } } 
             }
         }
