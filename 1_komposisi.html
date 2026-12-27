@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<title>1. Komposisi Pegawai (Interaktif) — 23 Des 2026</title>
+<title>1. Komposisi Pegawai (Interaktif) — 23 Des 2026 (Revisi)</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -52,7 +52,7 @@ tbody tr:nth-child(even){background:#f8fafc}
 .mini-table .row-green{background:#dcfce7;font-weight:bold;color:#166534}
 .clear{clear:both}
 
-/* ANALISA MANAJERIAL TERPADU (DAMPAK & ANTISIPASI) */
+/* ANALISA MANAJERIAL TERPADU */
 .analysis-wrapper{margin-top:18px;padding-top:18px;border-top:2px solid #bae6fd}
 .analysis-title{font-size:14px;font-weight:800;color:#0c4a6e;margin-bottom:14px}
 .analysis-grid{display:grid;grid-template-columns:repeat(3, 1fr);gap:15px}
@@ -92,7 +92,7 @@ tbody tr:nth-child(even){background:#f8fafc}
 <script>
 function fNum(num) { return num.toLocaleString('id-ID'); }
 
-// Data Komposisi Lengkap — Cut-off 23 Des 2026 (Data sama dengan 18 Des)
+// Data Komposisi Lengkap — Cut-off 23 Des 2026 (Revisi JST Out 150 -> Total 5.578, +23)
 var komposisiData = [
 {q:'I',   b:'Jan',   ssi:454, jstLama:4261, jstPeng:75, jstProj:0,   glo:333, dika:60, total:5183, diff:-62},
 {q:'I',   b:'Feb',   ssi:447, jstLama:4334, jstPeng:57, jstProj:192, glo:332, dika:51, total:5413, diff:230},
@@ -105,7 +105,7 @@ var komposisiData = [
 {q:'III', b:'September',ssi:528,jstLama:4461,jstPeng:53,jstProj:60,  glo:332, dika:41, total:5475, diff:70},
 {q:'IV',  b:'Oktober',ssi:535, jstLama:4588, jstPeng:35, jstProj:28, glo:332, dika:41, total:5559, diff:84},
 {q:'IV',  b:'November',ssi:535,jstLama:4595, jstPeng:31, jstProj:21, glo:332, dika:41, total:5555, diff:-4},
-{q:'IV',  b:'Desember',ssi:529,jstLama:4635, jstPeng:29, jstProj:11, glo:332, dika:41, total:5577, diff:22}
+{q:'IV',  b:'Desember',ssi:529,jstLama:4636, jstPeng:29, jstProj:11, glo:332, dika:41, total:5578, diff:23} // Revisi: +1 JST Lama -> Total 5.578
 ];
 
 var projectDetails = {
@@ -193,17 +193,17 @@ var content = `
             <table class="mini-table">
                 <tr><th>Indikator</th><th class="bg-red">SSI</th><th class="bg-blue">JST</th><th class="bg-green">Total</th></tr>
                 <tr><td>Pegawai masuk</td><td>2</td><td>179</td><td>181</td></tr>
-                <tr><td>Pegawai keluar</td><td>8</td><td>151</td><td>159</td></tr>
-                <tr class="row-green"><td>Selisih (-/+)</td><td>-6</td><td>+28</td><td>+22</td></tr>
+                <tr><td>Pegawai keluar</td><td>8</td><td>150</td><td>158</td></tr>
+                <tr class="row-green"><td>Selisih (-/+)</td><td>-6</td><td>+29</td><td>+23</td></tr>
             </table>
             <div class="p-1">
-                Komposisi jumlah Pegawai SSI dan Pegawai Alih Daya (JST/GLO/DIKA) pada Q-4 s.d Tgl. <b>23 Desember 2026</b> mengalami kenaikan sebanyak <b>+22 Orang</b> dibandingkan dengan posisi bulan November menjadi <b>5.577 Orang</b> atau naik sekitar <b>0,39%</b>. Dengan rincian sbb:
+                Komposisi jumlah Pegawai SSI dan Pegawai Alih Daya (JST/GLO/DIKA) pada Q-4 s.d Tgl. <b>23 Desember 2026</b> mengalami kenaikan sebanyak <b>+23 Orang</b> dibandingkan dengan posisi bulan November menjadi <b>5.578 Orang</b> atau naik sekitar <b>0,41%</b>. Dengan rincian sbb:
                 <div class="desc-list" style="margin-top:10px;">
                     <div style="margin-bottom: 8px;">
                         <i>- Pegawai SSI (Out)</i> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: <b style="color:#dc2626;">- 8 Orang</b>, terdiri dari: (5) Org Jeda; (2) Alihdaya; (1) Org Tidak Perpanjang.
                     </div>
                     <div style="margin-bottom: 8px;">
-                        <i>- Pegawai JST (Out)</i> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: <b style="color:#dc2626;">- 151 Orang</b>, terdiri dari: (55) Org Jeda; (27) Org Undur diri; (68) Org Tidak Diperpanjang; (1) PHK.
+                        <i>- Pegawai JST (Out)</i> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: <b style="color:#dc2626;">- 150 Orang</b>, terdiri dari: (55) Org Jeda; (31) Org Undur diri; (64) Org Tidak Diperpanjang.
                     </div>
                     <div style="margin-bottom: 8px;">
                         <i>- Pegawai SSI (IN)</i> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: <b style="color:#16a34a;">+ 2 Orang</b>, terdiri dari: (1) Org New Jeda; (1) Org Alihdaya.
@@ -233,18 +233,18 @@ var content = `
                     <div class="analysis-card cause">
                         <h5>🔍 A. Dinamika Pergerakan Desember</h5>
                         <ul>
-                            <li><b>Net +22 Orang Churn Tinggi:</b> Terjadi pergantian masif <b>159 keluar</b> vs <b>181 masuk</b>. Penurunan SSI (-6 org) tertutup oleh lonjakan JST (+28 org).</li>
+                            <li><b>Net +23 Orang Churn Tinggi:</b> Terjadi pergantian masif <b>158 keluar</b> vs <b>181 masuk</b>. Penurunan SSI (-6 org) tertutup oleh lonjakan JST (+29 org).</li>
                             <li><b>Komposisi JST Masuk (179):</b> Mayoritas adalah <b>137 New Jeda + 2 Alihdaya</b> (masuk kategori JST Lama), ditambah <b>29 Pengganti</b> dan <b>11 Project Baru</b> (KDMP, CIT KDMP, CR FLM, ICS, EDR, CSI).</li>
-                            <li><b>JST Keluar (151) & Dampak Hilangnya Project SLM:</b> Didominasi <b>68 Tidak Diperpanjang</b>, <b>55 Jeda</b>, <b>27 Undur diri</b>, dan 1 PHK. Untuk pengurangan SDM karena hilangnya Project SLM terdapat <b>35 orang teknisi</b> (29 Org Tidak Diperpanjang; 5 Org Undur Diri; 1 Org Jeda).</li>
+                            <li><b>JST Keluar (150) & Dampak Hilangnya Project SLM:</b> Didominasi <b>64 Tidak Diperpanjang</b>, <b>55 Jeda</b>, dan <b>31 Undur diri</b>. Untuk pengurangan SDM karena hilangnya Project SLM terdapat <b>35 orang teknisi</b> (29 Org Tidak Diperpanjang; 5 Org Undur Diri; 1 Org Jeda).</li>
                         </ul>
                     </div>
 
                     <div class="analysis-card impact">
                         <h5>⚠️ B. Dampak (Impact)</h5>
                         <ul>
-                            <li><b>Biaya Rekrutmen & Onboarding:</b> Pergantian 159 orang keluar dan 40 pegawai baru murni (29 Pengganti + 11 Project) menambah beban administrasi, pelatihan, dan risiko penurunan kualitas layanan (SLA).</li>
+                            <li><b>Biaya Rekrutmen & Onboarding:</b> Pergantian 158 orang keluar dan 40 pegawai baru murni (29 Pengganti + 11 Project) menambah beban administrasi, pelatihan, dan risiko penurunan kualitas layanan (SLA).</li>
                             <li><b>Beban Kompensasi & Gaji:</b> Keluarnya 55 JST Jeda & 5 SSI Jeda memicu realisasi kompensasi Rp 804,6 Jt di Desember, sementara masuknya 40 pegawai baru menambah beban gaji (+Rp 4 Jt net).</li>
-                            <li><b>Dominasi Alih Daya:</b> Porsi JST mencapai <b>83,8%</b> (4.675 dari 5.577) vs SSI <b>9,5%</b> (529), meningkatkan ketergantungan pada proyek alih daya.</li>
+                            <li><b>Dominasi Alih Daya:</b> Porsi JST mencapai <b>83,8%</b> (4.676 dari 5.578) vs SSI <b>9,5%</b> (529), meningkatkan ketergantungan pada proyek alih daya.</li>
                             <li><b>Akumulasi Jeda 2027:</b> Masuknya 137 New Jeda + 29 Pengganti menambah populasi yang akan memasuki siklus masa kerja 18 bulan di 2027 (proyeksi 3.846 org jeda).</li>
                         </ul>
                     </div>
@@ -254,7 +254,7 @@ var content = `
                         <ul>
                             <li><b>Evaluasi Kebutuhan 11 Project Baru & Pengganti:</b> Pastikan setiap penambahan (KDMP, CIT KDMP, CR FLM, ICS, EDR, CSI) terikat kontrak proyek riil dan target SLA agar tidak terjadi <i>overstaffing</i>.</li>
                             <li><b>Sinkronisasi Kalender Jeda 18 Bulan 2027:</b> Petakan 137 New Jeda + 29 Pengganti + 1 New Jeda SSI ke jadwal masa jeda 2027 (total 3.846 org: 364 SSI & 3.482 JST; realisasi Jan 284 org) secara bertahap agar tidak menumpuk di bulan tertentu.</li>
-                            <li><b>Tekan Churn Non-Jeda & Antisipasi Dampak SLM:</b> Evaluasi akar masalah <b>27 Undur Diri</b> dan <b>68 Tidak Diperpanjang</b> (termasuk 35 teknisi terdampak hilangnya Project SLM) untuk memperbaiki seleksi, retensi, dan penempatan ulang.</li>
+                            <li><b>Tekan Churn Non-Jeda & Antisipasi Dampak SLM:</b> Evaluasi akar masalah <b>31 Undur Diri</b> dan <b>64 Tidak Diperpanjang</b> (termasuk 35 teknisi terdampak hilangnya Project SLM) untuk memperbaiki seleksi, retensi, dan penempatan ulang.</li>
                             <li><b>Kontrol Rasio SSI vs JST & Produktivitas:</b> Jaga rasio SDM tetap selaras dengan RKAP 2027 dan pastikan konversi EBIT/EAT per karyawan tetap positif.</li>
                         </ul>
                     </div>
