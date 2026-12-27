@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Analisa Turn Over Karyawan Keluar (Jan - Des 2026)</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
+    body { background-color: #eef2f7; padding: 20px; color: #1e293b; }
+    .dashboard { max-width: 1400px; margin: 0 auto; }
+
+    /* HEADER */
+    .main-header { background: linear-gradient(135deg, #0f172a, #1e3a8a); color: #fff; padding: 25px 30px; border-radius: 14px; margin-bottom: 25px; box-shadow: 0 10px 25px rgba(0,0,0,.15); }
+    .main-header h1 { font-size: 22px; font-weight: 800; }
+    .main-header p { font-size: 14px; opacity: .85; margin-top: 5px; }
+    .data-section { background: #fff; border-radius: 14px; padding: 25px; box-shadow: 0 10px 30px rgba(0,0,0,.06); }
+
+    /* KPI CARDS */
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin-bottom: 25px; }
+    .kpi-card { border-radius: 10px; padding: 18px 20px; color: #fff; box-shadow: 0 6px 15px rgba(0,0,0,0.12); }
+    .kpi-card.blue { background: linear-gradient(135deg, #2563eb, #3b82f6); }
+    .kpi-card.red { background: linear-gradient(135deg, #dc2626, #ef4444); }
+    .kpi-card.orange { background: linear-gradient(135deg, #ea580c, #f97316); }
+    .kpi-card.purple { background: linear-gradient(135deg, #7c3aed, #a855f7); }
+    .kpi-card .label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; opacity: 0.92; margin-bottom: 6px; }
+    .kpi-card .value { font-size: 24px; font-weight: 800; margin-bottom: 4px; font-variant-numeric: tabular-nums; }
+    .kpi-card .desc { font-size: 12px; opacity: 0.92; font-weight: 500; }
+
+    /* SECTION TITLE */
+    .section-title { font-size: 16px; font-weight: 800; color: #0f172a; margin: 25px 0 15px; padding-left: 12px; border-left: 4px solid #2563eb; }
+
+    /* TABEL */
+    .table-container { overflow-x: auto; margin-bottom: 25px; border-radius: 8px; border: 1px solid #e2e8f0; box-shadow: 0 4px 10px rgba(0,0,0,.03); }
+    table { width: 100%; border-collapse: collapse; text-align: center; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+    thead th { padding: 11px 8px; font-weight: 700; font-size: 11px; text-transform: uppercase; color: #fff; border-right: 1px solid rgba(255,255,255,.15); white-space: normal; line-height: 1.25; vertical-align: middle; }
+    thead th:last-child { border-right: none; }
+
+    /* Warna Header Tabel */
+    .h-reason { background: #dc2626; }
+    .h-status { background: #0f172a; }
+    .h-ssi-p { background: #1d4ed8; }
+    .h-ssi-c { background: #2563eb; }
+    .h-jst-o { background: #7c3aed; }
+    .h-tot { background: #b45309; }
+    .h-pct { background: #0284c7; }
+    .h-month { background: #334155; }
+
+    tbody td { padding: 9px 8px; border-bottom: 1px solid #e2e8f0; color: #334155; text-align: center; white-space: nowrap; vertical-align: middle; }
+    tbody tr:nth-child(even) { background: #f8fafc; }
+    tbody tr:hover { background: #f1f5f9; }
+    td.col-left { text-align: left; padding-left: 15px; font-weight: 600; color: #0f172a; }
+    td.col-tot { font-weight: 800; background: #fffbeb; color: #0f172a; }
+    td.zero { color: #cbd5e1; }
+
+    tr.row-total { background: #e2e8f0 !important; font-weight: 800; font-size: 13px; }
+    tr.row-total td { border-top: 2px solid #94a3b8; padding: 11px 8px; color: #0f172a; }
+    tr.row-highlight { background: #fffbeb !important; font-weight: 700; }
+
+    /* CHARTS */
+    .chart-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+    .chart-grid-1 { display: grid; grid-template-columns: 1fr; gap: 20px; margin-bottom: 20px; }
+    .chart-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 18px; box-shadow: 0 4px 12px rgba(0,0,0,.03); }
+    .chart-card h3 { font-size: 13.5px; font-weight: 700; margin-bottom: 15px; color: #475569; text-align: center; }
+    .canvas-container { position: relative; height: 340px; width: 100%; }
+
+    /* HIGHLIGHT & ANALISA */
+    .highlight-box { background: #f0f9ff; border-left: 5px solid #0284c7; border-radius: 8px; padding: 20px; margin-top: 20px; box-shadow: 0 4px 10px rgba(0,0,0,.03); }
+    .highlight-box h4 { font-size: 15px; font-weight: 800; margin-bottom: 12px; color: #1e293b; }
+    .highlight-content { font-size: 13.5px; line-height: 1.8; color: #1e293b; text-align: justify; }
+    .highlight-content b { color: #0f172a; }
+
+    .analysis-wrapper { margin-top: 18px; padding-top: 18px; border-top: 2px solid #bae6fd; }
+    .analysis-title { font-size: 14px; font-weight: 800; color: #0c4a6e; margin-bottom: 14px; }
+    .analysis-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+    .analysis-card { border-radius: 8px; padding: 15px; font-size: 12.5px; line-height: 1.65; text-align: left; box-shadow: 0 2px 6px rgba(0,0,0,0.03); }
+    .analysis-card.cause { background: #eff6ff; border: 1px solid #bfdbfe; border-top: 4px solid #2563eb; }
+    .analysis-card.impact { background: #fff7ed; border: 1px solid #fed7aa; border-top: 4px solid #ea580c; }
+    .analysis-card.action { background: #f0fdf4; border: 1px solid #bbf7d0; border-top: 4px solid #16a34a; }
+    .analysis-card h5 { font-size: 13px; font-weight: 800; margin-bottom: 8px; }
+    .analysis-card.cause h5 { color: #1e40af; }
+    .analysis-card.impact h5 { color: #9a3412; }
+    .analysis-card.action h5 { color: #166534; }
+    .analysis-card ul { padding-left: 16px; margin: 0; color: #334155; }
+    .analysis-card li { margin-bottom: 6px; text-align: justify; }
+
+    @media (max-width: 1024px) {
+        .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+        .chart-grid-2, .analysis-grid { grid-template-columns: 1fr; }
+    }
+</style>
+</head>
+<body>
+<div class="dashboard">
+    <div class="main-header">
+        <h1>Analisa Turn Over & Rekapitulasi Karyawan Keluar (Jan – Des 2026)</h1>
+        <p>Update Data: <b>23 Desember 2026</b> | Sumber: 12. REKAP KARYAWAN KELUAR (JAN-DES) 2026.xlsx | PT. Swadharma Sarana Informatika</p>
+    </div>
+
+    <div class="data-section">
+        <!-- 4 KPI CARDS -->
+        <div class="kpi-grid">
+            <div class="kpi-card blue">
+                <div class="label">Total Karyawan Keluar 2026</div>
+                <div class="value">2.919 Orang</div>
+                <div class="desc">SSI 196 (6,71%) | JST 2.723 (93,29%)</div>
+            </div>
+            <div class="kpi-card red">
+                <div class="label">Alasan Dominan: Jeda/End Kontrak</div>
+                <div class="value">2.238 Orang</div>
+                <div class="desc">76,67% dari total turn over</div>
+            </div>
+            <div class="kpi-card orange">
+                <div class="label">Mengundurkan Diri</div>
+                <div class="value">392 Orang</div>
+                <div class="desc">13,43% (SSI 14 | JST 378)</div>
+            </div>
+            <div class="kpi-card purple">
+                <div class="label">Tidak Diperpanjang (TP)</div>
+                <div class="value">268 Orang</div>
+                <div class="desc">9,18% (SSI 10 | JST 258)</div>
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- BAGIAN 1: REKAP ALASAN BERHENTI & STATUS   -->
+        <!-- ========================================== -->
+        <div class="section-title">1. Rekap Karyawan Keluar Berdasarkan Status & Alasan Berhenti (Jan – Des 2026)</div>
+        <div class="table-container">
+            <table>
+                <colgroup>
+                    <col style="width: 55px;">  <!-- No -->
+                    <col style="width: 180px;"> <!-- Status Karyawan -->
+                    <col style="width: 200px;"> <!-- Alasan Berhenti -->
+                    <col style="width: 90px;">  <!-- SSI P -->
+                    <col style="width: 90px;">  <!-- SSI C -->
+                    <col style="width: 90px;">  <!-- JST O -->
+                    <col style="width: 110px;"> <!-- Total -->
+                    <col style="width: 95px;">  <!-- Porsi -->
+                </colgroup>
+                <thead>
+                    <tr>
+                        <th rowspan="2" class="h-reason">NO</th>
+                        <th rowspan="2" class="h-status">STATUS KARYAWAN</th>
+                        <th rowspan="2" class="h-reason">ALASAN BERHENTI</th>
+                        <th colspan="2" class="h-ssi-c">SSI</th>
+                        <th class="h-jst-o">JST</th>
+                        <th rowspan="2" class="h-tot">TOTAL</th>
+                        <th rowspan="2" class="h-pct">PORSI (%)</th>
+                    </tr>
+                    <tr>
+                        <th class="h-ssi-p">Permanent (P)</th>
+                        <th class="h-ssi-c">Contract (C)</th>
+                        <th class="h-jst-o">Outsourcing (O)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td class="col-left">Permanent (P)</td>
+                        <td class="col-left">Pensiun Normal</td>
+                        <td class="zero">-</td>
+                        <td class="zero">-</td>
+                        <td class="zero">-</td>
+                        <td class="col-tot">0</td>
+                        <td>0,00%</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td class="col-left">Permanent (P)</td>
+                        <td class="col-left">Pensiun Dini</td>
+                        <td style="font-weight:700; color:#1d4ed8;">2</td>
+                        <td class="zero">-</td>
+                        <td class="zero">-</td>
+                        <td class="col-tot">2</td>
+                        <td style="font-weight:700;">0,07%</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td class="col-left">Permanent (P)</td>
+                        <td class="col-left">Mengundurkan Diri</td>
+                        <td class="zero">-</td>
+                        <td class="zero">-</td>
+                        <td class="zero">-</td>
+                        <td class="col-tot">0</td>
+                        <td>0,00%</td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td class="col-left">Permanent (P)</td>
+                        <td class="col-left">PHK</td>
+                        <td class="zero">-</td>
+                        <td class="zero">-</td>
+                        <td class="zero">-</td>
+                        <td class="col-tot">0</td>
+                        <td>0,00%</td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td class="col-left">Permanent (P)</td>
+                        <td class="col-left">Meninggal Dunia</td>
+                        <td class="zero">-</td>
+                        <td class="zero">-</td>
+                        <td class="zero">-</td>
+                        <td class="col-tot">0</td>
+                        <td>0,00%</td>
+                    </tr>
+                    <tr>
+                        <td>6</td>
+                        <td class="col-left">Contract (C)</td>
+                        <td class="col-left">Habis Kontrak / Jeda</td>
+                        <td class="zero">-</td>
+                        <td style="font-weight:700; color:#2563eb;">168</td>
+                        <td class="zero">-</td>
+                        <td class="col-tot">168</td>
+                        <td style="font-weight:700;">5,76%</td>
+                    </tr>
+                    <tr>
+                        <td>7</td>
+                        <td class="col-left">Contract (C)</td>
+                        <td class="col-left">Tidak Diperpanjang</td>
+                        <td class="zero">-</td>
+                        <td style="font-weight:700; color:#2563eb;">10</td>
+                        <td class="zero">-</td>
+                        <td class="col-tot">10</td>
+                        <td style="font-weight:700;">0,34%</td>
+                    </tr>
+                    <tr>
+                        <td>8</td>
+                        <td class="col-left">Contract (C)</td>
+                        <td class="col-left">Mengundurkan Diri</td>
+                        <td class="zero">-</td>
+                        <td style="font-weight:700; color:#2563eb;">14</td>
+                        <td class="zero">-</td>
+                        <td class="col-tot">14</td>
+                        <td style="font-weight:700;">0,48%</td>
+                    </tr>
+                    <tr>
+                        <td>9</td>
+                        <td class="col-left">Contract (C)</td>
+                        <td class="col-left">PHK</td>
+                        <td class="zero">-</td>
+                        <td style="font-weight:700; color:#2563eb;">2</td>
+                        <td class="zero">-</td>
+                        <td class="col-tot">2</td>
+                        <td style="font-weight:700;">0,07%</td>
+                    </tr>
+                    <tr>
+                        <td>10</td>
+                        <td class="col-left">Contract (C)</td>
+                        <td class="col-left">Meninggal Dunia</td>
+                        <td class="zero">-</td>
+                        <td class="zero">-</td>
+                        <td class="zero">-</td>
+                        <td class="col-tot">0</td>
+                        <td>0,00%</td>
+                    </tr>
+                    <tr>
+                        <td>11</td>
+                        <td class="col-left">Outsourcing (O)</td>
+                        <td class="col-left">Habis Kontrak / Jeda</td>
+                        <td class="zero">-</td>
+                        <td class="zero">-</td>
+                        <td style="font-weight:700; color:#7c3aed;">2.070</td>
+                        <td class="col-tot">2.070</td>
+                        <td style="font-weight:700; color:#16a34a;">70,91%</td>
+                    </tr>
+                    <tr>
+                        <td>12</td>
+                        <td class="col-left">Outsourcing (O)</td>
+                        <td class="col-left">Tidak Diperpanjang</td>
+                        <td class="zero">-</td>
+                        <td class="zero">-</td>
+                        <td style="font-weight:700; color:#7c3aed;">258</td>
+                        <td class="col-tot">258</td>
+                        <td style="font-weight:700; color:#dc2626;">8,84%</td>
+                    </tr>
+                    <tr>
+                        <td>13</td>
+                        <td class="col-left">Outsourcing (O)</td>
+                        <td class="col-left">Mengundurkan Diri</td>
+                        <td class="zero">-</td>
+                        <td class="zero">-</td>
+                        <td style="font-weight:700; color:#7c3aed;">378</td>
+                        <td class="col-tot">378</td>
+                        <td style="font-weight:700; color:#ea580c;">12,95%</td>
+                    </tr>
+                    <tr>
+                        <td>14</td>
+                        <td class="col-left">Outsourcing (O)</td>
+                        <td class="col-left">PHK</td>
+                        <td class="zero">-</td>
+                        <td class="zero">-</td>
+                        <td style="font-weight:700; color:#7c3aed;">9</td>
+                        <td class="col-tot">9</td>
+                        <td>0,31%</td>
+                    </tr>
+                    <tr>
+                        <td>15</td>
+                        <td class="col-left">Outsourcing (O)</td>
+                        <td class="col-left">Meninggal Dunia</td>
+                        <td class="zero">-</td>
+                        <td class="zero">-</td>
+                        <td style="font-weight:700; color:#7c3aed;">8</td>
+                        <td class="col-tot">8</td>
+                        <td>0,27%</td>
+                    </tr>
+                    <tr class="row-total">
+                        <td colspan="3" style="text-align:right; padding-right:15px;">TOTAL KARYAWAN KELUAR (JAN - DES 2026)</td>
+                        <td style="color:#1d4ed8;">2</td>
+                        <td style="color:#2563eb;">194</td>
+                        <td style="color:#7c3aed;">2.723</td>
+                        <td style="color:#b45309;">2.919</td>
+                        <td>100,00%</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- BAGIAN 2: REKAP BULANAN JAN - DES 2026     -->
+        <!-- ========================================== -->
+        <div class="section-title">2. Rekapitulasi Karyawan Keluar Per Bulan (Jan – Des 2026)</div>
+        <div class="table-container">
+            <table>
+                <colgroup>
+                    <col style="width: 110px;">
+                    <col style="width: 90px;">
+                    <col style="width: 90px;">
+                    <col style="width: 110px;">
+                    <col style="width: 110px;">
+                    <col style="width: 110px;">
+                    <col style="width: 110px;">
+                    <col style="width: 110px;">
+                </colgroup>
+                <thead>
+                    <tr>
+                        <th class="h-month">Bulan 2026</th>
+                        <th class="h-ssi-c">SSI (P+C)</th>
+                        <th class="h-jst-o">JST (O)</th>
+                        <th class="h-tot">Total Keluar</th>
+                        <th class="h-reason">Habis Kontrak / Jeda</th>
+                        <th class="h-reason">Mengundurkan Diri</th>
+                        <th class="h-reason">Tidak Diperpanjang</th>
+                        <th class="h-status">Lainnya (PHK/Meninggal/Pensiun)</th>
+                    </tr>
+                </thead>
+                <tbody id="tblBulanan"></tbody>
+            </table>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- BAGIAN 3: GRAFIK & KURVA                   -->
+        <!-- ========================================== -->
+        <div class="chart-grid-2">
+            <div class="chart-card">
+                <h3>🍩 Komposisi Alasan Berhenti (Jan – Des 2026)</h3>
+                <div class="canvas-container"><canvas id="chartDonatAlasan"></canvas></div>
+            </div>
+            <div class="chart-card">
+                <h3>📊 Perbandingan Alasan Keluar: SSI vs JST</h3>
+                <div class="canvas-container"><canvas id="chartBarAlasan"></canvas></div>
+            </div>
+        </div>
+
+        <div class="chart-grid-1">
+            <div class="chart-card">
+                <h3>📈 Tren Karyawan Keluar Per Bulan & Pergerakan Jeda vs Non-Jeda (Jan – Des 2026)</h3>
+                <div class="canvas-container"><canvas id="chartTrenBulanan"></canvas></div>
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- BAGIAN 4: HIGHLIGHT & ANALISA              -->
+        <!-- ========================================== -->
+        <div class="highlight-box">
+            <h4>📌 Highlight & Analisa Manajerial Turn Over (Cut-off 23 Desember 2026) :</h4>
+            <div class="highlight-content">
+                <p style="margin-bottom:10px;">
+                    <b>1. Total Turn Over Tahun 2026 (2.919 Orang):</b> Sepanjang Januari s.d Desember 2026, tercatat total <b>2.919 karyawan keluar</b>, terdiri dari <b>196 orang SSI (6,71%)</b> (2 Permanent & 194 Contract) dan <b>2.723 orang JST/Outsourcing (93,29%)</b>. Arus keluar didominasi oleh alasan <b>Habis Kontrak / Jeda sebanyak 2.238 orang (76,67%)</b>, disusul <b>Mengundurkan Diri 392 orang (13,43%)</b>, <b>Tidak Diperpanjang 268 orang (9,18%)</b>, PHK 11 orang (0,38%), Meninggal Dunia 8 orang (0,27%), dan Pensiun Dini 2 orang (0,07%).
+                </p>
+                <p style="margin-bottom:10px;">
+                    <b>2. Dinamika Bulanan & Penurunan Desember 2026:</b> Puncak turn over tertinggi terjadi pada <b>Januari 2026 (334 orang)</b> dan <b>April 2026 (329 orang)</b> yang ditandai gelombang Jeda Outsourcing (Jan 199 & Apr 248). Memasuki <b>Desember 2026 (cut-off 23 Des)</b>, karyawan keluar turun ke titik terendah sepanjang tahun yaitu <b>156 orang</b> (SSI 6 & JST 150), sejalan dengan berakhirnya siklus proyek dan pengendalian cut-off akhir tahun. Namun pada Desember terjadi lonjakan <b>Tidak Diperpanjang (TP) JST menjadi 64 orang</b> dan <b>Mengundurkan Diri 31 orang</b>, sementara Jeda JST turun menjadi 55 orang.
+                </p>
+                <p>
+                    <b>3. Porsi Status Karyawan:</b> Dari 196 karyawan SSI yang keluar, <b>99,0% berasal dari status Contract (194 orang)</b> dan hanya 2 orang dari Permanent (Pensiun Dini pada Jan & Nov). Pada sisi JST (2.723 orang), 100% berstatus Outsourcing dengan komposisi Jeda 2.070, Undur Diri 378, TP 258, PHK 9, dan Meninggal Dunia 8.
+                </p>
+
+                <div class="analysis-wrapper">
+                    <div class="analysis-title">📊 Analisa Manajerial: Penyebab, Dampak & Antisipasi Ke Depan</div>
+                    <div class="analysis-grid">
+                        <div class="analysis-card cause">
+                            <h5>🔍 A. Penyebab Dominasi Turn Over</h5>
+                            <ul>
+                                <li><b>Siklus Kontrak & Jeda 18 Bulan (76,67%):</b> Sebanyak 2.238 karyawan (SSI 168 & JST 2.070) keluar karena habis kontrak/masa jeda, membuktikan kebijakan rotasi/jeda 18 bulan berjalan masif.</li>
+                                <li><b>Evaluasi Kontrak & Proyek (TP 268 Org):</b> 258 JST & 10 SSI tidak diperpanjang, dipicu penyesuaian kebutuhan proyek (termasuk hilangnya Project SLM BNI sebanyak 35 teknisi di akhir tahun) dan evaluasi kinerja.</li>
+                                <li><b>Faktor Sukarela (Undur Diri 392 Org):</b> 13,43% memilih mengundurkan diri secara sukarela (378 JST & 14 SSI), terutama tinggi pada April (55 org) dan Januari (39 org).</li>
+                            </ul>
+                        </div>
+                        <div class="analysis-card impact">
+                            <h5>⚠️ B. Dampak (Impact)</h5>
+                            <ul>
+                                <li><b>Beban Kompensasi & Biaya Transisi:</b> Turn over Jeda 2.238 orang memicu kewajiban kompensasi akhir kontrak (mis. Des 2026 Rp 804,6 Jt & Jan 2027 Rp 123,1 Jt), ditambah biaya seleksi/pelatihan pengganti.</li>
+                                <li><b>Ketergantungan Struktur Outsourcing:</b> 93,29% turn over berasal dari JST, membuat stabilitas operasional & SLA sangat bergantung pada ketersediaan tenaga alih daya pengganti.</li>
+                                <li><b>Risiko Kehilangan Kompetensi:</b> Arus keluar TP (268) dan Undur Diri (392) berisiko pada hilangnya pengalaman teknis (seperti teknisi/FLM/COU admin) bila tidak ada transfer pengetahuan.</li>
+                            </ul>
+                        </div>
+                        <div class="analysis-card action">
+                            <h5>🛡️ C. Antisipasi & Rekomendasi</h5>
+                            <ul>
+                                <li><b>Perencanaan Suksesi & Handover Wajib:</b> Pastikan serah terima tugas 2–4 minggu sebelum tanggal akhir kontrak, khususnya untuk posisi operasional kritis (FLM, Custody, Technician, Admin COU).</li>
+                                <li><b>Sinkronisasi Proyeksi Jeda 2027:</b> Hubungkan data turn over historis (rata-rata ~243 org/bulan) dengan proyeksi jeda 2027 (3.846 org: 364 SSI & 3.482 JST; realisasi Jan 284 org) agar staffing & SLA tetap aman.</li>
+                                <li><b>Penekanan Turn Over Sukarela & TP:</b> Evaluasi penyebab Undur Diri (392 org) melalui exit interview dan perbaiki proses seleksi awal agar penambahan pegawai baru (958 org di 2026) bertahan sesuai siklus kontrak.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Data Bulanan lengkap dari Sheet REKAP (Jan - Des 2026)
+    const monthlyData = [
+        { b:'Jan', ssi:78,  jst:256, jeda:272, undur:39,  tp:22,  lain:1  }, // Jan: Jeda(73C+199O=272), Undur(1C+38O=39), TP(3C+19O=22), Lain(Pensiun Dini 1)
+        { b:'Feb', ssi:78,  jst:191, jeda:222, undur:30,  tp:17,  lain:0  },
+        { b:'Mar', ssi:2,   jst:109, jeda:66,  undur:20,  tp:24,  lain:1  }, // Meninggal O 1
+        { b:'Apr', ssi:4,   jst:325, jeda:248, undur:55,  tp:23,  lain:3  }, // Meninggal O 3
+        { b:'Mei', ssi:2,   jst:290, jeda:222, undur:35,  tp:35,  lain:0  },
+        { b:'Jun', ssi:3,   jst:277, jeda:228, undur:34,  tp:16,  lain:2  }, // PHK(C1+O1=2)
+        { b:'Jul', ssi:1,   jst:275, jeda:221, undur:37,  tp:17,  lain:1  }, // Meninggal O 1
+        { b:'Agu', ssi:3,   jst:240, jeda:203, undur:26,  tp:6,   lain:8  }, // PHK O 7 + Meninggal O 1
+        { b:'Sep', ssi:7,   jst:234, jeda:202, undur:24,  tp:13,  lain:2  }, // TP(2C+11O=13), PHK C 1 + Meninggal O 1
+        { b:'Okt', ssi:8,   jst:178, jeda:151, undur:25,  tp:9,   lain:1  }, // PHK O 1
+        { b:'Nov', ssi:4,   jst:198, jeda:143, undur:36,  tp:21,  lain:2  }, // Pensiun Dini 1 + Meninggal O 1
+        { b:'Des', ssi:6,   jst:150, jeda:60,  undur:31,  tp:65,  lain:0  }
+    ];
+
+    // Render Tabel Bulanan
+    let htmlBulan = '';
+    let totSsi = 0, totJst = 0, totAll = 0, totJeda = 0, totUndur = 0, totTp = 0, totLain = 0;
+
+    monthlyData.forEach(d => {
+        let totBln = d.ssi + d.jst;
+        totSsi += d.ssi; totJst += d.jst; totAll += totBln;
+        totJeda += d.jeda; totUndur += d.undur; totTp += d.tp; totLain += d.lain;
+
+        let hl = (d.b === 'Des') ? 'highlight-row' : '';
+        htmlBulan += `<tr class="${hl}">
+            <td style="font-weight:700; background:#f1f5f9;">${d.b}</td>
+            <td style="color:#2563eb; font-weight:700;">${d.ssi}</td>
+            <td style="color:#7c3aed; font-weight:700;">${d.jst}</td>
+            <td class="col-tot">${totBln}</td>
+            <td style="color:#16a34a; font-weight:600;">${d.jeda}</td>
+            <td style="color:#ea580c; font-weight:600;">${d.undur}</td>
+            <td style="color:#dc2626; font-weight:600;">${d.tp}</td>
+            <td>${d.lain === 0 ? '-' : d.lain}</td>
+        </tr>`;
+    });
+
+    htmlBulan += `<tr class="row-total">
+        <td>TOTAL 2026</td>
+        <td style="color:#2563eb;">${totSsi}</td>
+        <td style="color:#7c3aed;">${totJst}</td>
+        <td style="color:#b45309;">${totAll}</td>
+        <td style="color:#16a34a;">${totJeda}</td>
+        <td style="color:#ea580c;">${totUndur}</td>
+        <td style="color:#dc2626;">${totTp}</td>
+        <td>${totLain}</td>
+    </tr>`;
+    document.getElementById('tblBulanan').innerHTML = htmlBulan;
+
+    // ==========================================
+    // CHART 1: DONUT ALASAN BERHENTI
+    // ==========================================
+    new Chart(document.getElementById('chartDonatAlasan').getContext('2d'), {
+        type: 'doughnut',
+        data: {
+            labels: [
+                'Habis Kontrak / Jeda (2.238)',
+                'Mengundurkan Diri (392)',
+                'Tidak Diperpanjang (268)',
+                'PHK (11)',
+                'Meninggal Dunia (8)',
+                'Pensiun Dini (2)'
+            ],
+            datasets: [{
+                data: [2238, 392, 268, 11, 8, 2],
+                backgroundColor: ['#16a34a', '#f59e0b', '#dc2626', '#64748b', '#475569', '#2563eb'],
+                borderWidth: 3, borderColor: '#fff'
+            }]
+        },
+        options: {
+            responsive: true, maintainAspectRatio: false, cutout: '55%',
+            plugins: {
+                legend: { position: 'bottom', labels: { font: { size: 11, weight: 'bold' }, padding: 12 } },
+                tooltip: {
+                    callbacks: {
+                        label: function(c) {
+                            let pct = ((c.parsed / 2919) * 100).toFixed(2);
+                            return ' ' + c.parsed + ' Org (' + pct + '%)';
+                        }
+                    }
+                }
+            }
+        }
+    });
+
+    // ==========================================
+    // CHART 2: BAR PERBANDINGAN SSI vs JST PER ALASAN
+    // ==========================================
+    new Chart(document.getElementById('chartBarAlasan').getContext('2d'), {
+        type: 'bar',
+        data: {
+            labels: ['Habis Kontrak / Jeda', 'Mengundurkan Diri', 'Tidak Diperpanjang', 'PHK', 'Meninggal Dunia', 'Pensiun Dini'],
+            datasets: [
+                { label: 'SSI', data: [168, 14, 10, 2, 0, 2], backgroundColor: '#2563eb', borderRadius: 4 },
+                { label: 'JST', data: [2070, 378, 258, 9, 8, 0], backgroundColor: '#7c3aed', borderRadius: 4 }
+            ]
+        },
+        options: {
+            responsive: true, maintainAspectRatio: false,
+            plugins: {
+                legend: { position: 'top' },
+                tooltip: { backgroundColor: 'rgba(15,23,42,0.95)' }
+            },
+            scales: {
+                x: { grid: { display: false }, ticks: { font: { size: 11, weight: '600' } } },
+                y: { type: 'logarithmic', beginAtZero: false, grid: { color: '#f1f5f9' }, title: { display: true, text: 'Jumlah Karyawan (Skala Log)' } }
+            }
+        }
+    });
+
+    // ==========================================
+    // CHART 3: TREN BULANAN (MIXED BAR & LINE)
+    // ==========================================
+    const labelsBln = monthlyData.map(d => d.b);
+
+    new Chart(document.getElementById('chartTrenBulanan').getContext('2d'), {
+        type: 'bar',
+        data: {
+            labels: labelsBln,
+            datasets: [
+                {
+                    type: 'bar',
+                    label: 'SSI Keluar',
+                    data: monthlyData.map(d => d.ssi),
+                    backgroundColor: '#2563eb',
+                    borderRadius: 4,
+                    stack: 'Stack 0',
+                    order: 3
+                },
+                {
+                    type: 'bar',
+                    label: 'JST Keluar',
+                    data: monthlyData.map(d => d.jst),
+                    backgroundColor: '#7c3aed',
+                    borderRadius: 4,
+                    stack: 'Stack 0',
+                    order: 3
+                },
+                {
+                    type: 'line',
+                    label: 'Total Keluar (SSI+JST)',
+                    data: monthlyData.map(d => d.ssi + d.jst),
+                    borderColor: '#0f172a',
+                    backgroundColor: 'rgba(15, 23, 42, 0.08)',
+                    borderWidth: 3,
+                    tension: 0.35,
+                    pointRadius: 5,
+                    pointBackgroundColor: '#fff',
+                    pointBorderColor: '#0f172a',
+                    pointBorderWidth: 2.5,
+                    fill: true,
+                    order: 1
+                },
+                {
+                    type: 'line',
+                    label: 'Alasan: Jeda / Habis Kontrak',
+                    data: monthlyData.map(d => d.jeda),
+                    borderColor: '#16a34a',
+                    borderWidth: 2.5,
+                    borderDash: [6, 4],
+                    tension: 0.35,
+                    pointRadius: 4,
+                    pointBackgroundColor: '#fff',
+                    pointBorderColor: '#16a34a',
+                    pointBorderWidth: 2,
+                    fill: false,
+                    order: 2
+                }
+            ]
+        },
+        options: {
+            responsive: true, maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+                legend: { position: 'top', labels: { usePointStyle: true, boxWidth: 10, font: { weight: 'bold' } } },
+                tooltip: {
+                    backgroundColor: 'rgba(15, 23, 42, 0.95)',
+                    padding: 12,
+                    callbacks: {
+                        label: ctx => ' ' + ctx.dataset.label + ': ' + ctx.parsed.y + ' Orang'
+                    }
+                }
+            },
+            scales: {
+                x: { stacked: true, grid: { display: false } },
+                y: { stacked: true, beginAtZero: true, grid: { color: '#f1f5f9' }, title: { display: true, text: 'Jumlah Karyawan Keluar (Org)', font: { weight: 'bold' } } }
+            }
+        }
+    });
+</script>
+</body>
+</html>
